@@ -101,7 +101,7 @@ Evaluation (`workflow/scripts/evaluate.py`) is done at species rank and covers:
 * CAMI II long reads are **simulated PacBio CLR (~85–90% identity)**. k-mer tools (sylph, Kraken2) lose sensitivity at that error rate, so CAMI II favours alignment-based tools and does not represent modern ONT reads.
 * Bracken is not designed for long reads. It is used for abundance only, never for presence.
 * KMA 1.6.8 is used instead of KAPTAIN's documented 1.6.2, which is not on bioconda.
-* Metapresence's default `min_reads = 80` was set for short reads. With 10 kb reads that is about 0.1× coverage, so the FUG branch of the rule rarely applies. The grid and calibrated results show what that costs.
+* Metapresence's default `min_reads = 80` was set for short reads. With 4–10 kb reads that is 0.3–0.8 Mbp of sequence, so the FUG branch of the rule rarely applies. CAMI III shows the cost (see below).
 * **Cloud run only, because of RAM (15 GB):**
   * Plain `kma index` needs about 40 MB of RAM per Mbp of reference, so the cloud builds the KMA index with minimizers (`kma_index_opts: "-k 31 -m 16"`, about 9 MB/Mbp). This changes KMA's seeding but not its alignment-based template identity, which is KAPTAIN's score.
   * The shared DBs are capped at about 1 Gbp (`max_bases`). The HPC config uses KAPTAIN's default index and 2.2–2.5 Gbp DBs.
@@ -109,7 +109,7 @@ Evaluation (`workflow/scripts/evaluate.py`) is done at species rank and covers:
     species but no decoys, and there is no calibration split (default operating points only). All 20 samples run on HPC.
 * The cloud run streams ZymoGut from SRA in 20 evenly spaced windows of consecutive reads instead of drawing a random subsample (`sra_mode: {mocks: stream}`), because the full run (35 GB) does not fit on the VM's disk.
 
-## Cloud results so far (S1, shared exact-genome database)
+## Cloud results: S1 (shared exact-genome database)
 
 These are F1 scores on the **held-out** samples, pooled at species rank. "Calibrated" uses the single score threshold that maximised F1 on the calibration samples. The interactive dashboard and `results/cloud_shared_db/` have the full tables.
 
@@ -141,6 +141,37 @@ How to read this:
   * Metapresence: 0.0034 vs 0.000024.
 
   So calibrated F1 is an upper bound for a lab that can calibrate on its own platform and depth. Only the defaults transfer, and Metapresence's rule-based defaults transfer best.
+
+## Cloud results: S2 (other strain of each species) and CAMI III
+
+Held-out F1 at default settings. S1 values are repeated for comparison.
+
+| Arm | MicroBench S1 | MicroBench S2 | CAMI II S1 | CAMI II S2 | CAMI III S1 (subject 8) |
+|---|---|---|---|---|---|
+| metapresence_lr | 0.94 | 0.90 (2 FP, 5 FN) | **0.98** | **0.82** (2 FP, 32 FN) | 0.70 (0 FP, 93 FN) |
+| metapresence_v1 | 0.93 | **0.92** (4 FP, 2 FN) | 0.98 | 0.80 (7 FP) | 0.70 |
+| kaptain_fdr1 | 0.91 | **0.92** (4 FP, 2 FN) | 0 | 0 | 0.61 |
+| kaptain_fdr15 | 0.85 | 0.74 | 0 | 0 | 0.85 |
+| kraken2 | 0.54 | 0.22 (248 FP) | 0.39 | 0.35 | 0.97 (13 FP) |
+| kraken2_conf01 | 0.73 | 0.53 | 0 | 0 | **0.99** (0 FP, 4 FN) |
+| sylph | **0.99** | 0.85 | 0.24 | 0.17 | 0.65 |
+| metabuli | 0.47 | 0.15 | 0.38 | 0.33 | 0.90 |
+
+How to read this:
+
+* **CAMI III: Metapresence's only weakness is `min_reads`.** It has perfect precision, and it misses every species with fewer than about 90 reads and none with more (sample 11: missed species have 1–87 reads, called ones 76 or more). At 1 Gbp per sample, 40 of 94 and 53 of 105 present species are in that tail. Kraken2 and Metabuli catch them because they report single reads.
+  * Grid on the same samples: F1 is 0.85 at `min_reads 10`, 0.89 at 5 and 0.97 at 1.
+  * On MicroBench and CAMI II, test F1 stays at 0.93–0.98 for `min_reads` 10 to 80.
+  * So a lower long-read default (about 10, or a threshold in aligned bases instead of reads) costs little on mocks and gains a lot on rich communities.
+  * The CAMI III grid was tuned on its own test samples, so treat 0.97 as an upper bound.
+* **The CAMI III cloud DB has no decoys** (the subject's own 0.86 Gbp of genomes plus 86 Mbp of background), so it does not test sister species. That makes it easy on the k-mer tools' precision. The HPC run, with all 7.2 Gbp of cellular genomes and decoys, is the real test.
+* **CAMI III answers the CLR caveat for KAPTAIN, at least partly.** On ONT R10 it finds templates again (0.61 at FDR 1%, 0.85 at FDR 15%). Its misses are again low-abundance species.
+* **S2: the long-read breadth rule pays a price under strain mismatch.** In the Zymo gut mock, Metapresence LR misses *E. coli* (20% of reads) and *F. prausnitzii* (15%).
+  * With another strain as reference, only 70–78% of the genome is covered (accessory genes differ), so BER falls below 0.8.
+  * v1 passes them (BER 0.83–0.94) because it counts every read's full length from its alignment start and counts secondary alignments, which inflates breadth.
+  * Lowering `ber_threshold` to 0.7 recovers all three MicroBench S2 misses (F1 0.90 to 0.92) and changes nothing on S1. On CAMI II S2 it trades 4 more false positives for 0 more true species (0.82 to 0.81). So it is a judgement call that depends on how far the reference strains are from the sample, not a free gain.
+* **S2 calibration on MicroBench is not meaningful.** The strain swap breaks the calibration monocultures themselves: Metapresence LR finds 10 of 45, sylph 16 of 45. These environmental isolates often have only distant RefSeq strains. A threshold learned there is worse than the default, so `presence_calibrated.tsv` should not be read for MicroBench S2.
+* Pre- and post-PR #6 Metapresence give byte-identical output (`results/analysis/pr6_speedup.md`), so mixing them across these runs does not affect any presence result. Only S1 timings predate the speed-up.
 
 ## Layout
 
