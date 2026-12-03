@@ -98,6 +98,39 @@ Evaluation (`workflow/scripts/evaluate.py`) is done at species rank and covers:
   * The shared DBs are capped at about 1 Gbp (`max_bases`). The HPC config uses KAPTAIN's default index and 2.2–2.5 Gbp DBs.
 * The cloud run streams ZymoGut from SRA in 20 evenly spaced windows of consecutive reads instead of drawing a random subsample (`sra_mode: {mocks: stream}`), because the full run (35 GB) does not fit on the VM's disk.
 
+## Cloud results so far (S1, shared exact-genome database)
+
+These are F1 scores on the **held-out** samples, pooled at species rank. "Calibrated" uses the single score threshold that maximised F1 on the calibration samples. The interactive dashboard and `results/cloud_shared_db/` have the full tables.
+
+| Arm | MicroBench ONT default | MicroBench ONT calibrated | CAMI II CLR default | CAMI II CLR calibrated |
+|---|---|---|---|---|
+| metapresence_lr | 0.92 (2 FP, 2 FN) | 0.93 | **0.98** (1 FP, 4 FN) | **0.98** |
+| metapresence_v1 | 0.90 | 0.91 | 0.98 | 0.98 |
+| kaptain_fdr1 | 0.86 (5 FP) | 0.83 | 0 (no KMA hits) | 0 |
+| kraken2 | 0.48 (51 FP) | 0.83 | 0.39 (344 FP) | 0.89 |
+| kraken2_conf01 | 0.71 | 0.93 | 0 (all unclassified) | 0 |
+| sylph | **0.98** (0 FP, 1 FN) | **0.96** | 0.24 (96 FN) | 0.41 |
+| metabuli | 0.46 (57 FP) | 0.83 | 0.38 (361 FP) | 0.86 |
+
+How to read this:
+
+* **The MicroBench held-out set is small.** It has two mocks (HMW and Gut) with 23 present species in total, so one false positive moves F1 by about 0.02. sylph and Metapresence LR are not separable on this alone.
+* **Metapresence LR works on both read types.** It is the only arm that is near the top on ONT and also on ~87%-identity CLR. There, the k-mer tools either call nothing (KAPTAIN's cloud KMA index, Kraken2 at confidence 0.1, most of sylph) or call hundreds of false positives (Kraken2 and Metabuli at defaults).
+* **The long-read changes gain little at default settings:** 0.90 to 0.92 on ONT, and the same calls on CAMI, where the metrics differ but sit far from the thresholds.
+* **Metapresence LR's remaining false positives are sister species of abundant true species:**
+  * *Candida dubliniensis* next to *C. albicans*;
+  * *Shigella sonnei* next to *E. coli*;
+  * *Bordetella parapertussis* next to *B. pertussis* on CAMI.
+
+  BER and FUG measure how evenly reads cover a genome, so they cannot reject a sister genome that collects an even scatter of reads. `results/analysis/identity_check.md` shows that the *Candida* reads are only 80% identical to the decoy, so a relative identity filter would catch that case, but not the ~97–98% ANI pairs.
+* **Its misses are below its default `min_reads = 80`:** *Salmonella* at 0.013% and *E. faecalis* at 0.002% of the Zymo gut reads.
+* **Calibration rescues the k-mer classifiers**, from 0.46–0.48 to 0.83 on ONT and from 0.38–0.39 to 0.86–0.89 on CLR. But no calibrated threshold carries across datasets. Comparing ONT and CLR calibration samples:
+  * Kraken2 read fraction: 0.017 vs 0.0015;
+  * Metabuli: 0.017 vs 0.0035;
+  * Metapresence: 0.0034 vs 0.000024.
+
+  So calibrated F1 is an upper bound for a lab that can calibrate on its own platform and depth. Only the defaults transfer, and Metapresence's rule-based defaults transfer best.
+
 ## Layout
 
 ```
