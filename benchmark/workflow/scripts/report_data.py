@@ -1,90 +1,162 @@
 #!/usr/bin/env python3
-"""Bundle the evaluation tables into one compact JSON for the interactive results page.
+"""Bundle the benchmark's evaluation into small JSON files ({rows, meta}) for the results dashboard.
 
-Includes pooled presence metrics per (family, scenario, tool, split, operating point), thinned PR curves,
-recall by abundance bin, abundance errors, resources, and the genome-level Metapresence metrics
-(coverage, BER, FUG1, reads) labelled TP / FP / ambiguous against the truth, for the BER/FUG scatter.
+  pooled       precision / recall / F1 pooled over samples, per family, scenario, tool, split and operating point
+  pr           precision-recall curves (score threshold sweep, pooled), thinned to <= 80 points per curve
+  recall_bins  detected / present species per true-abundance bin (default and calibrated calls)
+  errors       every false-positive and false-negative species call at the default operating point
+  mp_genomes   genome-level Metapresence metrics (coverage, BER, FUG1, reads) labelled against the truth
+  resources    wall time per Gbp of reads and peak memory per tool step
+Inputs are the pipeline's eval/ tables plus parsed/ and truth/ under the work directory.
 """
 import argparse
 import glob
+import gzip
 import json
 import os
 
 import numpy as np
 import pandas as pd
 
+TOOL_ORDER = ["metapresence_lr", "metapresence_v1", "kaptain_fdr1", "kaptain_fdr5", "kaptain_fdr10", "kaptain_fdr15",
+              "kraken2", "kraken2_conf01", "sylph", "metabuli"]
+
+
+def recs(df, sig=4):
+    """Records with floats kept to `sig` significant digits (abundances go down to 1e-6)."""
+    df = df.copy()
+    for c in df.select_dtypes("float").columns:
+        df[c] = [float(f"{v:.{sig}g}") if pd.notna(v) else None for v in df[c]]
+    return json.loads(df.replace({np.nan: None}).to_json(orient="records", double_precision=15))
+
 
 def pooled(df, keys):
     g = df.groupby(keys)[["tp", "fp", "fn"]].sum().reset_index()
-    g["precision"] = np.where(g.tp + g.fp > 0, g.tp / (g.tp + g.fp).replace(0, 1), 1.0)
-    g["recall"] = np.where(g.tp + g.fn > 0, g.tp / (g.tp + g.fn).replace(0, 1), 0.0)
-    g["f1"] = np.where(g.precision + g.recall > 0, 2 * g.precision * g.recall / (g.precision + g.recall), 0.0)
+    g["precision"] = g.tp / (g.tp + g.fp).where(g.tp + g.fp > 0)
+    g["precision"] = g.precision.fillna(1.0)
+    g["recall"] = (g.tp / (g.tp + g.fn).where(g.tp + g.fn > 0)).fillna(0.0)
+    s = g.precision + g.recall
+    g["f1"] = (2 * g.precision * g.recall / s.where(s > 0)).fillna(0.0)
     return g
-
-
-def r(df, nd=4):
-    return json.loads(df.round(nd).to_json(orient="records"))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--eval", required=True, help="eval/ directory")
-    ap.add_argument("--workdir", required=True, help="benchmark workdir (parsed/, truth/)")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--eval", required=True)
+    ap.add_argument("--workdir", required=True)
+    ap.add_argument("--outdir", required=True)
+    ap.add_argument("--min-genome-reads", type=int, default=3)
     a = ap.parse_args()
+    os.makedirs(a.outdir, exist_ok=True)
+    code = open(__file__).read()
     E = lambda f: pd.read_csv(os.path.join(a.eval, f), sep="\t")
     out = {}
-    d = E("presence_default.tsv")
-    c = E("presence_calibrated.tsv")
+
+    d, c = E("presence_default.tsv"), E("presence_calibrated.tsv")
     d["op"], c["op"] = "default", "calibrated"
-    per_sample = pd.concat([d, c], ignore_index=True)
-    out["per_sample"] = r(per_sample[["family", "scenario", "tool", "sample", "split", "op", "tp", "fp", "fn", "n_called"]])
-    out["pooled"] = r(pooled(per_sample, ["family", "scenario", "tool", "split", "op"]))
-    thr = c.groupby(["family", "scenario", "tool"]).threshold.first().reset_index()
-    out["thresholds"] = r(thr, 6)
-    out["aupr"] = r(E("aupr.tsv"))
+    ps = pd.concat([d, c], ignore_index=True)
+    p = pooled(ps, ["family", "scenario", "tool", "split", "op"])
+    thr = c.groupby(["family", "scenario", "tool"]).threshold.first().rename("calibrated_threshold").reset_index()
+    p = p.merge(thr, how="left")
+    out["pooled"] = p
+
     pr = E("pr_curves.tsv")
     thin = []
     for _, g in pr.groupby(["family", "scenario", "tool", "split"]):
-        g = g.sort_values("recall")
+        g = g.sort_values("threshold", ascending=False)
         if len(g) > 80:
             g = g.iloc[np.unique(np.linspace(0, len(g) - 1, 80).astype(int))]
         thin.append(g)
-    out["pr"] = r(pd.concat(thin)[["family", "scenario", "tool", "split", "threshold", "precision", "recall"]], 5)
+    out["pr"] = pd.concat(thin)[["family", "scenario", "tool", "split", "threshold", "precision", "recall", "f1"]]
+
     rba = E("recall_by_abundance.tsv")
-    out["recall_bins"] = r(rba.groupby(["family", "scenario", "tool", "split", "bin"])[["n_pos", "det_default", "det_calibrated"]]
-                           .sum().reset_index())
-    ab = E("abundance_error.tsv")
-    out["abundance"] = r(ab.groupby(["family", "scenario", "tool", "split", "kind"])[["l1", "bray_curtis"]].mean().reset_index())
-    for f in ("metapresence_grid_calibrated.tsv",):
-        if os.path.exists(os.path.join(a.eval, f)):
-            out["mp_grid_best"] = r(E(f))
-    res = E("resources.tsv")
-    res["tool"] = res.step.str.split("/").str[-1]
-    out["resources"] = r(res.groupby(["step", "tool"]).agg(seconds=("seconds", "sum"), max_rss_mb=("max_rss_mb", "max"),
-                                                          n=("item", "count")).reset_index(), 1)
-    # genome-level Metapresence metrics with labels
-    truth = pd.concat([pd.read_csv(p, sep="\t", dtype={"species_taxid": str})
-                       for p in glob.glob(os.path.join(a.workdir, "truth", "*", "*.tsv")) if not p.endswith("summary.tsv")])
+    out["recall_bins"] = rba.groupby(["family", "scenario", "tool", "split", "bin"])[
+        ["n_pos", "det_default", "det_calibrated"]].sum().reset_index()
+
+    # truth tables
+    truth = pd.concat([pd.read_csv(f, sep="\t", dtype={"species_taxid": str})
+                       for f in glob.glob(os.path.join(a.workdir, "truth", "*", "*.tsv")) if not f.endswith("summary.tsv")])
     lab = {(s, t): l for s, t, l in zip(truth["sample"], truth.species_taxid, truth.label)}
+    tab = {(s, t): v for s, t, v in zip(truth["sample"], truth.species_taxid, truth.abund_seq)}
+    tname = {(s, t): n for s, t, n in zip(truth["sample"], truth.species_taxid, truth.species_name)}
+    split_of = ps.drop_duplicates(["family", "sample"]).set_index(["family", "sample"]).split.to_dict()
+
+    # errors at the default operating point
+    rows = []
+    for f in glob.glob(os.path.join(a.workdir, "parsed", "*", "*", "*", "*.tsv")):
+        if f.endswith(".genomes.tsv"):
+            continue
+        fam, scen, tool = f.split("/")[-4:-1]
+        s = os.path.basename(f)[:-4]
+        if (fam, s) not in split_of:
+            continue
+        x = pd.read_csv(f, sep="\t", dtype={"species_taxid": str})
+        called = x[x.called == 1]
+        for r in called.itertuples():
+            l = lab.get((s, r.species_taxid), "negative")
+            if l in ("negative", "ambiguous"):
+                rows.append(dict(family=fam, scenario=scen, tool=tool, sample=s, split=split_of[(fam, s)],
+                                 kind="FP" if l == "negative" else "ambiguous", species=r.species_name, reads=int(r.n_reads),
+                                 true_abundance=tab.get((s, r.species_taxid))))
+        cset = set(called.species_taxid)
+        for (ts, tt), l in lab.items():
+            if ts == s and l == "positive" and tt not in cset:
+                rows.append(dict(family=fam, scenario=scen, tool=tool, sample=s, split=split_of[(fam, s)], kind="FN",
+                                 species=tname[(ts, tt)], reads=None, true_abundance=tab.get((ts, tt))))
+    out["errors"] = pd.DataFrame(rows)
+
+    # genome-level Metapresence metrics
     gens = []
-    for p in glob.glob(os.path.join(a.workdir, "parsed", "*", "*", "metapresence_*", "*.genomes.tsv")):
-        fam, scen, tool = p.split("/")[-4:-1]
-        s = os.path.basename(p)[: -len(".genomes.tsv")]
-        g = pd.read_csv(p, sep="\t", dtype={"species_taxid": str})
-        g = g[g.read_count >= 1]
-        g["label"] = [{"positive": "TP", "ambiguous": "ambiguous", "undetectable": "TP"}.get(lab.get((s, t)), "FP")
+    for f in glob.glob(os.path.join(a.workdir, "parsed", "*", "*", "metapresence_*", "*.genomes.tsv")):
+        fam, scen, tool = f.split("/")[-4:-1]
+        s = os.path.basename(f)[: -len(".genomes.tsv")]
+        if (fam, s) not in split_of:
+            continue
+        g = pd.read_csv(f, sep="\t", dtype={"species_taxid": str})
+        g = g[g.read_count >= a.min_genome_reads].copy()
+        g["label"] = [{"positive": "TP", "undetectable": "TP", "ambiguous": "ambiguous"}.get(lab.get((s, t)), "FP")
                       for t in g.species_taxid]
-        g["family"], g["scenario"], g["tool"], g["sample"] = fam, scen, tool, s
+        g["family"], g["scenario"], g["tool"], g["sample"], g["split"] = fam, scen, tool, s, split_of[(fam, s)]
         gens.append(g)
-    if gens:
-        gg = pd.concat(gens, ignore_index=True)
-        gg["FUG1"] = pd.to_numeric(gg.FUG1, errors="coerce")
-        out["mp_genomes"] = r(gg[["family", "scenario", "tool", "sample", "species_taxid", "coverage", "BER", "FUG1",
-                                 "read_count", "called", "label"]], 4)
-    with open(a.out, "w") as fh:
-        json.dump(out, fh, separators=(",", ":"))
-    print({k: len(v) for k, v in out.items()})
+    gg = pd.concat(gens, ignore_index=True)
+    gg["FUG1"] = pd.to_numeric(gg.FUG1, errors="coerce")
+    out["mp_genomes"] = gg[["family", "scenario", "tool", "sample", "split", "genome_id", "species_taxid", "coverage",
+                            "BER", "FUG1", "read_count", "called", "label"]]
+
+    # resources: seconds per Gbp of reads, peak RSS
+    gbp = {}
+    for f in glob.glob(os.path.join(a.workdir, "truth", "*", "*.summary.tsv")):
+        x = pd.read_csv(f, sep="\t")
+        gbp[x["sample"].iloc[0]] = x.total_bases.iloc[0] / 1e9
+    res = []
+    for f in glob.glob(os.path.join(a.workdir, "benchmarks", "*", "*", "*", "*.tsv")):
+        fam, scen, step = f.split("/")[-4:-1]
+        if fam == "build":
+            continue
+        s = os.path.basename(f)[:-4]
+        b = pd.read_csv(f, sep="\t")
+        res.append(dict(family=fam, scenario=scen, step=step, sample=s, seconds=b.s.iloc[0], max_rss_mb=b.max_rss.iloc[0],
+                        gbp=gbp.get(s, np.nan)))
+    r = pd.DataFrame(res)
+    r = r.groupby(["family", "scenario", "step"]).agg(seconds=("seconds", "sum"), gbp=("gbp", "sum"),
+                                                     max_rss_mb=("max_rss_mb", "max"), runs=("sample", "count")).reset_index()
+    r["seconds_per_gbp"] = r.seconds / r.gbp
+    builds = []
+    for f in glob.glob(os.path.join(a.workdir, "benchmarks", "build", "*", "*", "*.tsv")):
+        fam, scen = f.split("/")[-3:-1]
+        b = pd.read_csv(f, sep="\t")
+        builds.append(dict(family=fam, scenario=scen, step=os.path.basename(f)[:-4] + "_build", seconds=b.s.iloc[0],
+                           max_rss_mb=b.max_rss.iloc[0]))
+    out["resources"] = pd.concat([r, pd.DataFrame(builds)], ignore_index=True)
+
+    for k, df in out.items():
+        with open(os.path.join(a.outdir, f"{k}.json"), "w") as fh:
+            json.dump({"rows": recs(df), "meta": [
+                {"label": "report_data.py", "value": code, "type": "code", "lang": "python"},
+                {"label": "Input", "value": "eval/*.tsv, parsed/, truth/ and benchmarks/ of the benchmark work directory"},
+                {"label": "Pipeline", "value": "github.com/brambloemen/metapresence_lr, benchmark/ (Snakemake)"}]},
+                fh, separators=(",", ":"), allow_nan=False)
+        print(k, len(df))
 
 
 if __name__ == "__main__":
