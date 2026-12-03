@@ -93,6 +93,9 @@ Evaluation (`workflow/scripts/evaluate.py`) is done at species rank and covers:
 * Bracken is not designed for long reads. It is used for abundance only, never for presence.
 * KMA 1.6.8 is used instead of KAPTAIN's documented 1.6.2, which is not on bioconda.
 * Metapresence's default `min_reads = 80` was set for short reads. With 10 kb reads that is about 0.1× coverage, so the FUG branch of the rule rarely applies. The grid and calibrated results show what that costs.
+* **Cloud run only, because of RAM (15 GB):**
+  * Plain `kma index` needs about 40 MB of RAM per Mbp of reference, so the cloud builds the KMA index with minimizers (`kma_index_opts: "-k 31 -m 16"`, about 9 MB/Mbp). This changes KMA's seeding but not its alignment-based template identity, which is KAPTAIN's score.
+  * The shared DBs are capped at about 1 Gbp (`max_bases`). The HPC config uses KAPTAIN's default index and 2.2–2.5 Gbp DBs.
 * The cloud run streams ZymoGut from SRA in 20 evenly spaced windows of consecutive reads instead of drawing a random subsample (`sra_mode: {mocks: stream}`), because the full run (35 GB) does not fit on the VM's disk.
 
 ## Layout
