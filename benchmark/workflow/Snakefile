@@ -1,0 +1,40 @@
+# Long-read species-presence benchmark: Metapresence (long-read mode) vs KAPTAIN, Kraken2, sylph, Metabuli.
+# Run from the benchmark/ directory:
+#   snakemake --profile profiles/local --configfile config/config.cloud.yaml
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml
+from snakemake.utils import min_version
+
+min_version("8.0")
+
+
+include: "rules/common.smk"
+include: "rules/data.smk"
+include: "rules/refdb.smk"
+include: "rules/refdb_production.smk"
+include: "rules/truth.smk"
+include: "rules/tools.smk"
+include: "rules/evaluate.smk"
+
+
+rule all:
+    input:
+        f"results/{config.get('run_name', 'run')}",
+
+
+rule data:
+    """Only download and subsample the reads."""
+    input:
+        [fastq(s) for s in SAMPLES],
+
+
+class _WC:
+    def __init__(self, family, scenario):
+        self.family, self.scenario = family, scenario
+
+
+rule databases:
+    """Only download/build the reference databases of all configured scenarios."""
+    input:
+        sorted({p for fam in FAMILIES for sc in SCENARIOS
+                for k in ("mmi", "mp_genomes", "kma", "kaptain_genomes", "kraken2", "sylph", "sylph_genomes", "metabuli")
+                for p in ([dbf(k)(_WC(fam, sc))] if k != "sylph" else dbf(k)(_WC(fam, sc)))}),

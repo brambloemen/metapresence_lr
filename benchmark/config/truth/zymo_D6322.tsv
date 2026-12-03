@@ -1,0 +1,9 @@
+genome_id	zip_member	species_taxid	species_name	strain	theoretical_gdna_pct
+zymo_D6322_Bsubtilis	D6322.refseq/Genomes/Bacillus_subtilis_complete_genome.fasta	1423	Bacillus subtilis	Zymo D6322	14
+zymo_D6322_Saureus	D6322.refseq/Genomes/Staphylococcus_aureus_complete_genome.fasta	1280	Staphylococcus aureus	Zymo D6322	14
+zymo_D6322_Senterica	D6322.refseq/Genomes/Salmonella_enterica_complete_genome.fasta	28901	Salmonella enterica	Zymo D6322	14
+zymo_D6322_Lmonocytogenes	D6322.refseq/Genomes/Listeria_monocytogenes_complete_genome.fasta	1639	Listeria monocytogenes	Zymo D6322	14
+zymo_D6322_Ecoli	D6322.refseq/Genomes/Escherichia_coli_complete_genome.fasta	562	Escherichia coli	Zymo D6322	14
+zymo_D6322_Efaecalis	D6322.refseq/Genomes/Enterococcus_faecalis_complete_genome.fasta	1351	Enterococcus faecalis	Zymo D6322	14
+zymo_D6322_Paeruginosa	D6322.refseq/Genomes/Pseudomonas_aeruginosa_complete_genome.fasta	287	Pseudomonas aeruginosa	Zymo D6322	14
+zymo_D6322_Scerevisiae	D6322.refseq/Genomes/Saccharomyces_cerevisiae_draft_genome.fasta	4932	Saccharomyces cerevisiae	Zymo D6322	2

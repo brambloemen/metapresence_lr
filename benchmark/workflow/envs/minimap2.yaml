@@ -1,0 +1,9 @@
+name: bench-minimap2
+channels: [conda-forge, bioconda]
+dependencies:
+  - minimap2=2.31
+  - samtools
+  - python=3.11
+  - numpy
+  - pysam
+  - matplotlib-base

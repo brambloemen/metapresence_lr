@@ -1,0 +1,49 @@
+# Cloud run: shared reference DBs (identical genome set for every tool), subsampled data.
+run_name: cloud_shared_db
+workdir: /home/user/bench_work
+envs_dir: /home/user/bench_envs          # pre-built envs; remove to let Snakemake build them from workflow/envs/*.yaml
+repo_root: ..                            # Metapresence checkout under test (relative to benchmark/)
+threads: 4
+seed: 11
+scenarios: [S1, S2]
+refdb_mode: shared
+taxdump_url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip
+assembly_summary_groups: [bacteria, archaea, fungi]
+
+tools: [metapresence_lr, metapresence_v1, kaptain, kraken2, kraken2_conf01, sylph, metabuli]
+kaptain_fdrs: [1, 5, 10, 15]
+kaptain_subsampling: None
+kraken2_confidence: {kraken2: 0.0, kraken2_conf01: 0.1}
+bracken: true
+bracken_read_length: 1000
+sylph_permissive_ani: 85
+metabuli_max_ram_gb: 12
+ambiguous_min_reads: 5
+sra_mode: {mocks: stream}   # disk-limited cloud: read ZymoGut remotely in 20 evenly spaced windows (HMW/Oral were fully downloaded)
+
+mem_mb: {minimap2: 12000, metapresence: 8000, kaptain: 12000, kraken2: 8000, sylph: 6000, metabuli: 13000,
+         minimap2_index: 12000, kma_index: 12000, kraken2_build: 13000, sylph_build: 6000, metabuli_build: 13000}
+
+families:
+  microbench:
+    enabled: true
+    preset: map-ont
+    monocultures: all
+    mixtures: [mix_1, mix_2, mix_3]
+    mocks: [zymo_hmw, zymo_gut, zymo_oral]
+    mono_bases: 4.0e8
+    mock_bases: 2.0e9
+    mixture_bases: 1.0e9
+    calibration: "^(mono_|mix_)"         # thresholds tuned here, reported on the Zymo mocks
+    selection: {decoys_per_genus: 5, decoys_per_family: 3, background: 150, max_bases: 2.2e9,
+                extra_species: [623, 624, 564, 1313, 1303]}   # Shigella flexneri/sonnei/E. fergusonii, S. pneumoniae/oralis
+  cami2_gut:
+    enabled: true
+    preset: map-pb
+    base_url: https://frl.publisso.de/data/frl:6425518/gastrooral_pbsim
+    truth_samples: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12]
+    samples: [0, 1, 2, 3, 4]
+    sample_bases: 1.0e9
+    expected_bases: 5.0e9
+    calibration: "^cami2_gut_(0|1)$"
+    selection: {decoys_per_genus: 2, decoys_per_family: 1, background: 100, max_bases: 2.0e9, extra_species: []}
