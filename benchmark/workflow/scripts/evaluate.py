@@ -185,7 +185,7 @@ def main():
                 if len(b):
                     rba.append(dict(family=fam, scenario=scen, tool=tool, sample=s, split=split_of[s], bin=lab, n_pos=len(b),
                                     det_default=int(b.species_taxid.isin(cd).sum()),
-                                    det_calibrated=int(b.species_taxid.isin(cc).sum())))
+                                    det_calibrated=int(b.species_taxid.isin(cc).sum()) if thr is not None else np.nan))  # nan: no calibration samples
         # --- abundance error (default calls), sequence- and genome-based where available
         for s in samples:
             t = truths[s]
