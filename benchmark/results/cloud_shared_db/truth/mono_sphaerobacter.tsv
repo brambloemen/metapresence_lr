@@ -1,0 +1,4 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_sphaerobacter	2057	Sphaerobacter thermophilus	1	26326	392286616	0.999636	0.999678	positive
+mono_sphaerobacter	19	Syntrophotalea carbinolica	0	6	66546	0.000169574	0.000184749	ambiguous
+mono_sphaerobacter	103690	Nostoc sp. PCC 7120 = FACHB-418	0	6	53289	0.000135793	7.52027e-05	ambiguous

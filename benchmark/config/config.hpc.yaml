@@ -1,0 +1,84 @@
+# HPC run: full-depth data, shared DBs (S1 exact, S2 strain swap) AND each tool's production DB ("prod").
+# Usage (from benchmark/):
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml --conda-create-envs-only
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml data databases   # downloads (head node) + DB builds
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml
+run_name: hpc
+workdir: /scratch/CHANGE_ME/metapresence_benchmark     # <- large scratch space (~1.5 TB with production DBs)
+repo_root: ..
+threads: 16
+seed: 11
+scenarios: [S1, S2, prod]
+taxdump_url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip
+assembly_summary_groups: [bacteria, archaea, fungi]
+
+tools: [metapresence_lr, metapresence_v1, kaptain, kraken2, kraken2_conf01, sylph, metabuli]
+kaptain_fdrs: [1, 5, 10, 15]
+kaptain_subsampling: None        # KAPTAIN default subsamples; None = all reads, same input for every tool
+kraken2_confidence: {kraken2: 0.0, kraken2_conf01: 0.1}
+kraken2_memory_mapping: false    # true if nodes have < ~80 GB RAM for PlusPF
+bracken: true
+bracken_read_length: 1000
+sylph_permissive_ani: 85
+metabuli_max_ram_gb: 128
+ambiguous_min_reads: 5
+
+# memory per rule (MB); production-DB runs dominate
+mem_mb: {minimap2: 64000, metapresence: 32000, kaptain: 160000, kraken2: 100000, sylph: 48000, metabuli: 140000,
+         minimap2_index: 32000, minimap2_index_prod: 160000, kma_index: 64000, kraken2_build: 120000,
+         sylph_build: 32000, metabuli_build: 120000}
+
+production:
+  # Each block either downloads (url) or links an existing directory on the cluster (path: /db/...).
+  kaptain:
+    db_url: https://zenodo.org/records/17435876/files/kma_db.tar.gz          # 87 GB
+    lookup_url: https://zenodo.org/records/17435876/files/kma_db_lookup.tsv
+    # path: /path/to/existing/kaptain_db      # directory with kma_db.* and kma_db_lookup.tsv
+  kraken2:
+    url: https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_20261022.tar.gz # PlusPF incl. fungi (Zymo yeasts)
+    # path: /path/to/k2_pluspf
+  sylph:
+    urls:   # check http://faust.compbio.cs.cmu.edu/sylph-stuff/ (or the sylph wiki) for the current file names
+      - http://faust.compbio.cs.cmu.edu/sylph-stuff/gtdb-r226-c200-dbv1.syldb
+      - http://faust.compbio.cs.cmu.edu/sylph-stuff/fungi-refseq-2024-07-25-c200-v0.3.syldb
+    gtdb_metadata_urls:   # GTDB genome -> NCBI taxid mapping
+      - https://data.gtdb.ecogenomic.org/releases/release226/226.0/bac120_metadata_r226.tsv.gz
+      - https://data.gtdb.ecogenomic.org/releases/release226/226.0/ar53_metadata_r226.tsv.gz
+    # path: /path/to/dir/with/syldbs
+  metabuli:
+    url: CHANGE_ME   # NCBI-taxonomy RefSeq DB tarball from the Metabuli README (taxids must be NCBI), or set path:
+    # path: /path/to/metabuli/refseq_db
+  metapresence:
+    index_batch: 32G   # minimap2 -I; mapping uses --split-prefix
+
+families:
+  microbench:
+    enabled: true
+    preset: map-ont
+    monocultures: all
+    mixtures: [mix_1, mix_2, mix_3]
+    mocks: [zymo_hmw, zymo_gut, zymo_oral]
+    mono_bases: all
+    mock_bases: all
+    mixture_bases: 2.0e9     # the 30% component must fit into the smallest large monoculture run (~660 Mbp)
+    calibration: "^(mono_|mix_)"
+    selection: {decoys_per_genus: 5, decoys_per_family: 3, background: 150, max_bases: 2.2e9,
+                extra_species: [623, 624, 564, 1313, 1303]}
+  cami2_gut:
+    enabled: true
+    preset: map-pb
+    base_url: https://frl.publisso.de/data/frl:6425518/gastrooral_pbsim
+    truth_samples: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12]
+    samples: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12]
+    sample_bases: all
+    expected_bases: 5.0e9
+    calibration: "^cami2_gut_(0|1|2|3|4)$"   # 5 calibration, 5 held-out samples
+    selection: {decoys_per_genus: 5, decoys_per_family: 3, background: 150, max_bases: 2.5e9, extra_species: []}
+  custom:
+    # Slot for e.g. CAMI III once its gold standard is public: local FASTQs + a truth TSV per sample
+    # (columns: sample species_taxid species_name expected reads bases abund_seq abund_genome label).
+    enabled: false
+    preset: map-ont
+    calibration: "^$"
+    samples: {}   # name: /path/reads.fastq.gz
+    truth: {}     # name: /path/truth.tsv

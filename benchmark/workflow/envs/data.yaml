@@ -1,0 +1,10 @@
+name: bench-data
+channels: [conda-forge, bioconda]
+dependencies:
+  - sra-tools=3.4.1
+  - rasusa=5.1.1
+  - seqkit
+  - pigz
+  - samtools
+  - curl
+  - python=3.11

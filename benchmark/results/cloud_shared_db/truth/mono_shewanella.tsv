@@ -1,0 +1,4 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_shewanella	70863	Shewanella oneidensis	1	104524	395196812	0.998878	0.997839	positive
+mono_shewanella	261965	Kangiella aquimarina	0	106	429116	0.00108461	0.00206904	ambiguous
+mono_shewanella	542	Zymomonas mobilis	0	5	14595	3.68895e-05	9.17327e-05	ambiguous

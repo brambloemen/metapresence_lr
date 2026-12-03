@@ -1,0 +1,22 @@
+genome_id	zip_member	species_taxid	species_name	strain	theoretical_gdna_pct
+zymo_D6331_Fprausnitzii	D6331.refseq/genomes/Faecalibacterium_prausnitzii.fasta	853	Faecalibacterium prausnitzii	Zymo D6331	14
+zymo_D6331_Vrogosae	D6331.refseq/genomes/Veillonella_rogosae.fasta	423477	Veillonella rogosae	Zymo D6331	14
+zymo_D6331_Rhominis	D6331.refseq/genomes/Roseburia_hominis.fasta	301301	Roseburia hominis	Zymo D6331	14
+zymo_D6331_Bfragilis	D6331.refseq/genomes/Bacteroides_fragilis.fasta	817	Bacteroides fragilis	Zymo D6331	14
+zymo_D6331_Pcorporis	D6331.refseq/genomes/Prevotella_corporis.fasta	28128	Prevotella corporis	Zymo D6331	6
+zymo_D6331_Badolescentis	D6331.refseq/genomes/Bifidobacterium_adolescentis.fasta	1680	Bifidobacterium adolescentis	Zymo D6331	6
+zymo_D6331_Fnucleatum	D6331.refseq/genomes/Fusobacterium_nucleatum.fasta	851	Fusobacterium nucleatum	Zymo D6331	6
+zymo_D6331_Lfermentum	D6331.refseq/genomes/Lactobacillus_fermentum.fasta	1613	Limosilactobacillus fermentum	Zymo D6331	6
+zymo_D6331_Cdifficile	D6331.refseq/genomes/Clostridioides_difficile.fasta	1496	Clostridioides difficile	Zymo D6331	1.5
+zymo_D6331_Amuciniphila	D6331.refseq/genomes/Akkermansia_muciniphila.fasta	239935	Akkermansia muciniphila	Zymo D6331	1.5
+zymo_D6331_Msmithii	D6331.refseq/genomes/Methanobrevibacter_smithii.fasta	2173	Methanobrevibacter smithii	Zymo D6331	0.1
+zymo_D6331_Senterica	D6331.refseq/genomes/Salmonella_enterica.fasta	28901	Salmonella enterica	Zymo D6331	0.01
+zymo_D6331_Efaecalis	D6331.refseq/genomes/Enterococcus_faecalis.fasta	1351	Enterococcus faecalis	Zymo D6331	0.001
+zymo_D6331_Cperfringens	D6331.refseq/genomes/Clostridium_perfringens.fasta	1502	Clostridium perfringens	Zymo D6331	0.0001
+zymo_D6331_Ecoli_B1109	D6331.refseq/genomes/Escherichia_coli_B1109.fasta	562	Escherichia coli	B-1109	2.8
+zymo_D6331_Ecoli_JM109	D6331.refseq/genomes/Escherichia_coli_JM109.fasta	562	Escherichia coli	JM109	2.8
+zymo_D6331_Ecoli_B3008	D6331.refseq/genomes/Escherichia_coli_B3008.fasta	562	Escherichia coli	B-3008	2.8
+zymo_D6331_Ecoli_B766	D6331.refseq/genomes/Escherichia_coli_B766.fasta	562	Escherichia coli	B-766	2.8
+zymo_D6331_Ecoli_B2207	D6331.refseq/genomes/Escherichia_coli_b2207.fasta	562	Escherichia coli	B-2207	2.8
+zymo_D6331_Calbicans	D6331.refseq/genomes/Candida_albican.fasta	5476	Candida albicans	Zymo D6331	1.5
+zymo_D6331_Scerevisiae	D6331.refseq/genomes/Saccharomyces_cerevisiae.fasta	4932	Saccharomyces cerevisiae	Zymo D6331	1.5

@@ -1,0 +1,103 @@
+# Smoke test: 2 monocultures x 20 Mbp, tiny shared DB. Shares ref/ with the cloud workdir via a symlink.
+run_name: smoke_test
+workdir: /home/user/bench_test
+envs_dir: /home/user/bench_envs
+repo_root: ..
+threads: 4
+seed: 11
+scenarios:
+- S1
+refdb_mode: shared
+taxdump_url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip
+assembly_summary_groups:
+- bacteria
+- archaea
+- fungi
+tools:
+- metapresence_lr
+- metapresence_v1
+- kaptain
+- kraken2
+- kraken2_conf01
+- sylph
+- metabuli
+kaptain_fdrs:
+- 1
+- 5
+- 10
+- 15
+kaptain_subsampling: None
+kma_index_opts: -k 31 -m 16
+kraken2_confidence:
+  kraken2: 0.0
+  kraken2_conf01: 0.1
+bracken: true
+bracken_read_length: 1000
+sylph_permissive_ani: 85
+metabuli_max_ram_gb: 12
+ambiguous_min_reads: 5
+mem_mb:
+  minimap2: 12000
+  metapresence: 8000
+  kaptain: 12000
+  kraken2: 8000
+  sylph: 6000
+  metabuli: 13000
+  minimap2_index: 12000
+  kma_index: 12000
+  kraken2_build: 13000
+  sylph_build: 6000
+  metabuli_build: 13000
+families:
+  microbench:
+    enabled: true
+    preset: map-ont
+    monocultures:
+    - mono_ecoli
+    - mono_kangiella
+    mixtures: []
+    mocks: []
+    mono_bases: 4.0e8
+    mock_bases: 2.0e9
+    mixture_bases: 1.0e9
+    calibration: ^mono_ecoli$
+    selection:
+      decoys_per_genus: 1
+      decoys_per_family: 0
+      background: 5
+      max_bases: 2200000000.0
+      extra_species:
+      - 623
+  cami2_gut:
+    enabled: false
+    preset: map-pb
+    base_url: https://frl.publisso.de/data/frl:6425518/gastrooral_pbsim
+    truth_samples:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 9
+    - 10
+    - 11
+    - 12
+    samples:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    sample_bases: 1.0e9
+    expected_bases: 5.0e9
+    calibration: ^cami2_gut_(0|1)$
+    selection:
+      decoys_per_genus: 2
+      decoys_per_family: 1
+      background: 100
+      max_bases: 2.0e9
+      extra_species: []
+fastq_override:
+  mono_ecoli: /home/user/bench_test/reads/mono_ecoli.fastq.gz
+  mono_kangiella: /home/user/bench_test/reads/mono_kangiella.fastq.gz

@@ -1,0 +1,9 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_sagittula	52603	Sagittula stellata	1	1006	300338	0.272806	0.204687	positive
+mono_sagittula	103690	Nostoc sp. PCC 7120 = FACHB-418	0	154	299986	0.272487	0.149984	ambiguous
+mono_sagittula	81462	Thermanaerovibrio acidaminovorans	0	160	162110	0.14725	0.316215	ambiguous
+mono_sagittula	54736	Salmonella bongori	0	103	103340	0.0938669	0.083543	ambiguous
+mono_sagittula	19	Syntrophotalea carbinolica	0	46	73472	0.0667369	0.0722651	ambiguous
+mono_sagittula	34103	Sphaerotilus natans	0	10	60037	0.0545335	0.0471331	ambiguous
+mono_sagittula	60893	Desulfobacca acetoxidans	0	29	52297	0.047503	0.0574452	ambiguous
+mono_sagittula	2190	Methanocaldococcus jannaschii	0	23	20677	0.0187816	0.0428492	ambiguous

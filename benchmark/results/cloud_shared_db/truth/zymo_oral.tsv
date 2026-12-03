@@ -1,0 +1,13 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+zymo_oral	29466	Veillonella parvula	1	54375	410777572	0.207379	0.213813	positive
+zymo_oral	28449	Neisseria subflava	1	58205	376716103	0.190183	0.19481	positive
+zymo_oral	28133	Prevotella nigrescens	1	53628	324289352	0.163716	0.137155	positive
+zymo_oral	1318	Streptococcus parasanguinis	1	42206	222997114	0.112579	0.118513	positive
+zymo_oral	729	Haemophilus parainfluenzae	1	26583	195267240	0.0985797	0.103533	positive
+zymo_oral	2047	Rothia dentocariosa	1	19173	150418725	0.0759381	0.0693527	positive
+zymo_oral	28037	Streptococcus mitis	1	21458	140546126	0.070954	0.0853982	positive
+zymo_oral	1660	Schaalia odontolytica	1	10729	85045995	0.042935	0.0393244	positive
+zymo_oral	837	Porphyromonas gingivalis	1	4643	31300381	0.0158018	0.0148308	positive
+zymo_oral	1304	Streptococcus salivarius	1	5995	21365280	0.0107862	0.0110495	positive
+zymo_oral	1309	Streptococcus mutans	1	2082	17393559	0.00878105	0.00978699	positive
+zymo_oral	851	Fusobacterium nucleatum	1	1393	4608875	0.00232677	0.0023991	positive

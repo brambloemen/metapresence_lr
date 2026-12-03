@@ -1,0 +1,5 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_salmonella	54736	Salmonella bongori	1	54591	394592338	0.999209	0.999142	positive
+mono_salmonella	103690	Nostoc sp. PCC 7120 = FACHB-418	0	16	120796	0.000305887	0.000189162	ambiguous
+mono_salmonella	60893	Desulfobacca acetoxidans	0	7	71471	0.000180983	0.000245892	ambiguous
+mono_salmonella	19	Syntrophotalea carbinolica	0	9	55139	0.000139626	0.000169865	ambiguous

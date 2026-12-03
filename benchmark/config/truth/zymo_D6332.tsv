@@ -1,0 +1,13 @@
+genome_id	zip_member	species_taxid	species_name	strain	theoretical_gdna_pct
+zymo_D6332_Fnucleatum	Fusobacterium nucleatum.fasta	851	Fusobacterium nucleatum	Zymo D6332	NA
+zymo_D6332_Hparainfluenzae	Haemophilus parainfluenzae.fasta	729	Haemophilus parainfluenzae	Zymo D6332	NA
+zymo_D6332_Nsubflava	Neisseria subflava.fasta	28449	Neisseria subflava	Zymo D6332	NA
+zymo_D6332_Pgingivalis	Porphyromonas gingivalis.fasta	837	Porphyromonas gingivalis	Zymo D6332	NA
+zymo_D6332_Pnigrescens	Prvotella nigrescens.fasta	28133	Prevotella nigrescens	Zymo D6332	NA
+zymo_D6332_Rdentocariosa	Rothia dentocariosa.fasta	2047	Rothia dentocariosa	Zymo D6332	NA
+zymo_D6332_Sodontolytica	Schaalia odontolytica.fasta	1660	Schaalia odontolytica	Zymo D6332	NA
+zymo_D6332_Smitis	Streptococcus mitis.fasta	28037	Streptococcus mitis	Zymo D6332	NA
+zymo_D6332_Smutans	Streptococcus mutans.fasta	1309	Streptococcus mutans	Zymo D6332	NA
+zymo_D6332_Sparasanguinis	Streptococcus parasanguinis.fasta	1318	Streptococcus parasanguinis	Zymo D6332	NA
+zymo_D6332_Ssalivarius	Streptococcus salivarius.fasta	1304	Streptococcus salivarius	Zymo D6332	NA
+zymo_D6332_Vparvula	Veillonella parvula.fasta	29466	Veillonella parvula	Zymo D6332	NA

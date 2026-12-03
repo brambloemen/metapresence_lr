@@ -1,0 +1,9 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_sphaerotilus	34103	Sphaerotilus natans	1	98593	351459295	0.998806	0.998679	positive
+mono_sphaerotilus	103690	Nostoc sp. PCC 7120 = FACHB-418	0	71	140725	0.000399924	0.000254659	ambiguous
+mono_sphaerotilus	19	Syntrophotalea carbinolica	0	52	105560	0.000299989	0.000375794	ambiguous
+mono_sphaerotilus	54736	Salmonella bongori	0	66	60587	0.000172181	0.000177282	ambiguous
+mono_sphaerotilus	95486	Burkholderia cenocepacia	0	17	34045	9.67519e-05	5.51539e-05	ambiguous
+mono_sphaerotilus	81462	Thermanaerovibrio acidaminovorans	0	38	33487	9.51661e-05	0.000236425	ambiguous
+mono_sphaerotilus	60893	Desulfobacca acetoxidans	0	28	24379	6.92822e-05	9.69253e-05	ambiguous
+mono_sphaerotilus	2190	Methanocaldococcus jannaschii	0	12	13098	3.7223e-05	9.82437e-05	ambiguous

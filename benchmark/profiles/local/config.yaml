@@ -1,0 +1,8 @@
+cores: 4
+use-conda: true
+conda-frontend: conda
+rerun-incomplete: true
+keep-going: true
+printshellcmds: false
+latency-wait: 30
+resources: [mem_mb=14000]

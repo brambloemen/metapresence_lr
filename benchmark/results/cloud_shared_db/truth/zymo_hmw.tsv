@@ -1,0 +1,10 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+zymo_hmw	28901	Salmonella enterica	1	174958	573456736	0.295376	0.239938	positive
+zymo_hmw	1351	Enterococcus faecalis	1	51983	311931279	0.16067	0.218322	positive
+zymo_hmw	562	Escherichia coli	1	114646	290050124	0.149399	0.11893	positive
+zymo_hmw	1280	Staphylococcus aureus	1	32906	241796719	0.124545	0.176367	positive
+zymo_hmw	1639	Listeria monocytogenes	1	22742	180262455	0.0928496	0.119971	positive
+zymo_hmw	287	Pseudomonas aeruginosa	1	32353	171819364	0.0885007	0.0503773	positive
+zymo_hmw	1423	Bacillus subtilis	1	19838	146517931	0.0754684	0.0721242	positive
+zymo_hmw	4932	Saccharomyces cerevisiae	1	3660	25606929	0.0131896	0.00397064	positive
+zymo_hmw	5476	Candida albicans	0	13	4788	2.4662e-06	7.58253e-07	ambiguous

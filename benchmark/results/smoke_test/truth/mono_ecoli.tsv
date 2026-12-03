@@ -1,0 +1,2 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_ecoli	562	Escherichia coli	1	1787	19909776	1	1	positive

@@ -1,0 +1,3 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_kangiella	261965	Kangiella aquimarina	1	108061	401375677	0.999774	0.999881	positive
+mono_kangiella	70863	Shewanella oneidensis	0	22	90289	0.000224898	0.000117784	ambiguous

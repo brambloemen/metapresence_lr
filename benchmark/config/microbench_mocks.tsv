@@ -1,0 +1,4 @@
+sample	run_acc	total_bases	composition	description
+zymo_hmw	ERR15459724	54337152257	zymo_D6322	ZymoBIOMICS HMW DNA Standard D6322, dorado 1.0.0 sup 5.2.0
+zymo_gut	ERR15459768	46500885978	zymo_D6331	ZymoBIOMICS Gut Microbiome Standard D6331, dorado 1.0.0 sup 5.2.0
+zymo_oral	ERR15459767	7529740331	zymo_D6332	ZymoBIOMICS Oral Microbiome Standard D6332, dorado 1.0.0 sup 5.2.0

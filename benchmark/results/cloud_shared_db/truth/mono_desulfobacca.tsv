@@ -1,0 +1,6 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_desulfobacca	60893	Desulfobacca acetoxidans	1	51196	389325103	0.999242	0.999594	positive
+mono_desulfobacca	95486	Burkholderia cenocepacia	0	8	106267	0.000272745	0.000111176	ambiguous
+mono_desulfobacca	103690	Nostoc sp. PCC 7120 = FACHB-418	0	9	61822	0.000158672	7.22471e-05	ambiguous
+mono_desulfobacca	34103	Sphaerotilus natans	0	7	49413	0.000126823	9.06738e-05	ambiguous
+mono_desulfobacca	287	Pseudomonas aeruginosa	0	5	32246	8.27626e-05	4.00108e-05	ambiguous

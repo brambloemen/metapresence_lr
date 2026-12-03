@@ -1,0 +1,39 @@
+# SLURM profile (Snakemake >= 8, needs: pip install snakemake-executor-plugin-slurm)
+# Usage, from benchmark/:
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml --conda-create-envs-only   # on the head node first
+#   snakemake --profile profiles/slurm --configfile config/config.hpc.yaml
+executor: slurm
+jobs: 50
+use-conda: true
+conda-prefix: .snakemake/conda          # point to a shared filesystem if the default is not
+rerun-incomplete: true
+keep-going: true
+latency-wait: 120
+retries: 1
+default-resources:
+  slurm_partition: ""                   # <- set your partition (or slurm_account) here
+  runtime: 720                          # minutes
+  mem_mb: 16000
+set-threads:
+  map_reads: 16
+  metapresence_lr: 16
+  metapresence_v1: 16
+  kaptain: 16
+  kraken2: 16
+  sylph: 16
+  metabuli: 16
+  truth_panel_map: 16
+  minimap2_index: 16
+  kraken2_db: 32
+  metabuli_db: 32
+  sylph_db: 16
+set-resources:
+  kraken2_db: {mem_mb: 120000, runtime: 2880}
+  metabuli_db: {mem_mb: 120000, runtime: 2880}
+  kma_index: {mem_mb: 64000, runtime: 1440}
+  kaptain: {mem_mb: 160000, runtime: 1440}
+  kraken2: {mem_mb: 100000}
+  metabuli: {mem_mb: 140000}
+  metapresence_lr: {mem_mb: 32000, runtime: 1440}
+  metapresence_v1: {mem_mb: 32000, runtime: 1440}
+  map_reads: {mem_mb: 64000}

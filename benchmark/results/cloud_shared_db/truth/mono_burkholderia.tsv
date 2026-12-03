@@ -1,0 +1,8 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_burkholderia	95486	Burkholderia cenocepacia	1	32365	55208558	0.98825	0.976092	positive
+mono_burkholderia	103690	Nostoc sp. PCC 7120 = FACHB-418	0	125	213879	0.0038285	0.00422394	ambiguous
+mono_burkholderia	19	Syntrophotalea carbinolica	0	128	208299	0.00372861	0.00809281	ambiguous
+mono_burkholderia	54736	Salmonella bongori	0	109	89202	0.00159674	0.00284854	ambiguous
+mono_burkholderia	81462	Thermanaerovibrio acidaminovorans	0	46	62640	0.00112127	0.00482648	ambiguous
+mono_burkholderia	60893	Desulfobacca acetoxidans	0	33	59665	0.00106802	0.00258882	ambiguous
+mono_burkholderia	2190	Methanocaldococcus jannaschii	0	11	11686	0.000209183	0.000956593	ambiguous

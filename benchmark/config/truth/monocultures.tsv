@@ -1,0 +1,16 @@
+sample	run_acc	total_bases	species_taxid	species_name	strain	assembly
+mono_anabaena	ERR15459729	737552152	103690	Nostoc sp. PCC 7120 = FACHB-418	PCC 7120 / DSM 107007	GCF_000009705.1
+mono_burkholderia	ERR15459749	98725342	95486	Burkholderia cenocepacia	J2315 / DSM 16553	GCF_000009485.1
+mono_desulfobacca	ERR15459765	739285444	60893	Desulfobacca acetoxidans	ASRB2 / DSM 11109	GCF_000195295.1
+mono_ecoli	ERR17025883	2077119077	562	Escherichia coli	K-12 MG1655 / DSM 18039	GCF_000005845.2
+mono_kangiella	ERR17025944	2022155191	261965	Kangiella aquimarina	SW-154 / DSM 16071	GCF_034479125.1
+mono_meiothermus	ERR17025968	2317285335	277	Meiothermus ruber	21 / DSM 1279	GCF_000024425.1
+mono_methanocaldococcus	ERR15459741	716710074	2190	Methanocaldococcus jannaschii	JAL-1 / DSM 2661	GCF_000091665.1
+mono_pelobacter	ERR17026035	742914067	19	Syntrophotalea carbinolica	Bd1 / DSM 2380	GCF_000012885.1
+mono_sagittula	ERR15459745	51618966	52603	Sagittula stellata	E-37 / DSM 11524	GCF_039724765.1
+mono_salmonella	ERR15459753	742848630	54736	Salmonella bongori	1224.72 / DSM 13772	GCF_000252995.1
+mono_shewanella	ERR17026041	663694893	70863	Shewanella oneidensis	MR-1 / ATCC 700550	GCF_000146165.2
+mono_sphaerobacter	ERR15459761	741245186	2057	Sphaerobacter thermophilus	S 6022 / DSM 20745	GCF_000024985.1
+mono_sphaerotilus	ERR15459737	722009666	34103	Sphaerotilus natans	6 / DSM 6575	GCF_000689195.1
+mono_thermanaerovibrio	ERR15459733	752715354	81462	Thermanaerovibrio acidaminovorans	Su883 / DSM 6589	GCF_000024905.1
+mono_zymomonas	ERR15459757	19460776	542	Zymomonas mobilis	Barker I / DSM 22645	GCF_000218875.1

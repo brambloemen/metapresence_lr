@@ -1,0 +1,18 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+zymo_gut	562	Escherichia coli	1	56059	364439792	0.200044	0.129555	positive
+zymo_gut	817	Bacteroides fragilis	1	50975	352018333	0.193225	0.119321	positive
+zymo_gut	423477	Veillonella rogosae	1	43868	350434767	0.192356	0.284403	positive
+zymo_gut	853	Faecalibacterium prausnitzii	1	87258	278743548	0.153004	0.167538	positive
+zymo_gut	28128	Prevotella corporis	1	23067	158548664	0.0870285	0.0942221	positive
+zymo_gut	1613	Limosilactobacillus fermentum	1	54937	74931323	0.0411303	0.0688776	positive
+zymo_gut	301301	Roseburia hominis	1	15357	69841001	0.0383362	0.0353197	positive
+zymo_gut	851	Fusobacterium nucleatum	1	10322	43367120	0.0238045	0.0310246	positive
+zymo_gut	239935	Akkermansia muciniphila	1	6639	41925019	0.0230129	0.0257507	positive
+zymo_gut	1680	Bifidobacterium adolescentis	1	6211	37264286	0.0204546	0.0312325	positive
+zymo_gut	4932	Saccharomyces cerevisiae	1	3041	22635794	0.0124249	0.00308676	positive
+zymo_gut	1496	Clostridioides difficile	1	2800	17216989	0.00945053	0.00716395	positive
+zymo_gut	5476	Candida albicans	1	1605	8926155	0.00489963	0.00124317	positive
+zymo_gut	2173	Methanobrevibacter smithii	1	152	1170986	0.000642763	0.00110669	positive
+zymo_gut	28901	Salmonella enterica	1	49	243752	0.000133797	8.96913e-05	positive
+zymo_gut	1351	Enterococcus faecalis	1	6	42414	2.32813e-05	2.61068e-05	positive
+zymo_gut	1502	Clostridium perfringens	1	0	0	0	0	undetectable
