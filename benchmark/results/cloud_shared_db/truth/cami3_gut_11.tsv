@@ -1,0 +1,95 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+cami3_gut_11	371601	Bacteroides xylanisolvens	1	35473	141876711	0.159417	NA	positive
+cami3_gut_11	33039	Mediterraneibacter torques	1	22442	90134242	0.101278	NA	positive
+cami3_gut_11	338188	Bacteroides finegoldii	1	22000	88273842	0.0991872	NA	positive
+cami3_gut_11	2787083	Bacteroides sp. 1001136B_160425_E2	1	21231	84586160	0.0950436	NA	positive
+cami3_gut_11	818	Bacteroides thetaiotaomicron	1	18084	72216857	0.0811451	NA	positive
+cami3_gut_11	2025659	Bacteroides celer	1	11368	45655512	0.0512999	NA	positive
+cami3_gut_11	853	Faecalibacterium prausnitzii	1	9424	37452943	0.0420833	NA	positive
+cami3_gut_11	60172	Penicillium solitum	1	8780	34797087	0.0390991	NA	positive
+cami3_gut_11	292800	Flavonifractor plautii	1	7948	31603009	0.0355101	NA	positive
+cami3_gut_11	746128	Aspergillus fumigatus	1	7725	30904141	0.0347248	NA	positive
+cami3_gut_11	2292286	Blautia sp. OF01-4LB	1	7419	29602084	0.0332618	NA	positive
+cami3_gut_11	1034346	Dielma fastidiosa	1	5911	23800751	0.0267432	NA	positive
+cami3_gut_11	40520	Blautia obeum	1	5731	23019869	0.0258658	NA	positive
+cami3_gut_11	5076	Penicillium chrysogenum	1	4355	17466755	0.0196262	NA	positive
+cami3_gut_11	89153	[Clostridium] hylemonae	1	3702	14594170	0.0163985	NA	positive
+cami3_gut_11	328812	Parabacteroides goldsteinii	1	3355	13361629	0.0150135	NA	positive
+cami3_gut_11	47678	Bacteroides caccae	1	2754	10980785	0.0123383	NA	positive
+cami3_gut_11	649756	Anaerostipes hadrus	1	2476	9842096	0.0110589	NA	positive
+cami3_gut_11	45202	unidentified plasmid	1	1824	7380379	0.00829282	NA	positive
+cami3_gut_11	1297617	Intestinimonas butyriciproducens	1	1844	7332324	0.00823882	NA	positive
+cami3_gut_11	626940	Phascolarctobacterium succinatutens	1	1625	6579010	0.00739238	NA	positive
+cami3_gut_11	28901	Salmonella enterica	1	1589	6366482	0.00715357	NA	positive
+cami3_gut_11	487174	Barnesiella intestinihominis	1	1370	5533569	0.00621769	NA	positive
+cami3_gut_11	301301	Roseburia hominis	1	1316	5173160	0.00581272	NA	positive
+cami3_gut_11	4950	Torulaspora delbrueckii	1	1099	4435880	0.00498429	NA	positive
+cami3_gut_11	5970	Exophiala dermatitidis	1	1002	4003189	0.0044981	NA	positive
+cami3_gut_11	1328	Streptococcus anginosus	1	980	3874835	0.00435388	NA	positive
+cami3_gut_11	821	Phocaeicola vulgatus	1	873	3460357	0.00388816	NA	positive
+cami3_gut_11	626935	Collinsella tanakaei	1	845	3377275	0.00379481	NA	positive
+cami3_gut_11	2986997	Romboutsia sp. 1001216sp1	1	700	2815078	0.00316311	NA	positive
+cami3_gut_11	1703332	Butyribacter intestini	1	689	2753807	0.00309426	NA	positive
+cami3_gut_11	33038	Mediterraneibacter gnavus	1	657	2517095	0.00282828	NA	positive
+cami3_gut_11	2292004	Butyricicoccus sp. AM05-1	1	601	2425097	0.00272491	NA	positive
+cami3_gut_11	2787128	Alistipes sp. D31t1_170403_E11	1	595	2384670	0.00267949	NA	positive
+cami3_gut_11	851	Fusobacterium nucleatum	1	396	1582120	0.00177772	NA	positive
+cami3_gut_11	2584570	Akkermansia sp. BIOML-A14	1	393	1548313	0.00173973	NA	positive
+cami3_gut_11	5480	Lodderomyces parapsilosis	1	377	1479636	0.00166256	NA	positive
+cami3_gut_11	28025	Bifidobacterium animalis	1	346	1400041	0.00157313	NA	positive
+cami3_gut_11	84112	Eggerthella lenta	1	323	1292981	0.00145283	NA	positive
+cami3_gut_11	2109687	Oscillibacter sp. PEA192	1	273	1135029	0.00127535	NA	positive
+cami3_gut_11	5061	Aspergillus niger	1	285	1100722	0.0012368	NA	positive
+cami3_gut_11	40545	Sutterella wadsworthensis	1	245	999642	0.00112323	NA	positive
+cami3_gut_11	39491	Agathobacter rectalis	1	229	929756	0.0010447	NA	positive
+cami3_gut_11	1468449	Holdemania massiliensis	1	223	851717	0.000957015	NA	positive
+cami3_gut_11	82524	Trichosporon ovoides	1	191	792366	0.000890326	NA	positive
+cami3_gut_11	28118	Odoribacter splanchnicus	1	204	791551	0.000889411	NA	positive
+cami3_gut_11	1547	Thomasclavelia ramosa	1	176	658975	0.000740444	NA	positive
+cami3_gut_11	210	Helicobacter pylori	1	128	533086	0.000598992	NA	positive
+cami3_gut_11	817	Bacteroides fragilis	1	116	449266	0.000504809	NA	positive
+cami3_gut_11	1245	Leuconostoc mesenteroides	1	109	428695	0.000481695	NA	positive
+cami3_gut_11	208479	Enterocloster bolteae	1	101	423216	0.000475538	NA	positive
+cami3_gut_11	2787099	Clostridium sp. D33t1_170424_F3	1	99	378397	0.000425178	NA	positive
+cami3_gut_11	88431	Dorea longicatena	1	76	320277	0.000359873	NA	positive
+cami3_gut_11	29466	Veillonella parvula	1	84	318881	0.000358304	NA	positive
+cami3_gut_11	1351	Enterococcus faecalis	1	87	315974	0.000355038	NA	positive
+cami3_gut_11	1311	Streptococcus agalactiae	1	55	212236	0.000238475	NA	positive
+cami3_gut_11	544644	Butyricimonas synergistica	1	55	206709	0.000232265	NA	positive
+cami3_gut_11	2003188	Parolsenella catena	1	39	161652	0.000181637	NA	positive
+cami3_gut_11	39483	Faecalitalea cylindroides	1	30	119021	0.000133736	NA	positive
+cami3_gut_11	626937	Christensenella minuta	1	30	115738	0.000130047	NA	positive
+cami3_gut_11	1680	Bifidobacterium adolescentis	1	21	93245	0.000104773	NA	positive
+cami3_gut_11	1496	Clostridioides difficile	1	24	92405	0.000103829	NA	positive
+cami3_gut_11	1982626	Faecalibacillus intestinalis	1	24	90944	0.000102187	NA	positive
+cami3_gut_11	1559	Clostridium tertium	1	13	56369	6.33379e-05	NA	positive
+cami3_gut_11	1150298	Fusicatenibacter saccharivorans	1	16	56237	6.31896e-05	NA	positive
+cami3_gut_11	357276	Phocaeicola dorei	1	13	54729	6.14952e-05	NA	positive
+cami3_gut_11	165179	Segatella copri	1	15	53663	6.02974e-05	NA	positive
+cami3_gut_11	562	Escherichia coli	1	12	44320	4.97993e-05	NA	positive
+cami3_gut_11	1502	Clostridium perfringens	1	10	40020	4.49677e-05	NA	positive
+cami3_gut_11	89014	Blautia luti	1	10	37114	4.17024e-05	NA	positive
+cami3_gut_11	76857	Fusobacterium polymorphum	1	5	22482	2.52615e-05	NA	positive
+cami3_gut_11	89059	Ligilactobacillus acidipiscis	1	5	18550	2.08433e-05	NA	positive
+cami3_gut_11	76759	Pseudomonas monteilii	1	4	18462	2.07445e-05	NA	positive
+cami3_gut_11	239935	Akkermansia muciniphila	1	3	18221	2.04737e-05	NA	positive
+cami3_gut_11	1940789	Lactococcus petauri	1	4	17658	1.98411e-05	NA	positive
+cami3_gut_11	1305	Streptococcus sanguinis	1	4	13786	1.54904e-05	NA	positive
+cami3_gut_11	823	Parabacteroides distasonis	1	4	13100	1.47196e-05	NA	positive
+cami3_gut_11	154046	Hungatella hathewayi	1	4	12339	1.38645e-05	NA	positive
+cami3_gut_11	216816	Bifidobacterium longum	1	2	11806	1.32656e-05	NA	positive
+cami3_gut_11	103621	Actinomyces urogenitalis	1	3	10643	1.19588e-05	NA	positive
+cami3_gut_11	187327	Acidaminococcus intestini	1	2	9836	1.1052e-05	NA	positive
+cami3_gut_11	328813	Alistipes onderdonkii	1	2	8300	9.32613e-06	NA	positive
+cami3_gut_11	53443	Blautia hydrogenotrophica	1	2	7826	8.79353e-06	NA	positive
+cami3_gut_11	61645	Enterobacter asburiae	1	2	7668	8.616e-06	NA	positive
+cami3_gut_11	1681	Bifidobacterium bifidum	1	1	5802	6.5193e-06	NA	positive
+cami3_gut_11	2799577	Lacticaseibacillus suilingensis	1	1	5313	5.96985e-06	NA	positive
+cami3_gut_11	28026	Bifidobacterium pseudocatenulatum	1	2	4658	5.23387e-06	NA	positive
+cami3_gut_11	188913	Cetobacterium somerae	1	1	4345	4.88217e-06	NA	positive
+cami3_gut_11	1196081	Talaromyces amestolkiae	1	1	3820	4.29227e-06	NA	positive
+cami3_gut_11	169435	Anaerotruncus colihominis	1	1	3268	3.67202e-06	NA	positive
+cami3_gut_11	1639	Listeria monocytogenes	1	1	3080	3.46078e-06	NA	positive
+cami3_gut_11	1280	Staphylococcus aureus	1	1	2688	3.02032e-06	NA	positive
+cami3_gut_11	670	Vibrio parahaemolyticus	1	1	1568	1.76185e-06	NA	positive
+cami3_gut_11	100886	Catenibacterium mitsuokai	1	1	1282	1.44049e-06	NA	positive
