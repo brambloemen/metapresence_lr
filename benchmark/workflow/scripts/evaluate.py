@@ -30,7 +30,8 @@ BINS = [(1e-1, 1.01, ">=10%"), (1e-2, 1e-1, "1-10%"), (1e-3, 1e-2, "0.1-1%"), (1
 
 
 def load_parsed(paths):
-    dfs = []
+    """Returns the parsed calls and every (family, scenario, tool, sample) that was run, including runs that called nothing."""
+    dfs, keys = [], []
     for p in paths:
         if p.endswith(".genomes.tsv"):
             continue
@@ -38,6 +39,7 @@ def load_parsed(paths):
         df = pd.read_csv(p, sep="\t", dtype={"species_taxid": str})
         df["family"], df["scenario"], df["tool"], df["sample"] = m["family"], m["scenario"], m["tool"], m["sample"]
         dfs.append(df)
+        keys.append(dict(family=m["family"], scenario=m["scenario"], tool=m["tool"], sample=m["sample"]))
     df = pd.concat(dfs, ignore_index=True)
     # Read-count scores depend on sequencing depth, so a threshold calibrated on 0.4 Gbp monocultures would not
     # transfer to 2 Gbp mocks. Count-based scores are therefore turned into per-sample read fractions.
@@ -45,7 +47,7 @@ def load_parsed(paths):
     cnt = df.tool.str.match(r"^(metapresence|kraken2|metabuli)")
     tot = df[cnt].groupby(["family", "scenario", "tool", "sample"]).n_reads.transform("sum")
     df.loc[cnt, "score"] = np.where(tot > 0, df.loc[cnt, "score"] / tot, 0.0)
-    return df
+    return df, pd.DataFrame(keys)
 
 
 def counts(called, truth):
@@ -126,15 +128,17 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     calib = dict(x.split("=", 1) for x in args.calibration)
-    df = load_parsed(args.parsed)
+    df, runs = load_parsed(args.parsed)
     truth = pd.concat([pd.read_csv(p, sep="\t", dtype={"species_taxid": str}) for p in args.truth], ignore_index=True)
     truths = {s: g for s, g in truth.groupby("sample")}
     grid = dict(min_reads=[1, 2, 3, 5, 10, 20, 40, 80], ber=[0.5, 0.6, 0.7, 0.8, 0.9], fug=[0.0, 0.2, 0.3, 0.4, 0.5],
                 max_for_fug=[0.1, 0.5, 1.0, 2.0, 5.0])
 
     rows_def, rows_cal, curves, aps, rba, abund, mpgrid = [], [], [], [], [], [], []
-    for (fam, scen, tool), g in df.groupby(["family", "scenario", "tool"]):
-        samples = sorted(set(g["sample"]))
+    for (fam, scen, tool), kk in runs.groupby(["family", "scenario", "tool"]):
+        # an arm that called nothing in a sample (or anywhere) still counts: all its positives are FN
+        g = df[(df.family == fam) & (df.scenario == scen) & (df.tool == tool)]
+        samples = sorted(set(kk["sample"]))
         rx = re.compile(calib.get(fam, "^$"))
         split_of = {s: ("calibration" if rx.search(s) else "test") for s in samples}
         fam_truths = {s: truths[s] for s in samples if s in truths}
@@ -159,8 +163,8 @@ def main():
             aps.append(dict(family=fam, scenario=scen, tool=tool, split=split, aupr=average_precision(c),
                             best_f1=c.f1.max() if len(c) else 0.0,
                             best_f1_threshold=c.loc[c.f1.idxmax(), "threshold"] if len(c) else np.nan))
-            if split == "calibration" and len(c):
-                thr = c.loc[c.f1.idxmax(), "threshold"]
+            if split == "calibration":
+                thr = c.loc[c.f1.idxmax(), "threshold"] if len(c) else np.inf  # no scores: calibrated arm calls nothing
         if thr is not None:
             for s in samples:
                 gs = g[g["sample"] == s]

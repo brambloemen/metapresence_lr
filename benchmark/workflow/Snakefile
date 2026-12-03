@@ -37,4 +37,4 @@ rule databases:
     input:
         sorted({p for fam in FAMILIES for sc in SCENARIOS
                 for k in ("mmi", "mp_genomes", "kma", "kaptain_genomes", "kraken2", "sylph", "sylph_genomes", "metabuli")
-                for p in ([dbf(k)(_WC(fam, sc))] if k != "sylph" else dbf(k)(_WC(fam, sc)))}),
+                for p in ([dbf(k)(_WC(fam, sc))] if k != "sylph" else dbf(k)(_WC(fam, sc))) if p}),

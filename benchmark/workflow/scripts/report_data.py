@@ -24,7 +24,7 @@ TOOL_ORDER = ["metapresence_lr", "metapresence_v1", "kaptain_fdr1", "kaptain_fdr
 
 def recs(df, sig=4):
     """Records with floats kept to `sig` significant digits (abundances go down to 1e-6)."""
-    df = df.copy()
+    df = df.copy().replace([np.inf, -np.inf], np.nan)
     for c in df.select_dtypes("float").columns:
         df[c] = [float(f"{v:.{sig}g}") if pd.notna(v) else None for v in df[c]]
     return json.loads(df.replace({np.nan: None}).to_json(orient="records", double_precision=15))
