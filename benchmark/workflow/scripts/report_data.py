@@ -71,7 +71,7 @@ def main():
 
     rba = E("recall_by_abundance.tsv")
     out["recall_bins"] = rba.groupby(["family", "scenario", "tool", "split", "bin"])[
-        ["n_pos", "det_default", "det_calibrated"]].sum().reset_index()
+        ["n_pos", "det_default", "det_calibrated"]].sum(min_count=1).reset_index()
 
     # truth tables
     truth = pd.concat([pd.read_csv(f, sep="\t", dtype={"species_taxid": str})
