@@ -1,5 +1,5 @@
 # Downloads run as local rules (HPC: on the head node, which usually has internet).
-localrules: taxdump, assembly_summary, zymo_zip, fetch_mono, fetch_mock, fetch_cami_setup, fetch_cami_sample
+localrules: taxdump, assembly_summary, zymo_zip, fetch_mono, fetch_mock, fetch_cami_setup, fetch_cami_sample, fetch_cami3_meta, fetch_cami3_sample
 
 
 rule taxdump:
@@ -119,6 +119,43 @@ rule fetch_cami_sample:
         env("data")
     log:
         f"{W}/logs/fetch/cami2_gut_{{i}}.log",
+    shell:
+        "python3 {SCRIPTS}/fetch_cami2.py --url {params.url} --target-bases {params.target} --expected-bases {params.expected} "
+        "--seed {SEED} --out-reads {output.fq} --out-mapping {output.mapping} > {log} 2>&1"
+
+
+# CAMI III toy human gut, long reads (simulated ONT R10). Same per-sample tarball layout as CAMI II
+# (anonymous_reads.fq.gz + reads_mapping.tsv.gz), so fetch_cami2.py is reused.
+rule fetch_cami3_meta:
+    output:
+        cov=directory(f"{W}/data/cami3/meta/coverages"),
+        prof=directory(f"{W}/data/cami3/meta/taxonomic_profiles"),
+        subj=f"{W}/data/cami3/meta/sample_subject_mapping.tsv",
+    params:
+        url=CAMI3.get("base_url", ""),
+    conda:
+        env("data")
+    shell:
+        """
+        d=$(dirname {output.subj}); mkdir -p $d
+        curl -sS --fail --retry 5 {params.url}/coverages.tar.gz | tar -xzf - -C $d
+        curl -sS --fail --retry 5 {params.url}/taxonomic_profiles.tar.gz | tar -xzf - -C $d
+        curl -sS --fail --retry 5 -o {output.subj} $(dirname {params.url})/sample_subject_mapping.tsv
+        """
+
+
+rule fetch_cami3_sample:
+    output:
+        fq=f"{W}/data/cami3/cami3_gut_{{i}}.fastq.gz",
+        mapping=f"{W}/data/cami3/cami3_gut_{{i}}.reads_mapping.tsv.gz",
+    params:
+        url=lambda wc: f"{CAMI3['base_url']}/sample_{wc.i}_reads.tar.gz",
+        target=CAMI3.get("sample_bases", "all"),
+        expected=CAMI3.get("expected_bases", 5.0e9),
+    conda:
+        env("data")
+    log:
+        f"{W}/logs/fetch/cami3_gut_{{i}}.log",
     shell:
         "python3 {SCRIPTS}/fetch_cami2.py --url {params.url} --target-bases {params.target} --expected-bases {params.expected} "
         "--seed {SEED} --out-reads {output.fq} --out-mapping {output.mapping} > {log} 2>&1"

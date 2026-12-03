@@ -4,6 +4,8 @@
 microbench: Zymo D6322/D6331/D6332 reference genomes (from the Zymo zips) and the
             NCBI assemblies of the 15 MicroBench monocultures.
 cami2_gut : CAMI II toy-HMP source genomes present (abundance > 0) in the selected samples.
+cami3_gut : CAMI III toy human gut source genomes present in the selected samples, cellular only
+            (Bacteria, Archaea, Fungi): viral and human genomes are left out of the truth and the DBs.
 
 Writes <out_tsv> with one row per unique genome:
 genome_id  species_taxid  species_name  source  path  url  alias_of
@@ -13,8 +15,11 @@ import gzip
 import hashlib
 import os
 import re
+import subprocess
 import sys
+import tarfile
 import zipfile
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 from taxonomy import Taxonomy  # noqa: E402
@@ -123,9 +128,70 @@ def cami2(args, tax):
     return rows
 
 
+OUT_OF_SCOPE = {"10239", "9606"}  # Viruses, Homo sapiens
+
+
+def cami3(args, tax):
+    """Genome files come from source_genomes.tar.gz (streamed once). They are linked to CAMISIM genome ids
+    through contig accessions: reads_mapping read_id = '<contig>-<pos>', FASTA headers = '><contig> ...'."""
+    present = set()
+    for i in args.cami_samples:
+        with open(os.path.join(args.cami3_meta, "coverages", f"coverage_{i}.tsv")) as fh:
+            for line in fh:
+                f = line.split("\t")
+                if len(f) > 1 and float(f[1]) > 0:
+                    present.add(f[0].strip())
+    contig2gid, gid2tax = {}, {}
+    for m in args.cami3_mappings:
+        with gzip.open(m, "rt") as fh:
+            for line in fh:
+                if line.startswith("#"):
+                    continue
+                _, gid, taxid, rid = line.rstrip("\n").split("\t")[:4]
+                if gid not in gid2tax:
+                    gid2tax[gid] = taxid.split(".")[0]
+                contig2gid.setdefault(rid.rsplit("-", 1)[0], gid)
+    rows, skipped = [], Counter()
+    curl = subprocess.Popen(["curl", "-sS", "--fail", "--retry", "5", args.cami3_genomes_url], stdout=subprocess.PIPE)
+    with tarfile.open(fileobj=curl.stdout, mode="r|gz") as tar:
+        for m in tar:
+            fname = os.path.basename(m.name)
+            if not m.isfile() or fname not in present:
+                continue
+            if m.size > 2e8:  # the T2T human genome; no cellular microbe is this large
+                skipped["human (size)"] += 1
+                continue
+            data = tar.extractfile(m).read().decode()
+            gids = Counter(contig2gid.get(h[1:].split()[0]) for h in re.findall(r"^>\S+", data, flags=re.M))
+            gids.pop(None, None)
+            if not gids:
+                skipped["no reads in mapping"] += 1
+                continue
+            g = gids.most_common(1)[0][0]
+            lin = set(tax.lineage(gid2tax[g]))
+            if lin & OUT_OF_SCOPE or not lin:
+                skipped["virus/human/unknown taxid"] += 1
+                continue
+            sp = tax.species(gid2tax[g])
+            if sp is None:
+                skipped["no species"] += 1
+                continue
+            out_id = "cami3_" + sanitize(g)
+            path = os.path.join(args.store, f"{out_id}.fna.gz")
+            if not os.path.exists(path):
+                write_fasta_gz(data.splitlines(keepends=True), path)
+            rows.append(dict(genome_id=out_id, species_taxid=sp, species_name=tax.name(sp),
+                             source=f"cami3:{g}:{fname}", path=path, url="", alias_of="", strain=""))
+    if curl.wait() != 0:
+        sys.exit("source genome download failed")
+    print(f"cami3: {len(rows)} cellular truth genomes; skipped {dict(skipped)}; "
+          f"{len(present) - len(rows) - sum(skipped.values())} present files not found in the archive", file=sys.stderr)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--family", required=True, choices=["microbench", "cami2_gut"])
+    ap.add_argument("--family", required=True, choices=["microbench", "cami2_gut", "cami3_gut"])
     ap.add_argument("--taxdump", required=True)
     ap.add_argument("--store", required=True, help="genome store directory (*.fna.gz)")
     ap.add_argument("--out", required=True)
@@ -135,9 +201,12 @@ def main():
     ap.add_argument("--assembly-summaries", nargs="*", default=[])
     ap.add_argument("--cami-setup")
     ap.add_argument("--cami-samples", nargs="*", default=[])
+    ap.add_argument("--cami3-meta", help="dir with coverages/coverage_<i>.tsv")
+    ap.add_argument("--cami3-mappings", nargs="*", default=[], help="reads_mapping.tsv.gz of the truth samples")
+    ap.add_argument("--cami3-genomes-url", help="URL of source_genomes.tar.gz")
     args = ap.parse_args()
     tax = Taxonomy(args.taxdump)
-    rows = microbench(args, tax) if args.family == "microbench" else cami2(args, tax)
+    rows = {"microbench": microbench, "cami2_gut": cami2, "cami3_gut": cami3}[args.family](args, tax)
     cols = ["genome_id", "species_taxid", "species_name", "source", "path", "url", "alias_of", "strain"]
     with open(args.out, "w") as out:
         out.write("\t".join(cols) + "\n")

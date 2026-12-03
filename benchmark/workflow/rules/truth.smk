@@ -1,6 +1,6 @@
 # Ground truth per sample.
 #  microbench: competitive mapping against the panel of all truth genomes of the family
-#  cami2_gut : exact read origin from CAMISIM's reads_mapping.tsv.gz
+#  cami2_gut, cami3_gut : exact read origin from CAMISIM's reads_mapping.tsv.gz
 
 
 def expected_species(sample):
@@ -48,16 +48,19 @@ rule truth_microbench:
 
 rule truth_cami:
     input:
-        fq=lambda wc: fastq(f"cami2_gut_{wc.i}"),
-        mapping=f"{W}/data/cami2/cami2_gut_{{i}}.reads_mapping.tsv.gz",
-        genomes=f"{W}/refdb/cami2_gut/truth_genomes.tsv",
+        fq=lambda wc: fastq(f"{wc.cfam}_gut_{wc.i}"),
+        mapping=f"{W}/data/{{cfam}}/{{cfam}}_gut_{{i}}.reads_mapping.tsv.gz",
+        genomes=f"{W}/refdb/{{cfam}}_gut/truth_genomes.tsv",
     output:
-        f"{W}/truth/cami2_gut/cami2_gut_{{i}}.tsv",
+        f"{W}/truth/{{cfam}}_gut/{{cfam}}_gut_{{i}}.tsv",
+    wildcard_constraints:
+        cfam="cami2|cami3",
+        i="[0-9]+",
     conda:
         env("eval")
     shell:
         "python3 {SCRIPTS}/truth_cami.py --fastq {input.fq} --mapping {input.mapping} --truth-genomes {input.genomes} "
-        "--sample cami2_gut_{wildcards.i} --out {output}"
+        "--sample {wildcards.cfam}_gut_{wildcards.i} --out {output}"
 
 
 rule truth_custom:
