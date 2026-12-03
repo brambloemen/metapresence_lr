@@ -18,7 +18,8 @@ bracken: true
 bracken_read_length: 1000
 sylph_permissive_ani: 85
 metabuli_max_ram_gb: 12
-metabuli_build_ram_gb: 8
+metabuli_build_ram_gb: 22   # sizes the k-mer buffer only (real RSS ~half). Metabuli 1.2.0 needs a fixed 16 GiB allocation to merge
+                            # multi-part builds, impossible on 15 GB RAM, so the buffer must hold the whole DB in one part.
 ambiguous_min_reads: 5
 kma_index_opts: "-k 31 -m 16"   # cloud only: default 'kma index' needs ~40 MB RAM per Mbp of reference (>40 GB here);
                                 # minimizer index needs ~9 MB/Mbp. HPC uses KAPTAIN's default (no options).
