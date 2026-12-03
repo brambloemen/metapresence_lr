@@ -51,3 +51,16 @@ families:
     expected_bases: 5.0e9
     calibration: "^cami2_gut_(0|1)$"
     selection: {decoys_per_genus: 3, decoys_per_family: 2, background: 100, max_bases: 1.0e9, extra_species: []}
+  cami3_gut:
+    # CAMI III toy human gut, long reads (simulated ONT R10, ~4 kb). One subject only in the cloud: the
+    # cellular genomes of subject S8 (samples 11 + 13) are 0.88 Gbp, which fills the ~1 Gbp KMA RAM cap.
+    # Two time points of one subject share their community, so no calibration split: defaults only.
+    enabled: true
+    preset: map-ont
+    base_url: https://s3.bi.denbi.de/swift/v1/cami3__human-gut-toy/long
+    truth_samples: [11, 13]
+    samples: [11, 13]
+    sample_bases: 1.0e9
+    expected_bases: 5.0e9
+    calibration: "^$"
+    selection: {decoys_per_genus: 3, decoys_per_family: 2, background: 100, max_bases: 1.0e9, extra_species: []}

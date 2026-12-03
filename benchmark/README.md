@@ -1,9 +1,11 @@
 # Long-read species-presence benchmark
 
 Benchmarks **Metapresence in long-read mode** (`metapresence.py --long_reads`, this repository) against
-**KAPTAIN** (KMA), **Kraken2** (+Bracken), **sylph** and **Metabuli** on Oxford Nanopore (MicroBench) and
-simulated PacBio CLR (CAMI II) data, with ground truth.
+**KAPTAIN** (KMA), **Kraken2** (+Bracken), **sylph** and **Metabuli** on Oxford Nanopore (MicroBench), simulated ONT R10
+(CAMI III) and simulated PacBio CLR (CAMI II) data, with ground truth.
 Metapresence v1.0 (`--unpaired`, commit 11af7b3) runs on the same alignments, so the effect of the long-read changes can be measured.
+The Metapresence under test includes the bam-parsing speed-up by Yongjiang Xu ([@Xu-Yongjiang](https://github.com/Xu-Yongjiang),
+upstream [PR #6](https://github.com/MetabioinfomicsLab/metapresence/pull/6)), which leaves outputs unchanged (`results/analysis/pr6_speedup.md`).
 
 Everything is a single Snakemake workflow. The same code runs on a laptop/cloud VM (`config.cloud.yaml`,
 subsampled data, shared databases) and on a SLURM cluster (`config.hpc.yaml`, full data, shared + production databases).
@@ -38,6 +40,7 @@ Summary tables are written to `<workdir>/eval/` and copied into `benchmark/resul
 | `microbench` mixtures `mix_1..3` | in-silico mixes of 10 monocultures, 30% … 0.1% | exact read origin + competitive mapping |
 | `microbench` Zymo mocks | `zymo_hmw` (D6322, 8 spp), `zymo_gut` (D6331, 21 strains, staggered to 0.0001%), `zymo_oral` (D6332) | competitive mapping to the Zymo reference genomes |
 | `cami2_gut` | CAMI II toy human-microbiome gastrointestinal samples 0,1,2,3,4,5,9,10,11,12 (PacBio CLR, pbsim) | `reads_mapping.tsv.gz` (exact read origin) |
+| `cami3_gut` | [CAMI III toy human gut](https://cami-challenge.org/datasets/toy-human-gut/) long reads, 20 samples = 10 subjects x 2 time points (simulated ONT R10, ~4 kb) | `reads_mapping.tsv.gz` (exact read origin); cellular species only |
 
 * **Empirical truth (MicroBench).** Every read is mapped with minimap2 (`--secondary=no`) against the panel of *all* truth genomes of the family.
   A read counts for a species when MAPQ ≥ 20 and ≥ 50% of the read is aligned.
@@ -49,8 +52,14 @@ Summary tables are written to `<workdir>/eval/` and copied into `benchmark/resul
 
   `ambiguous` mostly catches barcode crosstalk (the monocultures share a flow cell). Calling an `ambiguous` or `undetectable` species is neither a TP nor an FP.
 * **CAMI II** read origins come straight from CAMISIM. OTUs are mapped to NCBI species via `metadata.tsv` and the 2026 taxdump.
+* **CAMI III** read origins also come from CAMISIM (`reads_mapping.tsv.gz` in each sample archive). About half the reads are viral and some are human.
+  Only Bacteria, Archaea and Fungi are scored: viral and human genomes are left out of the truth and of every shared DB,
+  but their reads stay in the samples, so a tool that assigns them to a bacterium is charged with a false positive.
+  Source genome files are linked to CAMISIM genome ids through their contig accessions, and taxids (CAMI's 2025-08-01 taxdump)
+  are lifted to species with the 2026 taxdump. Calibration splits by **subject**, not by sample, because the two time points of
+  a subject share most species: on HPC subjects S1-S3 (samples 0,1,2,7,3,5) calibrate and the other seven subjects are held out.
 
-Not included: ZymoFecal and the MicroBench environmental samples, which have no truth. CAMI III gut is also left out because it is login-gated and has no public gold standard yet. The `custom` family in `config.hpc.yaml` is a slot for adding it later.
+Not included: ZymoFecal and the MicroBench environmental samples, which have no truth. The `custom` family in `config.hpc.yaml` is a slot for other datasets with a truth table.
 
 ## Reference databases (scenarios)
 
@@ -96,6 +105,8 @@ Evaluation (`workflow/scripts/evaluate.py`) is done at species rank and covers:
 * **Cloud run only, because of RAM (15 GB):**
   * Plain `kma index` needs about 40 MB of RAM per Mbp of reference, so the cloud builds the KMA index with minimizers (`kma_index_opts: "-k 31 -m 16"`, about 9 MB/Mbp). This changes KMA's seeding but not its alignment-based template identity, which is KAPTAIN's score.
   * The shared DBs are capped at about 1 Gbp (`max_bases`). The HPC config uses KAPTAIN's default index and 2.2–2.5 Gbp DBs.
+  * CAMI III runs one subject only (S8, samples 11 and 13): its cellular genomes alone are 0.88 Gbp, so its S1 DB has background
+    species but no decoys, and there is no calibration split (default operating points only). All 20 samples run on HPC.
 * The cloud run streams ZymoGut from SRA in 20 evenly spaced windows of consecutive reads instead of drawing a random subsample (`sra_mode: {mocks: stream}`), because the full run (35 GB) does not fit on the VM's disk.
 
 ## Cloud results so far (S1, shared exact-genome database)
@@ -144,4 +155,4 @@ workflow/resources/metapresence_v1.0.py
 results/<run>/     summary tables (committed)
 ```
 
-Approximate HPC resources: the KAPTAIN production DB is 87 GB compressed and KMA needs ~150 GB RAM. Kraken2 PlusPF needs ~80 GB RAM, or set `kraken2_memory_mapping: true`. Full-depth MicroBench reads take ~110 Gbp and CAMI II ~50 Gbp. Plan ~1.5 TB of scratch.
+Approximate HPC resources: the CAMI III shared DB holds all 7.2 Gbp of cellular source genomes; KAPTAIN's default `kma index` needs ~40 MB RAM per Mbp, i.e. ~300 GB for it. On smaller nodes set `kma_index_opts: "-k 31 -m 16"` (~65 GB) and say so when reporting. Further: the KAPTAIN production DB is 87 GB compressed and KMA needs ~150 GB RAM. Kraken2 PlusPF needs ~80 GB RAM, or set `kraken2_memory_mapping: true`. Full-depth MicroBench reads take ~110 Gbp and CAMI II ~50 Gbp. Plan ~1.5 TB of scratch.

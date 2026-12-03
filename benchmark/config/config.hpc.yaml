@@ -74,8 +74,21 @@ families:
     expected_bases: 5.0e9
     calibration: "^cami2_gut_(0|1|2|3|4)$"   # 5 calibration, 5 held-out samples
     selection: {decoys_per_genus: 5, decoys_per_family: 3, background: 150, max_bases: 2.5e9, extra_species: []}
+  cami3_gut:
+    # CAMI III toy human gut, long reads (simulated ONT R10, ~4 kb), 20 samples = 10 subjects x 2 time points.
+    # Calibration on subjects S1-S3 (samples 0,1,2,7,3,5); the 7 other subjects are held out, so no community
+    # is in both splits. Viral (~48% of reads) and human genomes are not in the truth or the DBs.
+    enabled: true
+    preset: map-ont
+    base_url: https://s3.bi.denbi.de/swift/v1/cami3__human-gut-toy/long
+    truth_samples: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    samples: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    sample_bases: all
+    expected_bases: 5.0e9
+    calibration: "^cami3_gut_(0|1|2|7|3|5)$"
+    selection: {decoys_per_genus: 3, decoys_per_family: 2, background: 150, max_bases: 9.0e9, extra_species: []}   # 7.2 Gbp truth
   custom:
-    # Slot for e.g. CAMI III once its gold standard is public: local FASTQs + a truth TSV per sample
+    # Slot for other datasets: local FASTQs + a truth TSV per sample
     # (columns: sample species_taxid species_name expected reads bases abund_seq abund_genome label).
     enabled: false
     preset: map-ont

@@ -30,7 +30,7 @@ def read_tsv(path):
 wildcard_constraints:
     sample="[A-Za-z0-9_]+",
     scenario="S1|S2|panel|prod",
-    family="microbench|cami2_gut|custom",
+    family="microbench|cami2_gut|cami3_gut|custom",
     karm="kraken2(_conf[0-9]+)?",
 
 
@@ -38,6 +38,7 @@ wildcard_constraints:
 FAM = config["families"]
 MB = FAM.get("microbench", {}) if FAM.get("microbench", {}).get("enabled", True) else {}
 CAMI = FAM.get("cami2_gut", {}) if FAM.get("cami2_gut", {}).get("enabled", True) else {}
+CAMI3 = FAM.get("cami3_gut", {}) if FAM.get("cami3_gut", {}).get("enabled", True) else {}
 CUSTOM = FAM.get("custom", {}) if FAM.get("custom", {}).get("enabled", False) else {}
 
 MONO = {r["sample"]: r for r in read_tsv(os.path.join(CFG, "truth", "monocultures.tsv"))}
@@ -59,6 +60,9 @@ if MB:
 if CAMI:
     for i in CAMI["samples"]:
         SAMPLES[f"cami2_gut_{i}"] = "cami2_gut"
+if CAMI3:
+    for i in CAMI3["samples"]:
+        SAMPLES[f"cami3_gut_{i}"] = "cami3_gut"
 if CUSTOM:
     for s in CUSTOM["samples"]:
         SAMPLES[s] = "custom"
@@ -78,6 +82,8 @@ def fastq(sample):
         return f"{W}/data/microbench/{sample}.fastq.gz"
     if fam == "cami2_gut":
         return f"{W}/data/cami2/{sample}.fastq.gz"
+    if fam == "cami3_gut":
+        return f"{W}/data/cami3/{sample}.fastq.gz"
     return CUSTOM["samples"][sample]
 
 

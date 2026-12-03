@@ -102,6 +102,9 @@ With ```--long_reads```, in addition:
 The default thresholds were calibrated on short reads, and ```-min_reads``` counts reads, not bases. With reads of ~10 kb, 80 reads already mean ~0.16x coverage on a 5 Mb genome. That is above the default ```-max_for_fug``` of 0.1, so with default settings long-read genomes are judged on read count and BER only. To use FUG for low-abundance genomes, lower ```-min_reads``` and/or raise ```-max_for_fug```, ideally after checking the values on a mock community. Threshold combinations can be tested quickly with ```utils/parse_metrics.py``` (use ```--unpaired```).  
 
 Note: because of the alignment handling above, results on short reads can differ slightly from Metapresence 1.0, for example when the bam file contains secondary alignments or soft-clipped reads.
+
+### Speed
+Coverage and breadth are accumulated from the sorted alignment intervals instead of a per-base loop over every genome. This change is by Yongjiang Xu ([@Xu-Yongjiang](https://github.com/Xu-Yongjiang)), from upstream [MetabioinfomicsLab/metapresence#6](https://github.com/MetabioinfomicsLab/metapresence/pull/6), and was adapted here to the long-read parsing. Outputs are unchanged, and the bam parsing step is several times faster (see `benchmark/results/analysis/pr6_speedup.md`).
 ## Additional scripts
 ### Parsing metric output
 The time consuming step of metapresence.py is that of parsing the bam file to calculate the metric values. On the contrary, inferring relative abundances from the metric values is straightforward and fast.  

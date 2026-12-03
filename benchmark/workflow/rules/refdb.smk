@@ -12,6 +12,9 @@ def truth_inputs(wc):
         return SUMMARIES + [f"{W}/ref/zymo/{p}.refseq.zip" for p in ("D6322", "D6331", "D6332")] + [f"{TAXDUMP}/nodes.dmp"]
     if wc.family == "cami2_gut":
         return [f"{W}/data/cami2/setup/metadata.tsv", f"{TAXDUMP}/nodes.dmp"]
+    if wc.family == "cami3_gut":
+        return ([f"{W}/data/cami3/meta/sample_subject_mapping.tsv", f"{TAXDUMP}/nodes.dmp"]
+                + [f"{W}/data/cami3/cami3_gut_{i}.reads_mapping.tsv.gz" for i in CAMI3["truth_samples"]])
     raise ValueError(wc.family)
 
 
@@ -19,6 +22,11 @@ def truth_args(wc):
     if wc.family == "microbench":
         return (f"--zymo-dir {W}/ref/zymo --zymo-tables {' '.join(ZYMO_TABLES)} "
                 f"--monocultures {CFG}/truth/monocultures.tsv --assembly-summaries {' '.join(SUMMARIES)}")
+    if wc.family == "cami3_gut":
+        ts = CAMI3["truth_samples"]
+        return (f"--cami3-meta {W}/data/cami3/meta --cami-samples {' '.join(str(x) for x in ts)} "
+                f"--cami3-genomes-url {CAMI3['base_url']}/source_genomes.tar.gz --cami3-mappings "
+                + " ".join(f"{W}/data/cami3/cami3_gut_{i}.reads_mapping.tsv.gz" for i in ts))
     return f"--cami-setup {W}/data/cami2/setup --cami-samples {' '.join(str(x) for x in CAMI['truth_samples'])}"
 
 
