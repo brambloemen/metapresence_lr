@@ -1,0 +1,7 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_methanocaldococcus	2190	Methanocaldococcus jannaschii	1	245423	384230887	0.999016	0.999585	positive
+mono_methanocaldococcus	103690	Nostoc sp. PCC 7120 = FACHB-418	0	54	152202	0.000395732	9.55291e-05	ambiguous
+mono_methanocaldococcus	19	Syntrophotalea carbinolica	0	38	83131	0.000216144	0.000102646	ambiguous
+mono_methanocaldococcus	54736	Salmonella bongori	0	31	54323	0.000141242	5.51312e-05	ambiguous
+mono_methanocaldococcus	81462	Thermanaerovibrio acidaminovorans	0	14	39546	0.000102821	9.68384e-05	ambiguous
+mono_methanocaldococcus	60893	Desulfobacca acetoxidans	0	13	26380	6.85891e-05	3.63767e-05	ambiguous

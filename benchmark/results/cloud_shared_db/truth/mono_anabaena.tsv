@@ -1,0 +1,2 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_anabaena	103690	Nostoc sp. PCC 7120 = FACHB-418	1	34011	397427712	0.999999	0.999996	positive

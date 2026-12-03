@@ -1,0 +1,8 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_zymomonas	103690	Nostoc sp. PCC 7120 = FACHB-418	0	78	142643	0.246665	0.110617	ambiguous
+mono_zymomonas	54736	Salmonella bongori	0	68	109197	0.188828	0.136924	ambiguous
+mono_zymomonas	542	Zymomonas mobilis	1	34	101441	0.175416	0.275208	positive
+mono_zymomonas	81462	Thermanaerovibrio acidaminovorans	0	35	74436	0.128718	0.225207	ambiguous
+mono_zymomonas	19	Syntrophotalea carbinolica	0	43	73517	0.127129	0.112156	ambiguous
+mono_zymomonas	60893	Desulfobacca acetoxidans	0	25	35470	0.0613363	0.0604317	ambiguous
+mono_zymomonas	2190	Methanocaldococcus jannaschii	0	10	12719	0.0219943	0.0408823	ambiguous

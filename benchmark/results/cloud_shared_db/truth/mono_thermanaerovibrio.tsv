@@ -1,0 +1,6 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_thermanaerovibrio	81462	Thermanaerovibrio acidaminovorans	1	50857	382761436	0.998874	0.999603	positive
+mono_thermanaerovibrio	103690	Nostoc sp. PCC 7120 = FACHB-418	0	20	166721	0.000435084	0.000111599	ambiguous
+mono_thermanaerovibrio	287	Pseudomonas aeruginosa	0	10	73608	0.000192091	5.23141e-05	ambiguous
+mono_thermanaerovibrio	54736	Salmonella bongori	0	9	52397	0.000136738	5.67119e-05	ambiguous
+mono_thermanaerovibrio	19	Syntrophotalea carbinolica	0	5	34792	9.0795e-05	4.58155e-05	ambiguous

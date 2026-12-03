@@ -1,0 +1,46 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+cami2_gut_3	520	Bordetella pertussis	1	101580	304721079	0.304366	NA	positive
+cami2_gut_3	1644131	Janthinobacterium sp. 1_2014MBL_MicDiv	1	44141	132388567	0.132234	NA	positive
+cami2_gut_3	1697043	Bordetella sp. H567	1	32853	98360344	0.0982456	NA	positive
+cami2_gut_3	1492	Clostridium butyricum	1	16284	48864408	0.0488074	NA	positive
+cami2_gut_3	28116	Bacteroides ovatus	1	16101	48335743	0.0482794	NA	positive
+cami2_gut_3	1834207	Erysipelotrichaceae bacterium I46	1	10012	30230131	0.0301949	NA	positive
+cami2_gut_3	1613	Limosilactobacillus fermentum	1	9663	28766367	0.0287328	NA	positive
+cami2_gut_3	518	Bordetella bronchiseptica	1	9592	28563042	0.0285297	NA	positive
+cami2_gut_3	1491	Clostridium botulinum	1	8586	25789441	0.0257594	NA	positive
+cami2_gut_3	28132	Prevotella melaninogenica	1	8456	25279706	0.0252502	NA	positive
+cami2_gut_3	1497	Andreesenella formicacetica	1	8297	24932900	0.0249038	NA	positive
+cami2_gut_3	1488	Clostridium acetobutylicum	1	7637	22809774	0.0227832	NA	positive
+cami2_gut_3	376805	Phocaeicola salanitronis	1	5863	17644842	0.0176243	NA	positive
+cami2_gut_3	301301	Roseburia hominis	1	4845	14496340	0.0144794	NA	positive
+cami2_gut_3	1510	Thermoclostridium stercorarium	1	4011	12052718	0.0120387	NA	positive
+cami2_gut_3	1501	Clostridium pasteurianum	1	3939	11877544	0.0118637	NA	positive
+cami2_gut_3	901	Desulfovibrio piger	1	3891	11759451	0.0117457	NA	positive
+cami2_gut_3	1513	Clostridium tetani	1	3873	11547178	0.0115337	NA	positive
+cami2_gut_3	290053	Bacteroides helcogenes	1	2759	8278630	0.00826898	NA	positive
+cami2_gut_3	1531429	Berryella intestinalis	1	2634	7857559	0.0078484	NA	positive
+cami2_gut_3	817	Bacteroides fragilis	1	2289	6878153	0.00687013	NA	positive
+cami2_gut_3	755731	Clostridium sp. BNL1100	1	2128	6416416	0.00640893	NA	positive
+cami2_gut_3	1736	Eubacterium limosum	1	1993	5987948	0.00598097	NA	positive
+cami2_gut_3	1521	Ruminiclostridium cellulolyticum	1	1894	5632393	0.00562582	NA	positive
+cami2_gut_3	1515	Acetivibrio thermocellus	1	1778	5366260	0.00536	NA	positive
+cami2_gut_3	39950	Dialister pneumosintes	1	1775	5335617	0.00532939	NA	positive
+cami2_gut_3	727	Haemophilus influenzae	1	1708	5152131	0.00514612	NA	positive
+cami2_gut_3	1502	Clostridium perfringens	1	1567	4699189	0.00469371	NA	positive
+cami2_gut_3	49118	Candidatus Arthromitus sp. SFB-mouse	1	1528	4645134	0.00463972	NA	positive
+cami2_gut_3	1562970	Fermentimonas caenicola	1	1262	3780679	0.00377627	NA	positive
+cami2_gut_3	1681	Bifidobacterium bifidum	1	1260	3779609	0.0037752	NA	positive
+cami2_gut_3	35814	Bordetella holmesii	1	1218	3734696	0.00373034	NA	positive
+cami2_gut_3	1719	Corynebacterium pseudotuberculosis	1	1131	3343866	0.00333997	NA	positive
+cami2_gut_3	51663	Pediococcus damnosus	1	1123	3326727	0.00332285	NA	positive
+cami2_gut_3	158787	Bifidobacterium scardovii	1	1121	3309793	0.00330593	NA	positive
+cami2_gut_3	1307	Streptococcus suis	1	945	2839321	0.00283601	NA	positive
+cami2_gut_3	1648	Erysipelothrix rhusiopathiae	1	819	2473485	0.0024706	NA	positive
+cami2_gut_3	1308	Streptococcus thermophilus	1	823	2459168	0.0024563	NA	positive
+cami2_gut_3	652716	Prevotella sp. oral taxon 299	1	697	2084189	0.00208176	NA	positive
+cami2_gut_3	1508644	Candidatus Arthromitus sp. SFB-mouse-NL	1	690	2058515	0.00205611	NA	positive
+cami2_gut_3	169679	Clostridium saccharobutylicum	1	487	1472863	0.00147115	NA	positive
+cami2_gut_3	28131	Prevotella intermedia	1	462	1372641	0.00137104	NA	positive
+cami2_gut_3	1520	Clostridium beijerinckii	1	69	206676	0.000206435	NA	positive
+cami2_gut_3	33871	Coriobacterium glomerans	1	73	206018	0.000205778	NA	positive
+cami2_gut_3	730	Pseudactinobacillus ducreyi	1	16	50283	5.02244e-05	NA	positive

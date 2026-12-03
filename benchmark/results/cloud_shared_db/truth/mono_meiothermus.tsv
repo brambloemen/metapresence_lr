@@ -1,0 +1,3 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+mono_meiothermus	277	Meiothermus ruber	1	40632	396273529	0.999656	0.999772	positive
+mono_meiothermus	562	Escherichia coli	0	14	136466	0.000344255	0.000227563	ambiguous

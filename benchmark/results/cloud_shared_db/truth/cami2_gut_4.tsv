@@ -1,0 +1,46 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+cami2_gut_4	1510	Thermoclostridium stercorarium	1	54611	163801443	0.163536	NA	positive
+cami2_gut_4	239935	Akkermansia muciniphila	1	48276	144699721	0.144465	NA	positive
+cami2_gut_4	1492	Clostridium butyricum	1	43403	130414019	0.130203	NA	positive
+cami2_gut_4	94624	Bordetella petrii	1	21792	65354508	0.0652486	NA	positive
+cami2_gut_4	1681	Bifidobacterium bifidum	1	20631	61966246	0.0618658	NA	positive
+cami2_gut_4	158787	Bifidobacterium scardovii	1	17958	54172343	0.0540845	NA	positive
+cami2_gut_4	158899	Collimonas fungivorans	1	13704	40958223	0.0408918	NA	positive
+cami2_gut_4	169679	Clostridium saccharobutylicum	1	12586	37755600	0.0376944	NA	positive
+cami2_gut_4	520	Bordetella pertussis	1	11824	35341925	0.0352846	NA	positive
+cami2_gut_4	1501	Clostridium pasteurianum	1	8989	26977641	0.0269339	NA	positive
+cami2_gut_4	1491	Clostridium botulinum	1	7766	23289030	0.0232513	NA	positive
+cami2_gut_4	1493	Clostridium cellulovorans	1	6559	19602267	0.0195705	NA	positive
+cami2_gut_4	84030	Lacrimispora saccharolytica	1	5857	17553729	0.0175253	NA	positive
+cami2_gut_4	1331258	Bordetella pseudohinzii	1	5581	16699103	0.016672	NA	positive
+cami2_gut_4	1680	Bifidobacterium adolescentis	1	5176	15414358	0.0153894	NA	positive
+cami2_gut_4	1515	Acetivibrio thermocellus	1	4297	12974292	0.0129533	NA	positive
+cami2_gut_4	884684	Mageeibacillus indolicus	1	4181	12646978	0.0126265	NA	positive
+cami2_gut_4	84023	Clostridium autoethanogenum	1	3914	11820324	0.0118012	NA	positive
+cami2_gut_4	881	Nitratidesulfovibrio vulgaris	1	3077	9197583	0.00918268	NA	positive
+cami2_gut_4	58180	Oleidesulfovibrio alaskensis	1	3062	9139545	0.00912473	NA	positive
+cami2_gut_4	39485	Lachnospira eligens	1	2327	6958507	0.00694723	NA	positive
+cami2_gut_4	1542	Clostridium novyi	1	1991	6002360	0.00599263	NA	positive
+cami2_gut_4	288965	Acetivibrio clariflavus	1	1980	5987490	0.00597779	NA	positive
+cami2_gut_4	519	Bordetella parapertussis	1	1906	5684453	0.00567524	NA	positive
+cami2_gut_4	29343	[Clostridium] cellulosi	1	1795	5341465	0.00533281	NA	positive
+cami2_gut_4	1736	Eubacterium limosum	1	1769	5331856	0.00532322	NA	positive
+cami2_gut_4	1685	Bifidobacterium breve	1	1615	4831287	0.00482346	NA	positive
+cami2_gut_4	214856	Alistipes finegoldii	1	1558	4758534	0.00475082	NA	positive
+cami2_gut_4	1648	Erysipelothrix rhusiopathiae	1	1575	4717668	0.00471002	NA	positive
+cami2_gut_4	1216932	Clostridium bornimense	1	1472	4417821	0.00441066	NA	positive
+cami2_gut_4	1561	Clostridium baratii	1	1407	4257329	0.00425043	NA	positive
+cami2_gut_4	84112	Eggerthella lenta	1	1339	3983554	0.0039771	NA	positive
+cami2_gut_4	49118	Candidatus Arthromitus sp. SFB-mouse	1	1327	3952746	0.00394634	NA	positive
+cami2_gut_4	461876	Alkaliphilus oremlandii	1	1269	3769271	0.00376316	NA	positive
+cami2_gut_4	1679444	Neoakkermansia glycaniphila	1	1226	3698081	0.00369209	NA	positive
+cami2_gut_4	1160721	Ruminococcus bicirculans (ex Wegman et al. 2014)	1	1237	3671612	0.00366566	NA	positive
+cami2_gut_4	1513	Clostridium tetani	1	993	2981394	0.00297656	NA	positive
+cami2_gut_4	1584	Lactobacillus delbrueckii	1	831	2532036	0.00252793	NA	positive
+cami2_gut_4	1514105	Erysipelothrix larvae	1	786	2373291	0.00236944	NA	positive
+cami2_gut_4	1912856	Peptoniphilus sp. ING2-D1G	1	629	1898501	0.00189542	NA	positive
+cami2_gut_4	39950	Dialister pneumosintes	1	545	1653436	0.00165076	NA	positive
+cami2_gut_4	216816	Bifidobacterium longum	1	423	1236506	0.0012345	NA	positive
+cami2_gut_4	253239	Ethanoligenens harbinense	1	403	1220265	0.00121829	NA	positive
+cami2_gut_4	502558	Eggerthella sp. YY7918	1	165	493653	0.000492853	NA	positive
+cami2_gut_4	1871021	Lachnoclostridium phocaeense	1	32	91263	9.11151e-05	NA	positive
