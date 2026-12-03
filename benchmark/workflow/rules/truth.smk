@@ -26,7 +26,7 @@ rule truth_panel_map:
     conda:
         env("minimap2")
     shell:
-        "minimap2 -x {params.preset} -t {threads} --secondary=no {input.mmi} {input.fq} 2> /dev/null | gzip -1 > {output}"
+        "minimap2 -x {params.preset} -t {threads} -N 10 {input.mmi} {input.fq} 2> /dev/null | gzip -1 > {output}"
 
 
 rule truth_microbench:

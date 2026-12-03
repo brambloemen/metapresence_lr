@@ -109,6 +109,8 @@ rule kma_index:
         f"{W}/refdb/{{family}}/{{scenario}}/all.fa.gz",
     output:
         f"{W}/refdb/{{family}}/{{scenario}}/kma/kma_db.name",
+    params:
+        opts=config.get("kma_index_opts", ""),
     resources:
         mem_mb=mem("kma_index", 16000),
     benchmark:
@@ -118,7 +120,7 @@ rule kma_index:
     log:
         f"{W}/logs/refdb/{{family}}.{{scenario}}.kma_index.log",
     shell:
-        "kma index -i {input} -o $(dirname {output})/kma_db > {log} 2>&1"
+        "kma index -i {input} -o $(dirname {output})/kma_db {params.opts} > {log} 2>&1"
 
 
 rule kraken2_db:

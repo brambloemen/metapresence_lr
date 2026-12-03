@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Empirical ground truth for a MicroBench sample from competitive mapping.
 
-Reads are mapped (minimap2, primary only) against the panel of ALL truth genomes of the
-family (Zymo D6322/D6331/D6332 + 15 monocultures). A read counts for a genome when its
-primary alignment has MAPQ >= min_mapq and covers >= min_frac of the read.
+Reads are mapped (minimap2, with secondary alignments, -N 10) against the panel of ALL truth
+genomes of the family (Zymo D6322/D6331/D6332 + 15 monocultures). A read is assigned to a
+SPECIES when its primary alignment covers >= min_frac of the read and either
+  - the primary has MAPQ >= min_mapq, or
+  - every secondary alignment (minimap2 keeps those scoring >= 80% of the primary) hits the same
+    species; this rescues reads from species with several near-identical strains in the panel
+    (E. coli: 5 Zymo strains + K-12), which get MAPQ ~0 although the species is unambiguous.
 
 Labels per species:
   positive      expected (composition / monoculture / mixture member) and >= 1 read
@@ -43,21 +47,33 @@ def main():
     panel = {r["genome_id"]: r for r in read_tsv(args.panel)}
     names = {r["species_taxid"]: r["species_name"] for r in panel.values()}
     reads, bases, copies = defaultdict(int), defaultdict(int), defaultdict(float)
-    seen = set()
+    def flush(group):
+        prim = [f for f in group if "tp:A:P" in f[12:]]
+        if not prim:
+            return
+        f = prim[0]
+        qlen, qs, qe, mapq = int(f[1]), int(f[2]), int(f[3]), int(f[11])
+        if (qe - qs) < args.min_frac * qlen:
+            return
+        gid = f[5].split("__")[0]
+        sp = panel[gid]["species_taxid"]
+        if mapq < args.min_mapq:
+            others = {panel[g[5].split("__")[0]]["species_taxid"] for g in group if "tp:A:S" in g[12:]}
+            if not others or others != {sp}:
+                return  # low MAPQ without same-species alternatives: truly ambiguous
+        reads[sp] += 1
+        bases[sp] += qlen
+        copies[sp] += qlen / float(panel[gid]["length"])
+
     with gzip.open(args.paf, "rt") as fh:
+        group, cur = [], None
         for line in fh:
-            f = line.split("\t")
-            if "tp:A:P" not in line:
-                continue
-            q, qlen, qs, qe, tname, mapq = f[0], int(f[1]), int(f[2]), int(f[3]), f[5], int(f[11])
-            if q in seen or mapq < args.min_mapq or (qe - qs) < args.min_frac * qlen:
-                continue
-            seen.add(q)
-            gid = tname.split("__")[0]
-            sp = panel[gid]["species_taxid"]
-            reads[sp] += 1
-            bases[sp] += qlen
-            copies[sp] += qlen / float(panel[gid]["length"])
+            f = line.rstrip("\n").split("\t")
+            if f[0] != cur:
+                flush(group)
+                group, cur = [], f[0]
+            group.append(f)
+        flush(group)
     expected = set(args.expected)
     tot_b = sum(bases.values()) or 1
     tot_c = sum(copies.values()) or 1

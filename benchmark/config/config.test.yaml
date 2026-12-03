@@ -27,6 +27,7 @@ kaptain_fdrs:
 - 10
 - 15
 kaptain_subsampling: None
+kma_index_opts: -k 31 -m 16
 kraken2_confidence:
   kraken2: 0.0
   kraken2_conf01: 0.1
