@@ -183,7 +183,9 @@ rule metabuli_db:
     output:
         f"{W}/refdb/{{family}}/{{scenario}}/metabuli/db.done",
     params:
-        ram=config.get("metabuli_max_ram_gb", 12),
+        # Metabuli 1.2.0 can segfault while merging DB parts when the build buffer leaves no RAM headroom;
+        # keep the build buffer well below the machine's memory (more parts, but a safe merge).
+        ram=config.get("metabuli_build_ram_gb", config.get("metabuli_max_ram_gb", 12)),
     threads: T
     resources:
         mem_mb=mem("metabuli_build", 16000),

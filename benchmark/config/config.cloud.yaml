@@ -18,6 +18,7 @@ bracken: true
 bracken_read_length: 1000
 sylph_permissive_ani: 85
 metabuli_max_ram_gb: 12
+metabuli_build_ram_gb: 8
 ambiguous_min_reads: 5
 kma_index_opts: "-k 31 -m 16"   # cloud only: default 'kma index' needs ~40 MB RAM per Mbp of reference (>40 GB here);
                                 # minimizer index needs ~9 MB/Mbp. HPC uses KAPTAIN's default (no options).
