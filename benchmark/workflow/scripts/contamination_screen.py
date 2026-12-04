@@ -10,13 +10,18 @@ as a false positive at default settings ("candidates"):
      candidate species in the shared DB, so reads of a true species stay on its own genome.
   2. Reads are assigned as in truth_microbench.py (primary covering >= 50% of the read, MAPQ >= 20
      or all secondaries on the same species).
-  3. Per candidate: assigned reads, median read identity (PAF matches / block length), breadth
-     of its best genome and BER = breadth / expected breadth (1 - exp(-coverage)).
-     verdict = contaminant  if reads >= --min-reads, identity >= --min-identity, BER >= --min-ber
-               crosstalk    if the species is another sample on the same MicroBench flow cells
-                            (already scored 'ambiguous' when >= ambiguous_min_reads reads)
-               not_supported otherwise (reads that fit a truth genome better, a sister species
-                            with low identity, or a scatter of reads with uneven coverage)
+  3. Per candidate: assigned reads, median minimizer match fraction (PAF column 10 / column 11;
+     minimap2 runs without -c, so column 10 is estimated from k-mer seed hits) converted to an
+     approximate sequence identity est_identity = frac ** (1/k) (k = 15 for map-ont), breadth of its
+     best genome and BER = breadth / expected breadth (1 - exp(-coverage)).
+     verdict (first rule that applies):
+       crosstalk            the species is a truth-panel species or another sample on the same flow
+                            cells (barcode crosstalk; already scored 'ambiguous' at >= 5 reads)
+       contaminant          reads >= --min-reads, BER >= --min-ber, est_identity >= --min-identity
+       contaminant_relative same, but --min-relative-identity <= est_identity < --min-identity: a real
+                            organism whose closest DB species is this one (an unlisted relative)
+       not_supported        otherwise (reads that fit a truth genome better, a scatter of reads with
+                            uneven coverage, e.g. a sister species of a truth genome)
 Also summarises reads assigned to no truth genome (count, bases, median length, share < 200 bp).
 
 Writes <out> (candidates with verdict) and <out>.unassigned.tsv.
@@ -73,6 +78,17 @@ def union_len(iv):
     return tot
 
 
+def decide(sp, n_reads, est_identity, ber, crosstalk, a):
+    if sp in crosstalk:
+        return "crosstalk"
+    if n_reads >= a.min_reads and ber >= a.min_ber:
+        if est_identity >= a.min_identity:
+            return "contaminant"
+        if est_identity >= a.min_relative_identity:
+            return "contaminant_relative"
+    return "not_supported"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", required=True)
@@ -86,7 +102,9 @@ def main():
     ap.add_argument("--candidates", required=True, help="TSV sample, species_taxid, species_name, tools")
     ap.add_argument("--crosstalk-species", nargs="*", default=[], help="species of other samples on the flow cells")
     ap.add_argument("--min-reads", type=int, default=20)
-    ap.add_argument("--min-identity", type=float, default=0.95)
+    ap.add_argument("--min-identity", type=float, default=0.95, help="estimated sequence identity (species level)")
+    ap.add_argument("--min-relative-identity", type=float, default=0.85)
+    ap.add_argument("--kmer", type=int, default=15, help="minimizer k of --preset (15 for map-ont)")
     ap.add_argument("--min-ber", type=float, default=0.8)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--preset", default="map-ont")
@@ -124,7 +142,7 @@ def main():
         a.out.replace(".tsv", "") + ".unassigned.tsv", sep="\t", index=False)
 
     if cand.empty:
-        pd.DataFrame(columns=["sample", "species_taxid", "species_name", "tools", "reads", "median_identity",
+        pd.DataFrame(columns=["sample", "species_taxid", "species_name", "tools", "reads", "median_match_frac", "est_identity",
                               "best_genome", "breadth", "coverage", "BER", "verdict"]).to_csv(a.out, sep="\t", index=False)
         return
 
@@ -170,6 +188,7 @@ def main():
         iv[sp][gid].append((f[5], int(f[7]), int(f[8])))
     os.remove(paf); os.remove(ref); os.rmdir(tmp)
 
+    crosstalk = set(a.crosstalk_species) | set(panel.species_taxid)
     rows = []
     for _, c in cand.iterrows():
         sp = c.species_taxid
@@ -186,15 +205,11 @@ def main():
             if not best or b > bre:
                 best, bre, cov, ber = gid, b, cv, (b / exp_b if exp_b else 0.0)
         med = float(np.median(ident[sp])) if ident[sp] else 0.0
-        if reads[sp] >= a.min_reads and med >= a.min_identity and ber >= a.min_ber:
-            verdict = "contaminant"
-        elif sp in a.crosstalk_species:
-            verdict = "crosstalk"
-        else:
-            verdict = "not_supported"
+        est = med ** (1.0 / a.kmer) if med > 0 else 0.0
+        verdict = decide(sp, reads[sp], est, ber, crosstalk, a)
         rows.append(dict(sample=a.sample, species_taxid=sp, species_name=c.species_name, tools=c.tools,
                          truth_label=dict(zip(truth.species_taxid, truth.label)).get(sp, "negative"),
-                         reads=reads[sp], median_identity=round(med, 4), best_genome=best, breadth=round(bre, 5),
+                         reads=reads[sp], median_match_frac=round(med, 4), est_identity=round(est, 4), best_genome=best, breadth=round(bre, 5),
                          coverage=round(cov, 5), BER=round(ber, 3), verdict=verdict))
     pd.DataFrame(rows).to_csv(a.out, sep="\t", index=False)
 

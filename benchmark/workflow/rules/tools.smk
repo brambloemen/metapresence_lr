@@ -16,6 +16,7 @@ rule map_reads:
         preset=lambda wc: preset(wc.family),
         split=lambda wc: f"--split-prefix {W}/tmp/mm2split.{wc.family}.{wc.sample}" if wc.scenario == "prod" else "",
     threads: T
+    priority: 10  # consume a temp length-filtered FASTQ before another is made
     resources:
         mem_mb=mem("minimap2", 12000),
     benchmark:
@@ -103,6 +104,7 @@ rule kaptain:
         wd=lambda wc: f"{W}/tmp/kaptain/{wc.family}/{wc.scenario}/{wc.sample}",
         subsampling=config.get("kaptain_subsampling", "None"),
     threads: T
+    priority: 10
     resources:
         mem_mb=mem("kaptain", 14000),
     benchmark:
@@ -165,6 +167,7 @@ rule kraken2:
         bracken=int(config.get("bracken", True)),
         mm="--memory-mapping" if config.get("kraken2_memory_mapping", False) else "",
     threads: T
+    priority: 10
     resources:
         mem_mb=mem("kraken2", 12000),
     benchmark:
@@ -211,6 +214,7 @@ rule sylph:
     params:
         m=config.get("sylph_permissive_ani", 85),
     threads: T
+    priority: 10
     resources:
         mem_mb=mem("sylph", 8000),
     benchmark:
@@ -251,6 +255,7 @@ rule metabuli:
         ram=config.get("metabuli_max_ram_gb", 12),
         extra=config.get("metabuli_extra", ""),
     threads: T
+    priority: 10
     resources:
         mem_mb=mem("metabuli", 14000),
     benchmark:

@@ -142,11 +142,11 @@ def main():
     truth = pd.concat([pd.read_csv(p, sep="\t", dtype={"species_taxid": str}) for p in args.truth], ignore_index=True)
     for p in args.contaminants:
         c = pd.read_csv(p, sep="\t", dtype={"species_taxid": str})
-        c = c[c.verdict == "contaminant"] if "verdict" in c else c
+        c = c[c.verdict.str.startswith("contaminant")] if "verdict" in c else c
         for s, sp in zip(c["sample"], c.species_taxid):
             hit = (truth["sample"] == s) & (truth.species_taxid == sp)
             if hit.any():
-                truth.loc[hit & truth.label.isin(["ambiguous"]), "label"] = "contaminant"
+                truth.loc[hit & truth.label.isin(["ambiguous", "negative"]), "label"] = "contaminant"
             else:
                 truth.loc[len(truth)] = {"sample": s, "species_taxid": sp, "label": "contaminant"}
     truths = {s: g for s, g in truth.groupby("sample")}
