@@ -266,7 +266,11 @@ or not_supported (`contamination_screen.tsv`). Identity is estimated from minimi
   unchanged apart from single FPs. Contaminants are scored as neither TP nor FP, so sylph, which calls none of
   them, is not penalised for missing them.
 * `unassigned_reads.tsv`: reads that map to no truth genome. The four degraded monocultures are 58–99% unassigned. All
-  four are calibration samples; a sensitivity check of the calibrated thresholds without them is still open.
+  four are calibration samples. Re-learning the calibrated thresholds without them, scored on the same 3 Zymo test
+  samples (`calibration_without_degraded.tsv`), mainly changes the k-mer tools. The junk reads had pushed their
+  thresholds up about 10-fold: Kraken2 and Metabuli go from 10 to 3 FN, and test F1 from 0.84 to 0.96.
+  Metapresence LR is nearly unchanged (0 → 1 FP, F1 0.957 → 0.943), and sylph and KAPTAIN do not change.
+  With only 3 test samples this is indicative, not conclusive.
 
 ## Layout
 

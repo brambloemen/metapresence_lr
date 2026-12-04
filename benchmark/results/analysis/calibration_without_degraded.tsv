@@ -1,0 +1,11 @@
+tool	thr_all	thr_clean	fp_all	fp_clean	fn_all	fn_clean	F1_all	F1_clean
+kaptain_fdr1	54.9218	54.9218	4	4	4	4	0.8889	0.8889
+kaptain_fdr10	54.9218	54.9218	4	4	4	4	0.8889	0.8889
+kaptain_fdr15	54.9218	54.9218	4	4	4	4	0.8889	0.8889
+kaptain_fdr5	54.9218	54.9218	4	4	4	4	0.8889	0.8889
+kraken2	0.0168	0.0028	0	0	10	3	0.8387	0.9565
+kraken2_conf01	0.0016	0.0016	0	0	3	3	0.9565	0.9565
+metabuli	0.0168	0.0017	0	0	10	3	0.8387	0.9565
+metapresence_lr	0.0034	0.0011	0	1	3	3	0.9565	0.9429
+metapresence_v1	0.0032	0.0017	1	1	3	3	0.9429	0.9429
+sylph	99.23	99.23	0	0	2	2	0.9714	0.9714
