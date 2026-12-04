@@ -42,6 +42,7 @@ rule metapresence_lr:
         prefix=lambda wc, output: output[0].replace("_metrics.tsv", ""),
         ref=metapresence_ref,
     threads: T
+    priority: 20  # free the temp BAM before another sample is mapped
     resources:
         mem_mb=mem("metapresence", 12000),
     benchmark:
@@ -63,6 +64,7 @@ rule metapresence_v1:
         prefix=lambda wc, output: output[0].replace("_metrics.tsv", ""),
         ref=metapresence_ref,
     threads: T
+    priority: 20  # free the temp BAM before another sample is mapped
     resources:
         mem_mb=mem("metapresence", 12000),
     benchmark:
