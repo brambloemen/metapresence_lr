@@ -1,0 +1,67 @@
+sample	comp	cond	species_taxid	label	reads	mix	fraction	mean_bp	median_bp	kaptain_fdr1	kaptain_fdr10	kaptain_fdr15	kaptain_fdr5	kraken2	kraken2_conf01	metabuli	metapresence_lr	metapresence_v1	sylph	name
+lbmix_B_biasB	B	biasB	2190	positive	337849	lbmix_B_biasB	0.3	863	685	1	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_B_biasB	B	biasB	70863	positive	109223	lbmix_B_biasB	0.2	1791	1310	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_B_biasB	B	biasB	261965	positive	234295	lbmix_B_biasB	0.15	639	584	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_B_biasB	B	biasB	81462	positive	86531	lbmix_B_biasB	0.12	1349	1236	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_B_biasB	B	biasB	60893	positive	36306	lbmix_B_biasB	0.09	2441	2253	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_B_biasB	B	biasB	2057	positive	86900	lbmix_B_biasB	0.06	680	589	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_B_biasB	B	biasB	19	positive	28923	lbmix_B_biasB	0.04	1364	1181	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_B_biasB	B	biasB	103690	positive	7877	lbmix_B_biasB	0.02	2548	2222	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_B_biasB	B	biasB	277	positive	14443	lbmix_B_biasB	0.01	665	525	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_B_biasB	B	biasB	54736	positive	788	lbmix_B_biasB	0.001	1268	970	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_B_biasB	B	biasB	562	positive	83	lbmix_B_biasB	0.0003	2351	1984	0	0	1	0	1	1	1	0	0	1	Escherichia coli
+lbmix_B_biasA	B	biasA	2190	positive	337848	lbmix_B_biasA	0.3	863	685	1	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_B_biasA	B	biasA	70863	positive	314791	lbmix_B_biasA	0.2	620	483	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_B_biasA	B	biasA	261965	positive	77142	lbmix_B_biasA	0.15	1951	1699	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_B_biasA	B	biasA	81462	positive	86355	lbmix_B_biasA	0.12	1352	1242	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_B_biasA	B	biasA	60893	positive	131882	lbmix_B_biasA	0.09	669	614	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_B_biasA	B	biasA	2057	positive	22245	lbmix_B_biasA	0.06	2665	2321	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_B_biasA	B	biasA	19	positive	28953	lbmix_B_biasA	0.04	1363	1183	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_B_biasA	B	biasA	103690	positive	29184	lbmix_B_biasA	0.02	677	586	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_B_biasA	B	biasA	277	positive	4054	lbmix_B_biasA	0.01	2399	1878	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_B_biasA	B	biasA	54736	positive	772	lbmix_B_biasA	0.001	1308	1055	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_B_biasA	B	biasA	562	positive	268	lbmix_B_biasA	0.0003	697	588	0	0	1	0	1	1	1	0	0	1	Escherichia coli
+lbmix_A_biasA	A	biasA	562	positive	434943	lbmix_A_biasA	0.3	673	527	1	1	1	1	1	1	1	1	1	1	Escherichia coli
+lbmix_A_biasA	A	biasA	54736	positive	151014	lbmix_A_biasA	0.2	1297	1028	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_A_biasA	A	biasA	277	positive	60997	lbmix_A_biasA	0.15	2399	1891	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_A_biasA	A	biasA	103690	positive	176183	lbmix_A_biasA	0.12	676	586	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_A_biasA	A	biasA	19	positive	65517	lbmix_A_biasA	0.09	1362	1179	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_A_biasA	A	biasA	2057	positive	22344	lbmix_A_biasA	0.06	2628	2292	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_A_biasA	A	biasA	60893	positive	59370	lbmix_A_biasA	0.04	671	616	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_A_biasA	A	biasA	81462	positive	13904	lbmix_A_biasA	0.02	1360	1252	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_A_biasA	A	biasA	261965	positive	4864	lbmix_A_biasA	0.01	1934	1677	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_A_biasA	A	biasA	70863	positive	1445	lbmix_A_biasA	0.001	642	503	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_A_biasA	A	biasA	2190	positive	306	lbmix_A_biasA	0.0003	847	670	0	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_A_biasB	A	biasB	562	positive	120192	lbmix_A_biasB	0.3	2467	1942	1	1	1	1	1	1	1	1	1	1	Escherichia coli
+lbmix_A_biasB	A	biasB	54736	positive	151330	lbmix_A_biasB	0.2	1293	1022	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_A_biasB	A	biasB	277	positive	215792	lbmix_A_biasB	0.15	670	526	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_A_biasB	A	biasB	103690	positive	46398	lbmix_A_biasB	0.12	2572	2237	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_A_biasB	A	biasB	19	positive	65533	lbmix_A_biasB	0.09	1362	1180	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_A_biasB	A	biasB	2057	positive	86176	lbmix_A_biasB	0.06	680	590	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_A_biasB	A	biasB	60893	positive	16405	lbmix_A_biasB	0.04	2437	2235	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_A_biasB	A	biasB	81462	positive	13882	lbmix_A_biasB	0.02	1363	1253	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_A_biasB	A	biasB	261965	positive	14786	lbmix_A_biasB	0.01	636	580	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_A_biasB	A	biasB	70863	positive	519	lbmix_A_biasB	0.001	1806	1280	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_A_biasB	A	biasB	2190	positive	307	lbmix_A_biasB	0.0003	842	647	0	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_A_ctrl	A	ctrl	562	positive	118412	lbmix_A_ctrl	0.3	2511	2098	1	1	1	1	1	1	1	1	1	1	Escherichia coli
+lbmix_A_ctrl	A	ctrl	54736	positive	85139	lbmix_A_ctrl	0.2	2315	1961	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_A_ctrl	A	ctrl	277	positive	59907	lbmix_A_ctrl	0.15	2447	2037	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_A_ctrl	A	ctrl	103690	positive	47175	lbmix_A_ctrl	0.12	2526	2126	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_A_ctrl	A	ctrl	19	positive	36462	lbmix_A_ctrl	0.09	2450	2063	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_A_ctrl	A	ctrl	2057	positive	22377	lbmix_A_ctrl	0.06	2623	2213	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_A_ctrl	A	ctrl	60893	positive	17005	lbmix_A_ctrl	0.04	2348	1982	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_A_ctrl	A	ctrl	81462	positive	7952	lbmix_A_ctrl	0.02	2390	2017	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_A_ctrl	A	ctrl	261965	positive	5136	lbmix_A_ctrl	0.01	1830	1415	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_A_ctrl	A	ctrl	70863	positive	523	lbmix_A_ctrl	0.001	1779	1342	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_A_ctrl	A	ctrl	2190	positive	226	lbmix_A_ctrl	0.0003	1149	922	0	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_B_ctrl	B	ctrl	2190	positive	241424	lbmix_B_ctrl	0.3	1214	928	1	1	1	1	1	1	1	1	1	1	Methanocaldococc
+lbmix_B_ctrl	B	ctrl	70863	positive	106171	lbmix_B_ctrl	0.2	1843	1439	1	1	1	1	1	1	1	1	1	1	Shewanella oneid
+lbmix_B_ctrl	B	ctrl	261965	positive	81054	lbmix_B_ctrl	0.15	1851	1431	1	1	1	1	1	1	1	1	1	1	Kangiella aquima
+lbmix_B_ctrl	B	ctrl	81462	positive	49996	lbmix_B_ctrl	0.12	2338	1989	1	1	1	1	1	1	1	1	1	1	Thermanaerovibri
+lbmix_B_ctrl	B	ctrl	60893	positive	37707	lbmix_B_ctrl	0.09	2349	1994	1	1	1	1	1	1	1	1	1	1	Desulfobacca ace
+lbmix_B_ctrl	B	ctrl	2057	positive	22530	lbmix_B_ctrl	0.06	2632	2212	1	1	1	1	1	1	1	1	1	1	Sphaerobacter th
+lbmix_B_ctrl	B	ctrl	19	positive	16159	lbmix_B_ctrl	0.04	2442	2054	1	1	1	1	1	1	1	1	1	1	Syntrophotalea c
+lbmix_B_ctrl	B	ctrl	103690	positive	7917	lbmix_B_ctrl	0.02	2518	2116	1	1	1	1	1	1	1	1	1	1	Nostoc sp. PCC 7
+lbmix_B_ctrl	B	ctrl	277	positive	4013	lbmix_B_ctrl	0.01	2432	2014	1	1	1	1	1	1	1	1	1	1	Meiothermus rube
+lbmix_B_ctrl	B	ctrl	54736	positive	460	lbmix_B_ctrl	0.001	2212	1836	1	1	1	1	1	1	1	1	1	1	Salmonella bongo
+lbmix_B_ctrl	B	ctrl	562	positive	82	lbmix_B_ctrl	0.0003	2379	2005	0	0	1	0	1	1	1	0	0	1	Escherichia coli
