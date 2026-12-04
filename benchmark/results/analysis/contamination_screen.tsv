@@ -1,0 +1,765 @@
+sample	species_taxid	species_name	tools	truth_label	reads	median_match_frac	est_identity	best_genome	breadth	coverage	BER	verdict
+mix_1	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1122252	Marinospirillum celere	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1287737	Achromobacter anxifer	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_v1	negative	55	0.2446	0.9104	GCF_053878595_1	0.10417	0.10968	1.003	contaminant_relative
+mix_1	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1407	Peribacillus psychrosaccharolyticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1499973	Escherichia marmotae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1561924	Kangiella profundi	kaptain_fdr10,kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	170623	Azotobacter beijerinckii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	172827	Meiothermus taiwanensis	kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1851514	Scandinavium goeteborgense	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2026193	Bacillus nitratireducens	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2044873	Actinophytocola glycyrrhizae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	208962	Escherichia albertii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2518644	Pseudomonas tructae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	254410	Alteribacter aurantiacus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2583231	Rhizobium indicum	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2864211	Shewanella mangrovisoli	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	287	Pseudomonas aeruginosa	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_1	2871096	Stenotrophomonas mori	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2907820	Nostoc mirabile	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	2949643	Rothia santali	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	3029761	Enterobacter pasteurii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	367474	Caenimonas koreensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	488730	Burkholderia arboris	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	4911	Kluyveromyces marxianus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	52022	Allomeiothermus silvanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	542	Zymomonas mobilis	kraken2,kraken2_conf01,metabuli	negative	3	0.9454	0.9963	GCF_000218875_1	0.00273	0.00273	1.001	crosstalk
+mix_1	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	564	Escherichia fergusonii	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	604332	Meiothermus rufus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	623	Shigella flexneri	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	624	Shigella sonnei	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	639200	Sphaerotilus sulfidivorans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	659425	Thermoclostridium caenicola	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	68286	Streptomyces zaomyceticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	857252	Halopseudomonas aestusnigri	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	89	Leptothrix discophora	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	943940	Sagittula marina	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_1	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1056807	Morococcus cerebrosus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1137263	Salinispora fenicalii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	116849	Azomonas agilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1287737	Achromobacter anxifer	kraken2,metabuli	negative	3	0.2509	0.9119	GCF_053878595_1	0.0063	0.0063	1.003	not_supported
+mix_2	1293	Staphylococcus gallinarum	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1324766	Rothia endophytica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1407	Peribacillus psychrosaccharolyticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1423	Bacillus subtilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_2	1499973	Escherichia marmotae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1561924	Kangiella profundi	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	170623	Azotobacter beijerinckii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	172827	Meiothermus taiwanensis	kaptain_fdr10,kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1769250	Roseateles oligotrophus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	1842532	Syntrophotalea acetylenivorans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	23	0.9608	0.9973	GCF_000012885_1	0.01846	0.01846	1.009	crosstalk
+mix_2	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2026190	Bacillus mobilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2026193	Bacillus nitratireducens	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2044873	Actinophytocola glycyrrhizae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2057	Sphaerobacter thermophilus	kraken2,kraken2_conf01,metabuli	negative	2	0.9314	0.9953	GCF_000024985_1	0.00188	0.00188	1.001	crosstalk
+mix_2	208962	Escherichia albertii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	246795	Nostoc cycadae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2518644	Pseudomonas tructae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2599607	Paraburkholderia madseniana	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2735897	Sphaerotilus uruguayifluvii	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	64	0.6538	0.9721	GCF_013294065_1	0.02182	0.04463	0.5	not_supported
+mix_2	2762212	Phocaeicola intestinalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	2820268	Sagittula salina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	287	Pseudomonas aeruginosa	kraken2,metabuli	ambiguous	2	0.0712	0.8385	zymo_D6322_Paeruginosa	0.00116	0.00177	0.655	crosstalk
+mix_2	2871096	Stenotrophomonas mori	kraken2,metabuli,metapresence_lr,metapresence_v1	negative	23	0.0969	0.8559	GCF_023556335_1	0.031	0.0311	1.012	contaminant_relative
+mix_2	29542	Syntrophotalea acetylenica	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	3029761	Enterobacter pasteurii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	3416666	Ornithinimicrobium carbonis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	342113	Burkholderia oklahomensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	3468804	Pseudomonas oplopanacis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	349094	Megasphaera sueciensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	367474	Caenimonas koreensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	419479	Jiangella alkaliphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	488730	Burkholderia arboris	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_2	52022	Allomeiothermus silvanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	52023	Calidithermus chliarophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	543877	Pelagerythrobacter marensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	5476	Candida albicans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_2	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	564	Escherichia fergusonii	kaptain_fdr10,kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	604332	Meiothermus rufus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	623	Shigella flexneri	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	624	Shigella sonnei	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	639200	Sphaerotilus sulfidivorans	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	616	0.6513	0.9718	GCF_008329925_1	0.34587	1.202	0.495	not_supported
+mix_2	659425	Thermoclostridium caenicola	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	73913	Methanocaldococcus vulcanius	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	763993	Pseudokineococcus lusitanus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	89	Leptothrix discophora	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_2	95486	Burkholderia cenocepacia	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_3	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1287737	Achromobacter anxifer	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1293	Staphylococcus gallinarum	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1561924	Kangiella profundi	kaptain_fdr10,kaptain_fdr15,metabuli	negative	2	0.4493	0.9481	GCF_002838765_1	0.00326	0.00636	0.514	not_supported
+mix_3	172827	Meiothermus taiwanensis	kaptain_fdr10,kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1769250	Roseateles oligotrophus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1851514	Scandinavium goeteborgense	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	1967	Streptomyces kanamyceticus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2026190	Bacillus mobilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	208962	Escherichia albertii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2338552	Parashewanella curva	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2518644	Pseudomonas tructae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2583231	Rhizobium indicum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	260364	Shewanella marisflavi	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	27291	Saccharomyces paradoxus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2735897	Sphaerotilus uruguayifluvii	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	10	0.6081	0.9674	GCF_013294065_1	0.00886	0.01095	0.813	not_supported
+mix_3	2741674	Jannaschia marina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	28449	Neisseria subflava	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_3	287	Pseudomonas aeruginosa	kraken2,metabuli	negative	1	0.084	0.8478	zymo_D6322_Paeruginosa	0.00061	0.00061	1.0	crosstalk
+mix_3	2871096	Stenotrophomonas mori	kraken2,metabuli,metapresence_v1	negative	12	0.1036	0.8597	GCF_023556335_1	0.01508	0.01508	1.008	not_supported
+mix_3	29461	Brucella suis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	2987689	Hymenobacter weizhouensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	302044	Nesterenkonia halophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	3029761	Enterobacter pasteurii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	3416666	Ornithinimicrobium carbonis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	342113	Burkholderia oklahomensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	3468804	Pseudomonas oplopanacis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	349094	Megasphaera sueciensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	367474	Caenimonas koreensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	488730	Burkholderia arboris	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_3	52022	Allomeiothermus silvanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	52603	Sagittula stellata	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_3	542	Zymomonas mobilis	kraken2,kraken2_conf01,metabuli	negative	1	0.7848	0.984	GCF_000218875_1	0.00015	0.00015	1.0	crosstalk
+mix_3	543877	Pelagerythrobacter marensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mix_3	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	566012	Kineosporia mesophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	604332	Meiothermus rufus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	60893	Desulfobacca acetoxidans	kraken2,kraken2_conf01,metabuli	ambiguous	7	0.8921	0.9924	GCF_000195295_1	0.00734	0.00734	1.004	crosstalk
+mix_3	623	Shigella flexneri	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	624	Shigella sonnei	kaptain_fdr10,kaptain_fdr15	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	639200	Sphaerotilus sulfidivorans	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1	negative	75	0.6421	0.9709	GCF_008329925_1	0.11422	0.1589	0.777	not_supported
+mix_3	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	70863	Shewanella oneidensis	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	16	0.9627	0.9975	GCF_000146165_2	0.01242	0.01248	1.002	crosstalk
+mix_3	89	Leptothrix discophora	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	943940	Sagittula marina	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mix_3	95486	Burkholderia cenocepacia	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_anabaena	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_anabaena	5476	Candida albicans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_anabaena	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_anabaena	562	Escherichia coli	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_anabaena	81462	Thermanaerovibrio acidaminovorans	kraken2,kraken2_conf01,metabuli	negative	1	0.8568	0.9897	GCF_000024905_1	0.0002	0.0002	1.0	crosstalk
+mono_burkholderia	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	125	0.9558	0.997	GCF_000009705_1	0.02849	0.02872	1.006	crosstalk
+mono_burkholderia	1080349	Saccharomyces eubayanus	kaptain_fdr15,kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1122252	Marinospirillum celere	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1137263	Salinispora fenicalii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	114525	Saccharomyces mikatae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1347366	Clostridium massiliamazoniense	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1505	Paraclostridium sordellii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1561924	Kangiella profundi	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1627895	Hypnocyclicus thermotrophus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1639	Listeria monocytogenes	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	166485	Caminicella sporogenes	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	170623	Azotobacter beijerinckii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1769250	Roseateles oligotrophus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	128	0.9535	0.9968	GCF_000012885_1	0.05254	0.05447	0.991	crosstalk
+mono_burkholderia	190974	Methanobrevibacter gottschalkii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1945	Streptomyces jumonjinensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2026193	Bacillus nitratireducens	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2057	Sphaerobacter thermophilus	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.7459	0.9806	GCF_000024985_1	0.00144	0.00144	1.001	crosstalk
+mono_burkholderia	2190	Methanocaldococcus jannaschii	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	11	0.9608	0.9973	GCF_000091665_1	0.00574	0.00574	1.003	crosstalk
+mono_burkholderia	2317	Methanosphaera stadtmanae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	246795	Nostoc cycadae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2599607	Paraburkholderia madseniana	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	3	0.6026	0.9668	GCF_009690905_1	7e-05	7e-05	1.0	not_supported
+mono_burkholderia	27291	Saccharomyces paradoxus	kaptain_fdr15,kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2735897	Sphaerotilus uruguayifluvii	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	2807618	Parashewanella hymeniacidonis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	287	Pseudomonas aeruginosa	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	2949643	Rothia santali	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2950537	Halogeometricum luteum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	2987689	Hymenobacter weizhouensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	301301	Roseburia hominis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	301302	Roseburia faecis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	302044	Nesterenkonia halophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	3111456	Lacrimispora sinapis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	34103	Sphaerotilus natans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9825	0.9988	GCF_000689195_1	0.001	0.001	1.0	crosstalk
+mono_burkholderia	342113	Burkholderia oklahomensis	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	3468804	Pseudomonas oplopanacis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	36874	Porphyromonas cangingivalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	425941	Hoylesella nanceiensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	486	Neisseria lactamica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	488730	Burkholderia arboris	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	4932	Saccharomyces cerevisiae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	52023	Calidithermus chliarophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	52603	Sagittula stellata	kraken2,kraken2_conf01,metabuli	negative	1	0.9631	0.9975	GCF_039724765_1	5e-05	5e-05	1.0	crosstalk
+mono_burkholderia	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	108	0.9706	0.998	GCF_000252995_1	0.01764	0.01791	0.994	crosstalk
+mono_burkholderia	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	5482	Candida tropicalis	kaptain_fdr15,kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	562	Escherichia coli	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	566012	Kineosporia mesophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	33	0.9147	0.9941	GCF_000195295_1	0.01714	0.01714	1.009	crosstalk
+mono_burkholderia	639200	Sphaerotilus sulfidivorans	kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	650377	endosymbiont of Euscepes postfasciatus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	70863	Shewanella oneidensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_burkholderia	73913	Methanocaldococcus vulcanius	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	763993	Pseudokineococcus lusitanus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	ambiguous	46	0.936	0.9956	GCF_000024905_1	0.03223	0.03223	1.016	crosstalk
+mono_burkholderia	89	Leptothrix discophora	kaptain_fdr15	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_burkholderia	95485	Burkholderia stabilis	kaptain_fdr10,kaptain_fdr15,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	9	0.9733	0.9982	GCF_000009705_1	0.00831	0.00831	1.004	crosstalk
+mono_desulfobacca	1056807	Morococcus cerebrosus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1122252	Marinospirillum celere	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	116849	Azomonas agilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1287737	Achromobacter anxifer	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1	negative	279	0.236	0.9082	GCF_053878595_1	0.36426	0.55344	0.857	contaminant_relative
+mono_desulfobacca	1443141	Salinicola rhizosphaerae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1494461	Pseudolactococcus laudensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1689272	Vitreoscilla massiliensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	170623	Azotobacter beijerinckii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1769250	Roseateles oligotrophus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1805431	Enterococcus saigonensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1851514	Scandinavium goeteborgense	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	1853276	Neisseria weixii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	4	0.9747	0.9983	GCF_000012885_1	0.00625	0.00625	1.003	crosstalk
+mono_desulfobacca	2057	Sphaerobacter thermophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	2518644	Pseudomonas tructae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	2583231	Rhizobium indicum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	2599607	Paraburkholderia madseniana	kaptain_fdr15,kraken2,metabuli	negative	2	0.2725	0.917	GCF_009690905_1	0.00102	0.00102	1.001	not_supported
+mono_desulfobacca	2735897	Sphaerotilus uruguayifluvii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	2864211	Shewanella mangrovisoli	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	287	Pseudomonas aeruginosa	kraken2,metabuli	ambiguous	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	2871096	Stenotrophomonas mori	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	2872036	Heliomarina baculiformis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	2927224	Akkermansia massiliensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	34103	Sphaerotilus natans	kraken2	ambiguous	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	342113	Burkholderia oklahomensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	367474	Caenimonas koreensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	488730	Burkholderia arboris	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	4911	Kluyveromyces marxianus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	52023	Calidithermus chliarophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	52603	Sagittula stellata	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	542	Zymomonas mobilis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	543877	Pelagerythrobacter marensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	54736	Salmonella bongori	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.9773	0.9985	GCF_000252995_1	0.00265	0.00265	1.001	crosstalk
+mono_desulfobacca	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	729	Parahaemophilus parainfluenzae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_desulfobacca	81412	Aminomonas paucivorans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	85402	Mannheimia granulomatis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	857252	Halopseudomonas aestusnigri	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	89	Leptothrix discophora	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_desulfobacca	95486	Burkholderia cenocepacia	metabuli	ambiguous	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_ecoli	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	1423	Bacillus subtilis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_ecoli	1499973	Escherichia marmotae	kaptain_fdr10,kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	1851514	Scandinavium goeteborgense	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	2026193	Bacillus nitratireducens	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	208962	Escherichia albertii	kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	254410	Alteribacter aurantiacus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	277	Meiothermus ruber	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	ambiguous	10	0.7761	0.9832	GCF_000024425_1	0.02303	0.02303	1.012	crosstalk
+mono_ecoli	28901	Salmonella enterica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_ecoli	3029761	Enterobacter pasteurii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	4911	Kluyveromyces marxianus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	54736	Salmonella bongori	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_ecoli	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	564	Escherichia fergusonii	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	604332	Meiothermus rufus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	623	Shigella flexneri	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	624	Shigella sonnei	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_ecoli	659425	Thermoclostridium caenicola	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	1287737	Achromobacter anxifer	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	1561924	Kangiella profundi	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,metabuli	negative	2	0.4459	0.9476	GCF_002838765_1	0.00326	0.00636	0.514	not_supported
+mono_kangiella	2518644	Pseudomonas tructae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	2583231	Rhizobium indicum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	260364	Shewanella marisflavi	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	287	Pseudomonas aeruginosa	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_kangiella	2871096	Stenotrophomonas mori	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	2907820	Nostoc mirabile	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	29461	Brucella suis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	52603	Sagittula stellata	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_kangiella	542	Zymomonas mobilis	kraken2,kraken2_conf01,metabuli	negative	1	0.7848	0.984	GCF_000218875_1	0.00015	0.00015	1.0	crosstalk
+mono_kangiella	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_kangiella	639200	Sphaerotilus sulfidivorans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	70863	Shewanella oneidensis	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	22	0.961	0.9974	GCF_000146165_2	0.01617	0.01623	1.005	crosstalk
+mono_kangiella	943940	Sagittula marina	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_kangiella	95485	Burkholderia stabilis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	1293	Staphylococcus gallinarum	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	1407	Peribacillus psychrosaccharolyticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	1423	Bacillus subtilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_meiothermus	1627895	Hypnocyclicus thermotrophus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	172827	Meiothermus taiwanensis	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	2026190	Bacillus mobilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	34103	Sphaerotilus natans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_meiothermus	3416666	Ornithinimicrobium carbonis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	52022	Allomeiothermus silvanus	kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	562	Escherichia coli	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	14	0.9529	0.9968	GCF_000005845_2	0.01527	0.01527	1.008	crosstalk
+mono_meiothermus	604332	Meiothermus rufus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_meiothermus	763993	Pseudokineococcus lusitanus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	54	0.9571	0.9971	GCF_000009705_1	0.01976	0.02024	0.986	crosstalk
+mono_methanocaldococcus	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	1137263	Salinispora fenicalii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	1480694	Spirochaeta lutea	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	38	0.9553	0.997	GCF_000012885_1	0.02144	0.02199	0.985	crosstalk
+mono_methanocaldococcus	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	2044873	Actinophytocola glycyrrhizae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	2057	Sphaerobacter thermophilus	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9541	0.9969	GCF_000024985_1	0.00394	0.00394	1.002	crosstalk
+mono_methanocaldococcus	27291	Saccharomyces paradoxus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_methanocaldococcus	28037	Streptococcus mitis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_methanocaldococcus	34103	Sphaerotilus natans	kraken2,kraken2_conf01,metabuli	negative	2	0.9843	0.9989	GCF_000689195_1	0.00073	0.00073	1.0	crosstalk
+mono_methanocaldococcus	349094	Megasphaera sueciensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_methanocaldococcus	542	Zymomonas mobilis	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9555	0.997	GCF_000218875_1	0.0014	0.0014	1.001	crosstalk
+mono_methanocaldococcus	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	31	0.9772	0.9985	GCF_000252995_1	0.01078	0.01078	1.005	crosstalk
+mono_methanocaldococcus	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_methanocaldococcus	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_methanocaldococcus	566012	Kineosporia mesophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	13	0.9142	0.994	GCF_000195295_1	0.00768	0.00768	1.004	crosstalk
+mono_methanocaldococcus	67265	Kitasatospora aburaviensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	73913	Methanocaldococcus vulcanius	kaptain_fdr15,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_methanocaldococcus	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	ambiguous	14	0.9209	0.9945	GCF_000024905_1	0.0209	0.0209	1.01	crosstalk
+mono_pelobacter	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	11	0.9579	0.9971	GCF_000009705_1	0.01085	0.01085	1.005	crosstalk
+mono_pelobacter	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	1967	Streptomyces kanamyceticus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	2044873	Actinophytocola glycyrrhizae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	2057	Sphaerobacter thermophilus	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.9208	0.9945	GCF_000024985_1	0.00743	0.00743	1.004	crosstalk
+mono_pelobacter	2599607	Paraburkholderia madseniana	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	2741674	Jannaschia marina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_pelobacter	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	562	Escherichia coli	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_pelobacter	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	3	0.9423	0.996	GCF_000195295_1	0.00614	0.00614	1.003	crosstalk
+mono_pelobacter	68286	Streptomyces zaomyceticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_pelobacter	95485	Burkholderia stabilis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	154	0.9576	0.9971	GCF_000009705_1	0.03822	0.04074	0.957	crosstalk
+mono_sagittula	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	1287737	Achromobacter anxifer	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	1689272	Vitreoscilla massiliensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	1769250	Roseateles oligotrophus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	ambiguous	46	0.9487	0.9965	GCF_000012885_1	0.01866	0.01868	1.008	crosstalk
+mono_sagittula	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2014074	Bacillus solitudinis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2026193	Bacillus nitratireducens	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2044873	Actinophytocola glycyrrhizae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2047	Rothia dentocariosa	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	2057	Sphaerobacter thermophilus	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	3	0.9669	0.9978	GCF_000024985_1	0.00717	0.00717	1.004	crosstalk
+mono_sagittula	2133944	Pseudoprevotella muciniphila	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2190	Methanocaldococcus jannaschii	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	23	0.9704	0.998	GCF_000091665_1	0.01095	0.01136	0.969	crosstalk
+mono_sagittula	2599607	Paraburkholderia madseniana	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	263852	Pilibacter termitis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2652276	Holdemanella porci	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2713501	Listeria swaminathanii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2762212	Phocaeicola intestinalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	277	Meiothermus ruber	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	2809031	Marinitoga aeolica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	28114	Porphyromonas levii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2820268	Sagittula salina	kaptain_fdr15	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	29380	Staphylococcus caprae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2949643	Rothia santali	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	2987689	Hymenobacter weizhouensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	302044	Nesterenkonia halophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	3029761	Enterobacter pasteurii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	3032281	Halobaculum halobium	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	332999	Pedobacter suwonensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	34103	Sphaerotilus natans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	10	0.9698	0.998	GCF_000689195_1	0.01298	0.01298	1.007	crosstalk
+mono_sagittula	36874	Porphyromonas cangingivalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	486	Neisseria lactamica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	4932	Saccharomyces cerevisiae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	512649	Vibrio azureus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	52023	Calidithermus chliarophilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	543877	Pelagerythrobacter marensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	544581	Actinomyces johnsonii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1	ambiguous	103	0.9797	0.9986	GCF_000252995_1	0.02118	0.02118	1.011	crosstalk
+mono_sagittula	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	29	0.92	0.9945	GCF_000195295_1	0.0153	0.0153	1.008	crosstalk
+mono_sagittula	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	73913	Methanocaldococcus vulcanius	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	763993	Pseudokineococcus lusitanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sagittula	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	160	0.9412	0.996	GCF_000024905_1	0.07925	0.08478	0.975	crosstalk
+mono_sagittula	851	Fusobacterium nucleatum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sagittula	943940	Sagittula marina	kaptain_fdr15,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	16	0.9663	0.9977	GCF_000009705_1	0.01667	0.01667	1.008	crosstalk
+mono_salmonella	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	1851514	Scandinavium goeteborgense	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	9	0.9636	0.9975	GCF_000012885_1	0.0142	0.0149	0.961	crosstalk
+mono_salmonella	2057	Sphaerobacter thermophilus	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.8085	0.9859	GCF_000024985_1	0.00862	0.00862	1.004	crosstalk
+mono_salmonella	2190	Methanocaldococcus jannaschii	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.8802	0.9915	GCF_000091665_1	0.00735	0.00735	1.004	crosstalk
+mono_salmonella	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_salmonella	28901	Salmonella enterica	kaptain_fdr15	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_salmonella	3029761	Enterobacter pasteurii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	3468804	Pseudomonas oplopanacis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	4932	Saccharomyces cerevisiae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_salmonella	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_salmonella	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	1	0.016	0.7591	zymo_D6322_Ecoli	0.00087	0.00087	1.0	crosstalk
+mono_salmonella	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	ambiguous	7	0.8718	0.9909	GCF_000195295_1	0.02136	0.02136	1.011	crosstalk
+mono_salmonella	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9448	0.9962	GCF_000024905_1	0.00443	0.00443	1.002	crosstalk
+mono_shewanella	1287737	Achromobacter anxifer	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	170623	Azotobacter beijerinckii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	1945	Streptomyces jumonjinensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	1967	Streptomyces kanamyceticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	2044873	Actinophytocola glycyrrhizae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	2518644	Pseudomonas tructae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	2583231	Rhizobium indicum	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	261965	Kangiella aquimarina	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	106	0.9738	0.9982	GCF_034479125_1	0.14885	0.15787	1.019	crosstalk
+mono_shewanella	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_shewanella	28130	Prevotella disiens	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	28449	Neisseria subflava	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_shewanella	2864211	Shewanella mangrovisoli	kaptain_fdr10,kaptain_fdr15,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	287	Pseudomonas aeruginosa	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_shewanella	29461	Brucella suis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	2949643	Rothia santali	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	2987689	Hymenobacter weizhouensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	3029761	Enterobacter pasteurii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	367474	Caenimonas koreensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	4911	Kluyveromyces marxianus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	52603	Sagittula stellata	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_shewanella	542	Zymomonas mobilis	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	5	0.9397	0.9959	GCF_000218875_1	0.00689	0.00689	1.003	crosstalk
+mono_shewanella	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_shewanella	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	89	Leptothrix discophora	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_shewanella	95485	Burkholderia stabilis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	6	0.9655	0.9977	GCF_000009705_1	0.00712	0.00712	1.004	crosstalk
+mono_sphaerobacter	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	6	0.9041	0.9933	GCF_000012885_1	0.01657	0.01657	1.008	crosstalk
+mono_sphaerobacter	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	54736	Salmonella bongori	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.8746	0.9911	GCF_000252995_1	0.00237	0.00237	1.001	crosstalk
+mono_sphaerobacter	5476	Candida albicans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerobacter	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerobacter	562	Escherichia coli	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerobacter	60893	Desulfobacca acetoxidans	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	4	0.9252	0.9948	GCF_000195295_1	0.00361	0.00361	1.002	crosstalk
+mono_sphaerotilus	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	71	0.9677	0.9978	GCF_000009705_1	0.01904	0.01904	1.01	crosstalk
+mono_sphaerotilus	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	114525	Saccharomyces mikatae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	1287737	Achromobacter anxifer	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	1769250	Roseateles oligotrophus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	1842532	Syntrophotalea acetylenivorans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	52	0.9527	0.9968	GCF_000012885_1	0.02624	0.02705	0.983	crosstalk
+mono_sphaerotilus	1967	Streptomyces kanamyceticus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	2057	Sphaerobacter thermophilus	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.9321	0.9953	GCF_000024985_1	0.00188	0.00188	1.001	crosstalk
+mono_sphaerotilus	2190	Methanocaldococcus jannaschii	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	12	0.9339	0.9955	GCF_000091665_1	0.00684	0.00684	1.003	crosstalk
+mono_sphaerotilus	246795	Nostoc cycadae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	2599607	Paraburkholderia madseniana	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	2735897	Sphaerotilus uruguayifluvii	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	223	0.5723	0.9635	GCF_013294065_1	0.03504	0.19558	0.197	not_supported
+mono_sphaerotilus	2762212	Phocaeicola intestinalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerotilus	2820268	Sagittula salina	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	332999	Pedobacter suwonensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	342113	Burkholderia oklahomensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	3468804	Pseudomonas oplopanacis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	36874	Porphyromonas cangingivalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	419479	Jiangella alkaliphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	425941	Hoylesella nanceiensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	4932	Saccharomyces cerevisiae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerotilus	52023	Calidithermus chliarophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	52603	Sagittula stellata	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerotilus	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	66	0.9825	0.9988	GCF_000252995_1	0.0123	0.01232	1.005	crosstalk
+mono_sphaerotilus	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_sphaerotilus	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	4	1.0	1.0	zymo_D6331_Ecoli_JM109	3e-05	3e-05	1.0	crosstalk
+mono_sphaerotilus	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	28	0.9182	0.9943	GCF_000195295_1	0.00682	0.00682	1.003	crosstalk
+mono_sphaerotilus	639200	Sphaerotilus sulfidivorans	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	2005	0.6517	0.9719	GCF_008329925_1	0.47835	4.06187	0.487	not_supported
+mono_sphaerotilus	67265	Kitasatospora aburaviensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	763993	Pseudokineococcus lusitanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_sphaerotilus	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	38	0.9426	0.9961	GCF_000024905_1	0.01696	0.01713	0.998	crosstalk
+mono_sphaerotilus	95486	Burkholderia cenocepacia	kraken2,kraken2_conf01,metabuli	ambiguous	1	0.9514	0.9967	GCF_000009485_1	0.00023	0.00023	1.0	crosstalk
+mono_thermanaerovibrio	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	20	0.9687	0.9979	GCF_000009705_1	0.02222	0.02284	0.984	crosstalk
+mono_thermanaerovibrio	103892	Veillonella ratti	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1056807	Morococcus cerebrosus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1080349	Saccharomyces eubayanus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1137263	Salinispora fenicalii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	116849	Azomonas agilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1287737	Achromobacter anxifer	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1324766	Rothia endophytica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	146826	Halorhabdus utahensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1561924	Kangiella profundi	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	170623	Azotobacter beijerinckii	kraken2,metabuli	negative	1	0.0367	0.8023	GCF_900110885_1	0.00092	0.00092	1.0	not_supported
+mono_thermanaerovibrio	1769250	Roseateles oligotrophus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	5	0.961	0.9974	GCF_000012885_1	0.00942	0.00942	1.005	crosstalk
+mono_thermanaerovibrio	1945	Streptomyces jumonjinensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	1967	Streptomyces kanamyceticus	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2044873	Actinophytocola glycyrrhizae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2057	Sphaerobacter thermophilus	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	4	0.9613	0.9974	GCF_000024985_1	0.01674	0.01674	1.008	crosstalk
+mono_thermanaerovibrio	2190	Methanocaldococcus jannaschii	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9509	0.9966	GCF_000091665_1	0.00238	0.00238	1.001	crosstalk
+mono_thermanaerovibrio	2338552	Parashewanella curva	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	246795	Nostoc cycadae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2518644	Pseudomonas tructae	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2583231	Rhizobium indicum	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2599607	Paraburkholderia madseniana	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	27291	Saccharomyces paradoxus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2735897	Sphaerotilus uruguayifluvii	kaptain_fdr15,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2741674	Jannaschia marina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	28119	Bacteroides zoogleoformans	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2820268	Sagittula salina	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2840443	Amazonocrinis nigriterrae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	28449	Neisseria subflava	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_thermanaerovibrio	287	Pseudomonas aeruginosa	kraken2,metabuli	ambiguous	2	0.0712	0.8385	zymo_D6322_Paeruginosa	0.00116	0.00177	0.655	crosstalk
+mono_thermanaerovibrio	2871096	Stenotrophomonas mori	kaptain_fdr10,kaptain_fdr15,kraken2,metabuli,metapresence_lr,metapresence_v1	negative	66	0.1027	0.8592	GCF_023556335_1	0.07423	0.08608	0.9	contaminant_relative
+mono_thermanaerovibrio	29542	Syntrophotalea acetylenica	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	2987689	Hymenobacter weizhouensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	302044	Nesterenkonia halophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	3029761	Enterobacter pasteurii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	34103	Sphaerotilus natans	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_thermanaerovibrio	3416666	Ornithinimicrobium carbonis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	342113	Burkholderia oklahomensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	3468804	Pseudomonas oplopanacis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	367474	Caenimonas koreensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	419479	Jiangella alkaliphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	488730	Burkholderia arboris	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	4932	Saccharomyces cerevisiae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_thermanaerovibrio	52023	Calidithermus chliarophilus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	543877	Pelagerythrobacter marensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	9	0.9627	0.9975	GCF_000252995_1	0.01154	0.01154	1.006	crosstalk
+mono_thermanaerovibrio	5476	Candida albicans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_thermanaerovibrio	5482	Candida tropicalis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	562	Escherichia coli	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_thermanaerovibrio	566012	Kineosporia mesophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	60893	Desulfobacca acetoxidans	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9628	0.9975	GCF_000195295_1	0.00293	0.00293	1.001	crosstalk
+mono_thermanaerovibrio	639200	Sphaerotilus sulfidivorans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	67265	Kitasatospora aburaviensis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	81412	Aminomonas paucivorans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	857252	Halopseudomonas aestusnigri	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	89	Leptothrix discophora	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_thermanaerovibrio	95486	Burkholderia cenocepacia	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	103690	Nostoc sp. PCC 7120 = FACHB-418	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli,metapresence_v1,sylph	ambiguous	78	0.9633	0.9975	GCF_000009705_1	0.01838	0.01877	0.989	crosstalk
+mono_zymomonas	1080349	Saccharomyces eubayanus	kaptain_fdr15,kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	114525	Saccharomyces mikatae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	1287737	Achromobacter anxifer	kraken2,metabuli	negative	1	0.2989	0.9226	GCF_053878595_1	5e-05	5e-05	1.0	not_supported
+mono_zymomonas	1309	Streptococcus mutans	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	146826	Halorhabdus utahensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	1505	Paraclostridium sordellii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	1851514	Scandinavium goeteborgense	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	19	Syntrophotalea carbinolica	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	43	0.9698	0.998	GCF_000012885_1	0.01919	0.01954	0.992	crosstalk
+mono_zymomonas	190974	Methanobrevibacter gottschalkii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	1967	Streptomyces kanamyceticus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2057	Sphaerobacter thermophilus	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	4	0.9399	0.9959	GCF_000024985_1	0.00602	0.00602	1.003	crosstalk
+mono_zymomonas	2190	Methanocaldococcus jannaschii	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	10	0.9535	0.9968	GCF_000091665_1	0.00687	0.00687	1.003	crosstalk
+mono_zymomonas	230361	Methanobrevibacter millerae	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2599607	Paraburkholderia madseniana	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	27291	Saccharomyces paradoxus	kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	273372	Lodderomyces metapsilosis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	277	Meiothermus ruber	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	2840443	Amazonocrinis nigriterrae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2885154	Desulfosporosinus shakirovi	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2911853	Methanobrevibacter intestini	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2949643	Rothia santali	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	2987689	Hymenobacter weizhouensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	301301	Roseburia hominis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	34103	Sphaerotilus natans	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	3	0.9661	0.9977	GCF_000689195_1	0.00056	0.00056	1.0	crosstalk
+mono_zymomonas	3416666	Ornithinimicrobium carbonis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	419479	Jiangella alkaliphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	486	Neisseria lactamica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	4911	Kluyveromyces marxianus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	4932	Saccharomyces cerevisiae	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1,sylph	ambiguous	68	0.9648	0.9976	GCF_000252995_1	0.0215	0.02241	0.97	crosstalk
+mono_zymomonas	5476	Candida albicans	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	5482	Candida tropicalis	kaptain_fdr15,kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	562	Escherichia coli	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+mono_zymomonas	60893	Desulfobacca acetoxidans	kaptain_fdr10,kaptain_fdr15,kraken2,kraken2_conf01,metabuli	ambiguous	25	0.9371	0.9957	GCF_000195295_1	0.00961	0.00961	1.005	crosstalk
+mono_zymomonas	67265	Kitasatospora aburaviensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	68286	Streptomyces zaomyceticus	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	763993	Pseudokineococcus lusitanus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+mono_zymomonas	81462	Thermanaerovibrio acidaminovorans	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,sylph	ambiguous	35	0.9248	0.9948	GCF_000024905_1	0.03664	0.03861	0.967	crosstalk
+mono_zymomonas	95486	Burkholderia cenocepacia	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	1	0.9844	0.999	GCF_000009485_1	0.00024	0.00024	1.0	crosstalk
+zymo_gut	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	114525	Saccharomyces mikatae	kraken2,kraken2_conf01,metabuli	negative	133	0.7609	0.9819	GCF_947241705_1	0.0011	0.06078	0.019	not_supported
+zymo_gut	120370	Vagococcus fessus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	1318	Streptococcus parasanguinis	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_gut	1499973	Escherichia marmotae	kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	1851514	Scandinavium goeteborgense	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	1853276	Neisseria weixii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	1945	Streptomyces jumonjinensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	2047	Rothia dentocariosa	kraken2,kraken2_conf01,metabuli	negative	1	0.9682	0.9978	zymo_D6332_Rdentocariosa	0.007	0.007	1.004	crosstalk
+zymo_gut	208962	Escherichia albertii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	2599607	Paraburkholderia madseniana	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	27291	Saccharomyces paradoxus	kraken2,metabuli	negative	3	0.252	0.9122	GCF_002079055_1	0.00092	0.00092	1.0	not_supported
+zymo_gut	273372	Lodderomyces metapsilosis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	2762213	Phocaeicola faecium	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	2801452	Companilactobacillus kimchii	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	28037	Streptococcus mitis	kraken2,kraken2_conf01,metabuli	negative	1	0.9688	0.9979	zymo_D6332_Smitis	0.00257	0.00257	1.001	crosstalk
+zymo_gut	28130	Prevotella disiens	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	28133	Prevotella nigrescens	kraken2,kraken2_conf01,metabuli	negative	2	0.9504	0.9966	zymo_D6332_Pnigrescens	0.00368	0.00368	1.002	crosstalk
+zymo_gut	2820268	Sagittula salina	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	28449	Neisseria subflava	kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_gut	2871096	Stenotrophomonas mori	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	29380	Staphylococcus caprae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	301302	Roseburia faecis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	3029761	Enterobacter pasteurii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	3050224	Schaalia dentiphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	3695464	Limosilactobacillus secundus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	42374	Candida dubliniensis	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli,metapresence_lr,metapresence_v1	negative	664	0.2611	0.9144	GCF_000026945_1	0.21454	0.37074	0.693	not_supported
+zymo_gut	486	Neisseria lactamica	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	4911	Kluyveromyces marxianus	kraken2	negative	13	0.5055	0.9555	GCF_001417885_1	0.0015	0.01698	0.089	not_supported
+zymo_gut	54736	Salmonella bongori	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_gut	5482	Candida tropicalis	kraken2,metabuli	negative	8	0.4302	0.9453	GCF_000006335_3	0.00169	0.00935	0.182	not_supported
+zymo_gut	564	Escherichia fergusonii	kaptain_fdr10,kaptain_fdr15,kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	566012	Kineosporia mesophila	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	623	Shigella flexneri	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	624	Shigella sonnei	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,metabuli,metapresence_lr,metapresence_v1	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_gut	729	Parahaemophilus parainfluenzae	kraken2,kraken2_conf01,metabuli	negative	1	0.9712	0.9981	zymo_D6332_Hparainfluenzae	0.00506	0.00506	1.003	crosstalk
+zymo_hmw	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	114525	Saccharomyces mikatae	kraken2,kraken2_conf01,metabuli	negative	123	0.8285	0.9875	GCF_947241705_1	0.00088	0.03238	0.027	not_supported
+zymo_hmw	126344	Phormidium tenue	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1328930	Desertibacillus haloalkaliphilus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1407	Peribacillus psychrosaccharolyticus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1494461	Pseudolactococcus laudensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1494960	Listeria aquatica	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1499973	Escherichia marmotae	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	3	0.5976	0.9663	GCF_029962465_1	0.01344	0.02138	0.636	not_supported
+zymo_hmw	170623	Azotobacter beijerinckii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1805431	Enterococcus saigonensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1851514	Scandinavium goeteborgense	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	1967	Streptomyces kanamyceticus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2014074	Bacillus solitudinis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2026190	Bacillus mobilis	kraken2,kraken2_conf01,metabuli,metapresence_v1	negative	57	0.6123	0.9678	GCF_057198225_1	0.0052	0.00528	0.988	contaminant
+zymo_hmw	2026193	Bacillus nitratireducens	kraken2,kraken2_conf01,metabuli	negative	14	0.5799	0.9643	GCF_036320425_1	0.00093	0.00093	1.0	not_supported
+zymo_hmw	208962	Escherichia albertii	kaptain_fdr15,kraken2,metabuli	negative	3	0.2094	0.901	GCF_028622335_1	0.00015	0.00026	0.603	not_supported
+zymo_hmw	2599607	Paraburkholderia madseniana	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2713501	Listeria swaminathanii	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	27291	Saccharomyces paradoxus	kraken2,metabuli	negative	2	0.2162	0.9029	GCF_002079055_1	0.00029	0.00029	1.0	not_supported
+zymo_hmw	273372	Lodderomyces metapsilosis	kraken2	negative	8	0.3947	0.9399	GCF_017655625_1	0.00279	0.02122	0.133	not_supported
+zymo_hmw	2741674	Jannaschia marina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2820268	Sagittula salina	kraken2,kraken2_conf01,metabuli	negative	1	0.9393	0.9958	GCF_017813235_1	5e-05	5e-05	1.0	not_supported
+zymo_hmw	2872036	Heliomarina baculiformis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	29380	Staphylococcus caprae	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2946555	Akkermansia biwaensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	2987689	Hymenobacter weizhouensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	3029761	Enterobacter pasteurii	kraken2,metabuli	negative	34	0.1768	0.8909	GCF_013376835_1	0.00033	0.00597	0.055	not_supported
+zymo_hmw	342113	Burkholderia oklahomensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	36874	Porphyromonas cangingivalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	37734	Enterococcus casseliflavus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	419479	Jiangella alkaliphila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	42374	Candida dubliniensis	kraken2,kraken2_conf01	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	488730	Burkholderia arboris	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	4911	Kluyveromyces marxianus	kraken2	negative	8	0.5092	0.956	GCF_001417885_1	0.0015	0.01155	0.131	not_supported
+zymo_hmw	54736	Salmonella bongori	kaptain_fdr10,kaptain_fdr15,kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_hmw	5476	Candida albicans	kraken2	ambiguous	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_hmw	5482	Candida tropicalis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_hmw	564	Escherichia fergusonii	kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	141	0.4157	0.9432	GCF_020097475_1	0.00048	0.03515	0.014	not_supported
+zymo_hmw	623	Shigella flexneri	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	65	0.1785	0.8915	GCF_000006925_2	0.00136	0.01591	0.086	not_supported
+zymo_hmw	624	Shigella sonnei	kaptain_fdr1,kaptain_fdr10,kaptain_fdr15,kaptain_fdr5,kraken2,kraken2_conf01,metabuli	negative	15	0.109	0.8626	GCF_002950395_1	0.00055	0.00338	0.163	not_supported
+zymo_hmw	70863	Shewanella oneidensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_hmw	95485	Burkholderia stabilis	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	1056807	Morococcus cerebrosus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	1080349	Saccharomyces eubayanus	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	1137263	Salinispora fenicalii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	116849	Azomonas agilis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	1305	Streptococcus sanguinis	kraken2,kraken2_conf01,metabuli	negative	1	0.5588	0.9619	GCF_900475505_1	0.00025	0.00025	1.0	not_supported
+zymo_oral	1351	Enterococcus faecalis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_oral	1613	Limosilactobacillus fermentum	kraken2,kraken2_conf01,metabuli	negative	2	0.9625	0.9975	zymo_D6331_Lfermentum	0.00158	0.00158	1.001	crosstalk
+zymo_oral	170623	Azotobacter beijerinckii	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	1853276	Neisseria weixii	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	261965	Kangiella aquimarina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	crosstalk
+zymo_oral	2741674	Jannaschia marina	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	28128	Prevotella corporis	kraken2,kraken2_conf01,metabuli	negative	1	0.9402	0.9959	zymo_D6331_Pcorporis	0.00351	0.00351	1.002	crosstalk
+zymo_oral	2871096	Stenotrophomonas mori	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	2907820	Nostoc mirabile	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	2949643	Rothia santali	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	2987689	Hymenobacter weizhouensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	302044	Nesterenkonia halophila	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	3416666	Ornithinimicrobium carbonis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	3468804	Pseudomonas oplopanacis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	423477	Veillonella rogosae	kaptain_fdr15,kraken2,kraken2_conf01,metabuli	negative	2	0.9566	0.997	zymo_D6331_Vrogosae	0.01127	0.01127	1.006	crosstalk
+zymo_oral	42374	Candida dubliniensis	kraken2	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	544581	Actinomyces johnsonii	kraken2,metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	592378	Rothia koreensis	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	763993	Pseudokineococcus lusitanus	metabuli	negative	0	0.0	0.0		0.0	0.0	0.0	not_supported
+zymo_oral	817	Bacteroides fragilis	kraken2,kraken2_conf01,metabuli	negative	1	0.9838	0.9989	zymo_D6331_Bfragilis	0.00325	0.00325	1.002	crosstalk
+zymo_oral	853	Faecalibacterium prausnitzii	kraken2,kraken2_conf01,metabuli	negative	1	1.0	1.0	zymo_D6331_Fprausnitzii	0.00016	0.00016	1.0	crosstalk

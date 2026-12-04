@@ -1,0 +1,22 @@
+sample	reads	unassigned_reads	unassigned_bases	unassigned_median_bp	unassigned_frac_lt200	unassigned_reads_ge1kb	ge1kb_top_species	ge1kb_unclassified_pct
+mix_1	153251	1673	8596496	179	0.5535	424		
+mix_2	201696	42593	26780252	68	0.9506	1268		
+mix_3	225782	6437	14563741	77	0.8648	536		
+mono_anabaena	34167	155	2179025	159	0.5871	43		
+mono_burkholderia	193296	160474	42860353	103	0.9638	414		
+mono_desulfobacca	51757	524	8058530	10064	0.0649	482	Achromobacter anxifer 77%; Desulfobacca acetoxidans 4%; Burkholderia oklahomensis 1%	8.51
+mono_ecoli	35451	253	2436981	5294	0.0593	180	Escherichia coli 86%; Lodderomyces metapsilosis 1%; Bacillus subtilis 1%	6.11
+mono_kangiella	108423	339	494468	112	0.8171	38		
+mono_meiothermus	40834	188	1806779	3511	0.0426	114	Meiothermus ruber 85%; Candida dubliniensis 4%; Staphylococcus gallinarum 1%	8.77
+mono_methanocaldococcus	248111	2534	14494735	206	0.4917	703		
+mono_pelobacter	41402	287	4350244	134	0.7387	36		
+mono_sagittula	120506	118972	50518046	104	0.9609	447		
+mono_salmonella	54728	99	5997365	216	0.4747	45		
+mono_shewanella	108103	3468	5953742	142	0.6658	407		
+mono_sphaerobacter	26562	218	4905687	134	0.7018	37		
+mono_sphaerotilus	236507	137623	47132634	67	0.9667	2510	Sphaerotilus natans 87%; Candida dubliniensis 5%; Sphaerotilus sulfidivorans 3%	1.08
+mono_thermanaerovibrio	51635	725	17764252	5610	0.2621	492	Stenotrophomonas mori 46%; Thermanaerovibrio acidaminovorans 6%; Candida dubliniensis 6%	11.59
+mono_zymomonas	78579	78278	18882489	105	0.9622	176		
+zymo_gut	365820	3469	23693529	4909	0.0386	2884	Candida albicans 54%; Faecalibacterium prausnitzii 10%; Escherichia coli 7%	0.49
+zymo_hmw	465706	12607	60111475	1320	0.0498	6881	Salmonella enterica 26%; Escherichia coli 22%; Enterococcus faecalis 7%	9.27
+zymo_oral	302195	1718	16486408	7253	0.0303	1315	Prevotella nigrescens 20%; Neisseria subflava 19%; Veillonella parvula 19%	0.68
