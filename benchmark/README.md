@@ -173,6 +173,101 @@ How to read this:
 * **S2 calibration on MicroBench is not meaningful.** The strain swap breaks the calibration monocultures themselves: Metapresence LR finds 10 of 45, sylph 16 of 45. These environmental isolates often have only distant RefSeq strains. A threshold learned there is worse than the default, so `presence_calibrated.tsv` should not be read for MicroBench S2.
 * Pre- and post-PR #6 Metapresence give byte-identical output (`results/analysis/pr6_speedup.md`), so mixing them across these runs does not affect any presence result. Only S1 timings predate the speed-up.
 
+## Read length by species, length cut-offs and contamination
+
+Tables in `results/analysis/`. Everything here is MicroBench S1 (plus CAMI III for the cut-offs).
+
+### Read length depends on species in real data
+
+`read_length_by_species*.tsv` (script `workflow/scripts/length_by_species.py`). Effect size is
+Kruskal–Wallis epsilon² (share of length-rank variance explained by species; 0 = none, 1 = all).
+
+| Sample | epsilon² | Notes |
+|---|---|---|
+| ZymoGut (cells, extracted by the lab) | 0.22 | *L. fermentum* median 0.84 kb (62% of reads < 1 kb); *Bacteroides*, *Prevotella*, *Veillonella* 5.5–6.6 kb |
+| ZymoOral (cells) | 0.10 | |
+| ZymoHMW (supplied as DNA) | 0.04 | the lab did no extraction, so the remaining spread comes from library prep |
+| CAMI III (simulated) | 0.0005 | one length model for all genomes: the simulated sets never test this |
+
+Gram-positive species are shorter in ZymoGut (median of medians 3.4 vs 5.3 kb) but not
+consistently (*C. difficile*, *Bifidobacterium* ~5 kb), and ZymoOral shows no Gram effect.
+MicroBench mixtures are built from separately extracted monocultures, so their species differ
+strongly in length (epsilon² 0.36–0.49).
+
+### Length-biased mixtures (`lbmix_*`, split `lenbias`)
+
+Six 1 Gbp mixtures from 11 usable monocultures (`config/lenbias_mixtures.tsv`): two compositions
+(30% down to 0.03%) × three length models. Each source read is cut into consecutive gamma-length pieces, so every species keeps
+its share of bases: `ctrl` gives every species a mean of 3 kb, `biasA` gives species-specific means of 0.7, 1.5 or 3 kb,
+and `biasB` swaps 0.7 and 3 kb. Realised lengths are in `lbmix_*.composition.tsv`.
+
+* **Detection is unchanged.** Every tool calls the same expected species in all three conditions. With bases fixed,
+  coverage does not change; only read counts do, and at 1 Gbp almost every species sits far above every detection limit.
+  This is a weak test of detection; a lower-depth version would put more species near the limit.
+* **False positives of the k-mer tools rise with short reads** (Kraken2 96 → 116, Metabuli 130 → 176, ctrl → biasA).
+  Metapresence stays at 1–3.
+* **Abundance is where length bias shows** (`lenbias_abundance_error.tsv`, Bray–Curtis against base shares):
+
+| Tool | ctrl | biasA | biasB |
+|---|---|---|---|
+| Kraken2 (+Bracken) | 0.076 | 0.195 | 0.207 |
+| Metabuli | 0.081 | 0.175 | 0.211 |
+| KAPTAIN | 0.121 | 0.110 | 0.121 |
+| sylph | 0.033 | 0.037 | 0.032 |
+| Metapresence LR | 0.024 | 0.046 | 0.024 |
+
+  Read-count tools over-weight species with short reads. Metapresence's error doubles only in biasA, where the
+  30% species (*E. coli*) averages 0.7 kb; the cause is not confirmed.
+
+### Read-length cut-offs (scenarios `S1_L500`, `S1_L750`, `S1_L1000`, `S1_L1500`)
+
+Reads are filtered after subsampling, and truth stays the unfiltered truth (`length_cutoff_summary.tsv`;
+reads and bases kept per sample are in `length_cutoff_retained.tsv`). Pooled F1 at default settings:
+
+| Arm | Test 0 / 500 / 1000 / 1500 | lenbias 0 / 500 / 1000 / 1500 | Calibration 0 / 500 / 1500 |
+|---|---|---|---|
+| metapresence_lr | 0.94 / 0.94 / 0.96 / 0.96 | 0.93 / 0.96 / 0.94 / **0.91** | 0.95 / 0.95 / 0.94 |
+| sylph | 0.99 / 0.99 / 0.99 / 0.99 | 1.00 / 1.00 / 0.99 / 0.99 | 0.99 / 0.98 / 0.98 |
+| kaptain_fdr1 | 0.91 / 0.91 / 0.91 / 0.91 | 0.90 / 0.90 / 0.88 / 0.87 | 0.86 / 0.87 / 0.87 |
+| kraken2_conf01 | 0.74 / 0.77 / 0.82 / 0.83 | 0.64 / **0.92** / 0.92 / 0.94 | 0.41 / **0.71** / 0.73 |
+| kraken2 | 0.54 / 0.57 / 0.61 / 0.64 | 0.30 / 0.31 / 0.34 / 0.37 | 0.18 / 0.22 / 0.23 |
+| metabuli | 0.47 / 0.54 / 0.62 / 0.65 | 0.23 / 0.25 / 0.27 / 0.31 | 0.21 / 0.25 / 0.27 |
+
+* **CAMI III does not move** (F1 changes of 0.01 or less): its simulated reads lose 2% at 500 bp and 8% at 1500 bp.
+* **A cut-off is a false-positive filter for the k-mer tools.** Most of the gain comes at 500 bp: the four
+  degraded monocultures (*Zymomonas*, *Sagittula*, *Burkholderia*, *Sphaerotilus*) keep only 0.6–34% of their
+  reads, mostly ~100 bp non-target fragments. Kraken2 conf 0.1 calibration FPs drop 130 → 36.
+* **Metapresence and sylph barely need it** and pay for it at 1000 bp and above. Metapresence LR loses the rare
+  short-read species: *Methanocaldococcus* (0.03%, median 0.65–0.9 kb) and *Shewanella* in biasA (0.1%, median 0.5 kb).
+  KAPTAIN FDR 1% loses *Shewanella* and *S. bongori* at 0.1%. KAPTAIN FDR 15% gains false positives in lenbias
+  at 1000 bp and above (33 → 50).
+* A 500–750 bp cut-off is free for every tool; 1000 bp and above starts to cost rare short-fragment species.
+
+### Contamination
+
+Truth maps reads to the truth genomes only, so DNA from an organism outside the truth set is never identified,
+and a tool that reports a real contaminant is charged a false positive. Barcode crosstalk is already scored
+`ambiguous`. `workflow/scripts/contamination_screen.py` re-maps every species called as a false positive at
+default settings (765 sample × species pairs) against the truth genomes plus all of that species' DB genomes. It labels
+each as crosstalk (a truth-panel species), contaminant, contaminant_relative (a real organism whose closest DB species is this one),
+or not_supported (`contamination_screen.tsv`). Identity is estimated from minimizer hits (`frac^(1/15)`).
+
+* **Real contaminants:**
+  * an *Achromobacter* sp. (~91% identity to *A. anxifer*) in the *Desulfobacca* monoculture: 77% of its long unassigned reads;
+  * a *Stenotrophomonas* sp. (~86% to *S. mori*) in *Thermanaerovibrio*;
+  * both carry over into mixes 1–2 and the lbmix mixtures;
+  * a *B. cereus*-group species in ZymoHMW (57 reads, ~97% identity, even coverage).
+* **Not contamination:**
+  * *Sphaerotilus sulfidivorans* in the *Sphaerotilus* monoculture has 97% identity but very uneven coverage (BER 0.49), so it is probably reference mismatch;
+  * *Candida dubliniensis* in ZymoGut is *C. albicans* reads: about half of the long *C. albicans* reads fail the truth assignment, so its truth read count is low (its label is still correct);
+  * yeast reads in most monocultures are probably crosstalk from the Zymo samples.
+* **Effect on scoring** (`evaluate.py --contaminants`, `contamination_effect.tsv`): Metapresence LR calibration FPs go
+  4 → 1 (F1 0.946 → 0.978) and v1 6 → 2. Other tools change by at most 4 FPs. Test-split results are
+  unchanged apart from single FPs. Contaminants are scored as neither TP nor FP, so sylph, which calls none of
+  them, is not penalised for missing them.
+* `unassigned_reads.tsv`: reads that map to no truth genome. The four degraded monocultures are 58–99% unassigned. All
+  four are calibration samples; a sensitivity check of the calibrated thresholds without them is still open.
+
 ## Layout
 
 ```
