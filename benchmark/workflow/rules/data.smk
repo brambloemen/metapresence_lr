@@ -93,6 +93,38 @@ rule make_mixture:
         "--target-bases {params.bases} --seed {SEED} --out {output.fq} --composition {output.comp}"
 
 
+rule make_lenbias_mixture:
+    input:
+        lambda wc: [f"{W}/data/microbench/{s}.fastq.gz" for s in MIX[wc.sample]],
+    output:
+        fq=f"{W}/data/microbench/{{sample}}.fastq.gz",
+        comp=f"{W}/data/microbench/{{sample}}.composition.tsv",
+    wildcard_constraints:
+        sample="lbmix_[A-Za-z0-9]+_[A-Za-z0-9]+",
+    params:
+        pairs=lambda wc: " ".join(f"{s}={W}/data/microbench/{s}.fastq.gz" for s in MIX[wc.sample]),
+        bases=MB.get("mixture_bases", 1e9),
+    conda:
+        env("eval")
+    shell:
+        "python3 {SCRIPTS}/make_mixture.py --mixture {wildcards.sample} --table {LBTAB} --fastq {params.pairs} "
+        "--target-bases {params.bases} --seed {SEED} --out {output.fq} --composition {output.comp}"
+
+
+rule length_filter:
+    """Minimum read-length cut-off, applied after subsampling as a user's pipeline would."""
+    input:
+        lambda wc: fastq(wc.sample),
+    output:
+        temp(f"{W}/data/lenfilt/L{{n}}/{{sample}}.fastq.gz"),
+    wildcard_constraints:
+        n="[0-9]+",
+    conda:
+        env("eval")
+    shell:
+        "python3 {SCRIPTS}/length_filter.py --min-len {wildcards.n} --fastq {input} --out {output}"
+
+
 rule fetch_cami_setup:
     output:
         meta=f"{W}/data/cami2/setup/metadata.tsv",

@@ -19,10 +19,13 @@ rule evaluate:
                                           "recall_by_abundance", "abundance_error", "resources"]),
     params:
         calib=" ".join(f"{fam}='{FAM[fam]['calibration']}'" for fam in FAMILIES),
+        extra=" ".join(f"{fam}={n}='{rx}'" for fam, d in config.get("extra_splits", {}).items() if fam in FAMILIES
+                       for n, rx in d.items()),
     conda:
         env("eval")
     shell:
         "python3 {SCRIPTS}/evaluate.py --parsed {input.parsed} --truth {input.truth} --calibration {params.calib} "
+        "--extra-split {params.extra} "
         "--parsed-root {W}/parsed --benchmarks {W}/benchmarks --outdir {W}/eval"
 
 

@@ -1,4 +1,5 @@
 import os
+import re
 import csv
 
 W = config["workdir"]
@@ -29,7 +30,7 @@ def read_tsv(path):
 
 wildcard_constraints:
     sample="[A-Za-z0-9_]+",
-    scenario="S1|S2|panel|prod",
+    scenario="S1|S2|panel|prod|S[12]_L[0-9]+",
     family="microbench|cami2_gut|cami3_gut|custom",
     karm="kraken2(_conf[0-9]+)?",
 
@@ -47,6 +48,10 @@ MIXTAB = os.path.join(CFG, "mixtures.tsv")
 MIX = {}
 for r in read_tsv(MIXTAB):
     MIX.setdefault(r["mixture"], []).append(r["sample"])
+# Length-biased mixtures: monoculture reads cut into pieces of species-specific gamma length
+LBTAB = os.path.join(CFG, "lenbias_mixtures.tsv")
+for r in read_tsv(LBTAB):
+    MIX.setdefault(r["mixture"], []).append(r["sample"])
 
 SAMPLES = {}  # sample -> family
 if MB:
@@ -56,6 +61,8 @@ if MB:
     for s in MB.get("mixtures", []):
         SAMPLES[s] = "microbench"
     for s in MB.get("mocks", []):
+        SAMPLES[s] = "microbench"
+    for s in MB.get("lenbias_mixtures", []):
         SAMPLES[s] = "microbench"
 if CAMI:
     for i in CAMI["samples"]:
@@ -87,6 +94,23 @@ def fastq(sample):
     return CUSTOM["samples"][sample]
 
 
+def min_len(scenario):
+    """Read-length cut-off encoded in the scenario name (S1_L1000 -> 1000), else 0."""
+    m = re.fullmatch(r"(S[12])_L([0-9]+)", scenario)
+    return int(m.group(2)) if m else 0
+
+
+def base_scenario(scenario):
+    """The database a scenario uses: S1_L1000 -> S1 (length cut-offs reuse the scenario's DB)."""
+    return scenario.split("_L")[0]
+
+
+def reads(wc):
+    """Reads a tool run uses: the sample's FASTQ, or a length-filtered copy for S*_L<n> scenarios."""
+    n = min_len(wc.scenario)
+    return f"{W}/data/lenfilt/L{n}/{wc.sample}.fastq.gz" if n else fastq(wc.sample)
+
+
 def preset(family):
     return FAM[family].get("preset", "map-ont")
 
@@ -114,7 +138,7 @@ def truth_targets(family):
 
 
 def db_dir(family, scenario):
-    return f"{W}/refdb/{family}/{scenario}"
+    return f"{W}/refdb/{family}/{base_scenario(scenario)}"
 
 
 # ------------------------------------------------------------------ database paths per scenario

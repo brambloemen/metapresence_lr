@@ -1,0 +1,9 @@
+dataset	sample	n_species	kruskal_H	epsilon2
+microbench	mix_1	10	12644.5	0.36
+microbench	mix_2	10	18817.3	0.4748
+microbench	mix_3	9	18799.0	0.4916
+microbench	zymo_gut	13	12395.7	0.2158
+microbench	zymo_hmw	8	1420.6	0.0367
+microbench	zymo_oral	12	5375.5	0.1012
+cami3	cami3_gut_11	46	53.9	0.0005
+cami3	cami3_gut_13	47	52.8	0.0005

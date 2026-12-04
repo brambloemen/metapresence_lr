@@ -58,6 +58,9 @@ families:
     monocultures: all
     mixtures: [mix_1, mix_2, mix_3]
     mocks: [zymo_hmw, zymo_gut, zymo_oral]
+    # In-silico mixtures with taxon-dependent read length (config/lenbias_mixtures.tsv): 2 compositions x
+    # {control, biasA, biasB}. Scored as their own split "lenbias" (see extra_splits).
+    lenbias_mixtures: [lbmix_A_ctrl, lbmix_A_biasA, lbmix_A_biasB, lbmix_B_ctrl, lbmix_B_biasA, lbmix_B_biasB]
     mono_bases: all
     mock_bases: all
     mixture_bases: 2.0e9     # the 30% component must fit into the smallest large monoculture run (~660 Mbp)
@@ -95,3 +98,7 @@ families:
     calibration: "^$"
     samples: {}   # name: /path/reads.fastq.gz
     truth: {}     # name: /path/truth.tsv
+
+# Sample groups evaluated as a split of their own (family: {split_name: regex})
+extra_splits:
+  microbench: {lenbias: "^lbmix_"}

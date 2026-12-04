@@ -52,7 +52,7 @@ def load_parsed(paths):
 
 def counts(called, truth):
     pos = set(truth.loc[truth.label == "positive", "species_taxid"])
-    excl = set(truth.loc[truth.label.isin(["ambiguous", "undetectable"]), "species_taxid"])
+    excl = set(truth.loc[truth.label.isin(["ambiguous", "undetectable", "contaminant"]), "species_taxid"])
     tp = len(called & pos)
     fp = len(called - pos - excl)
     fn = len(pos - called)
@@ -122,14 +122,33 @@ def main():
     ap.add_argument("--parsed", nargs="+", required=True)
     ap.add_argument("--truth", nargs="+", required=True)
     ap.add_argument("--calibration", nargs="+", required=True, help="family=regex of calibration samples")
+    ap.add_argument("--extra-split", nargs="*", default=[],
+                    help="family=name=regex: samples matching regex form their own split <name> (held out from "
+                         "both calibration and the 'test' split; calibrated thresholds are applied to it)")
+    ap.add_argument("--contaminants", nargs="*", default=[],
+                    help="per-sample <sample>.contam.tsv files: verified contaminant species are relabelled "
+                         "'contaminant' (neither TP nor FP, like 'ambiguous')")
     ap.add_argument("--parsed-root", required=True, help="directory holding parsed/<family>/<scenario>/<tool>/")
     ap.add_argument("--benchmarks", default="")
     ap.add_argument("--outdir", required=True)
     args = ap.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
     calib = dict(x.split("=", 1) for x in args.calibration)
+    extra = {}
+    for x in args.extra_split:
+        fam, name, rx = x.split("=", 2)
+        extra.setdefault(fam, []).append((name, re.compile(rx)))
     df, runs = load_parsed(args.parsed)
     truth = pd.concat([pd.read_csv(p, sep="\t", dtype={"species_taxid": str}) for p in args.truth], ignore_index=True)
+    for p in args.contaminants:
+        c = pd.read_csv(p, sep="\t", dtype={"species_taxid": str})
+        c = c[c.verdict == "contaminant"] if "verdict" in c else c
+        for s, sp in zip(c["sample"], c.species_taxid):
+            hit = (truth["sample"] == s) & (truth.species_taxid == sp)
+            if hit.any():
+                truth.loc[hit & truth.label.isin(["ambiguous"]), "label"] = "contaminant"
+            else:
+                truth.loc[len(truth)] = {"sample": s, "species_taxid": sp, "label": "contaminant"}
     truths = {s: g for s, g in truth.groupby("sample")}
     grid = dict(min_reads=[1, 2, 3, 5, 10, 20, 40, 80], ber=[0.5, 0.6, 0.7, 0.8, 0.9], fug=[0.0, 0.2, 0.3, 0.4, 0.5],
                 max_for_fug=[0.1, 0.5, 1.0, 2.0, 5.0])
@@ -140,7 +159,12 @@ def main():
         g = df[(df.family == fam) & (df.scenario == scen) & (df.tool == tool)]
         samples = sorted(set(kk["sample"]))
         rx = re.compile(calib.get(fam, "^$"))
-        split_of = {s: ("calibration" if rx.search(s) else "test") for s in samples}
+        def split(s):
+            if rx.search(s):
+                return "calibration"
+            return next((n for n, r in extra.get(fam, []) if r.search(s)), "test")
+        split_of = {s: split(s) for s in samples}
+        extra_s = [(n, [s for s in samples if split_of[s] == n]) for n, _ in extra.get(fam, [])]
         fam_truths = {s: truths[s] for s in samples if s in truths}
         # --- default operating point, per sample
         for s in samples:
@@ -154,7 +178,7 @@ def main():
         cal_s = [s for s in samples if split_of[s] == "calibration"]
         test_s = [s for s in samples if split_of[s] == "test"]
         thr = None
-        for split, ss in (("calibration", cal_s), ("test", test_s), ("all", samples)):
+        for split, ss in [("calibration", cal_s), ("test", test_s), ("all", samples)] + extra_s:
             if not ss:
                 continue
             c = pr_curve(g[g["sample"].isin(ss)], {s: truths[s] for s in ss})
@@ -215,7 +239,7 @@ def main():
             if gens:
                 gen = pd.concat(gens, ignore_index=True)
                 gen["FUG1"] = pd.to_numeric(gen["FUG1"], errors="coerce").fillna(0)
-                for split, ss in (("calibration", cal_s), ("test", test_s)):
+                for split, ss in [("calibration", cal_s), ("test", test_s)] + extra_s:
                     if ss:
                         r = metapresence_grid(gen[gen["sample"].isin(ss)], {s: truths[s] for s in ss}, grid)
                         r["family"], r["scenario"], r["tool"], r["split"] = fam, scen, tool, split

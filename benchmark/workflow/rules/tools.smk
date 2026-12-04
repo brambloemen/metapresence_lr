@@ -7,7 +7,7 @@ DB = f"{W}/refdb/{{family}}/{{scenario}}"
 # ---------------------------------------------------------------- minimap2 + Metapresence
 rule map_reads:
     input:
-        fq=lambda wc: fastq(wc.sample),
+        fq=reads,
         mmi=dbf("mmi"),
     output:
         bam=temp(f"{RUN}/minimap2/{{sample}}.bam"),
@@ -91,7 +91,7 @@ rule parse_metapresence:
 # ---------------------------------------------------------------- KAPTAIN (KMA)
 rule kaptain:
     input:
-        fq=lambda wc: fastq(wc.sample),
+        fq=reads,
         db=dbf("kma"),
         lookup=dbf("lookup"),
     output:
@@ -154,7 +154,7 @@ def kraken_conf(arm):
 
 rule kraken2:
     input:
-        fq=lambda wc: fastq(wc.sample),
+        fq=reads,
         db=dbf("kraken2"),
     output:
         report=f"{RUN}/{{karm}}/{{sample}}.report",
@@ -203,7 +203,7 @@ rule parse_kraken2:
 # ---------------------------------------------------------------- sylph
 rule sylph:
     input:
-        fq=lambda wc: fastq(wc.sample),
+        fq=reads,
         db=dbf("sylph"),
     output:
         default=f"{RUN}/sylph/{{sample}}.tsv",
@@ -243,7 +243,7 @@ rule parse_sylph:
 # ---------------------------------------------------------------- Metabuli
 rule metabuli:
     input:
-        fq=lambda wc: fastq(wc.sample),
+        fq=reads,
         db=dbf("metabuli"),
     output:
         f"{RUN}/metabuli/{{sample}}_report.tsv",

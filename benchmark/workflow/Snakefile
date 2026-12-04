@@ -27,6 +27,14 @@ rule data:
         [fastq(s) for s in SAMPLES],
 
 
+rule parsed:
+    """Tool runs, parsed calls and truth only (no evaluation or export): for extra scenarios
+    whose results are evaluated together afterwards."""
+    input:
+        all_parsed(),
+        all_truth(),
+
+
 class _WC:
     def __init__(self, family, scenario):
         self.family, self.scenario = family, scenario
