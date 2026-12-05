@@ -1,0 +1,14 @@
+tool	depth_mbp	composition	species_taxid	called	reads	species_name	fraction	median_bp	called_ctrl	reads_ctrl	condition	read_ratio	flip
+kaptain_fdr10	30	A	2190	1	8	Methanocaldococcus jannaschii	0.0003	670	0	3	biasA	2.67	gained
+kaptain_fdr5	100	A	70863	1	148	Shewanella oneidensis	0.001	503	0	56	biasA	2.64	gained
+metapresence_lr	300	A	2190	1	108	Methanocaldococcus jannaschii	0.0003	670	0	66	biasA	1.64	gained
+metapresence_v1	300	B	54736	0	216	Salmonella bongori	0.001	1055	1	145	biasA	1.49	lost
+metapresence_v1	300	A	2190	1	108	Methanocaldococcus jannaschii	0.0003	670	0	66	biasA	1.64	gained
+sylph	100	A	70863	1	148	Shewanella oneidensis	0.001	503	0	56	biasA	2.64	gained
+sylph	100	B	54736	0	63	Salmonella bongori	0.001	1055	1	42	biasA	1.5	lost
+kaptain_fdr10	30	A	2190	1	5	Methanocaldococcus jannaschii	0.0003	647	0	3	biasB	1.67	gained
+metapresence_lr	300	A	70863	1	139	Shewanella oneidensis	0.001	1280	0	174	biasB	0.8	gained
+metapresence_lr	300	A	2190	1	96	Methanocaldococcus jannaschii	0.0003	647	0	66	biasB	1.45	gained
+metapresence_v1	300	A	70863	1	139	Shewanella oneidensis	0.001	1280	0	174	biasB	0.8	gained
+metapresence_v1	300	A	2190	1	96	Methanocaldococcus jannaschii	0.0003	647	0	66	biasB	1.45	gained
+metapresence_v1	300	B	54736	0	230	Salmonella bongori	0.001	970	1	145	biasB	1.59	lost

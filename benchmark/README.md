@@ -219,6 +219,31 @@ and `biasB` swaps 0.7 and 3 kb. Realised lengths are in `lbmix_*.composition.tsv
   Read-count tools over-weight species with short reads. Metapresence's error doubles only in biasA, where the
   30% species (*E. coli*) averages 0.7 kb; the cause is not confirmed.
 
+#### Lower depth (300, 100 and 30 Mbp read subsets of each mixture)
+
+These test detection where it is hard. Each subset is a random set of reads from its 1 Gbp mixture, so the
+fragments are identical across depths (`lenbias_depth_detection.tsv`, `_summary.tsv`, `_flips.tsv`).
+
+* **Length bias decides only a handful of detections.** Over 4 depths × 2 compositions × 2 biased models × 11
+  species, 13 detections differ from the equal-length control. They are all *Methanocaldococcus*,
+  *Shewanella* or *S. bongori* at 0.03–0.1%.
+* **Metapresence's `min_reads` of 80 is where read count matters.** *Methanocaldococcus* at 300 Mbp has 66 reads
+  with equal lengths (missed) and 96–108 with short reads (called).
+* **The low-coverage FUG rule is what Metapresence misses on.** Below 0.1× coverage a genome also needs FUG ≥ 0.5,
+  and genuinely present genomes sit right around it.
+  * *Shewanella* with 174 and 433 reads (FUG 0.4999 and 0.35) and *S. bongori* with 145 and 230 reads (FUG 0.4999 and 0.40) are missed.
+  * Called rare genomes have FUG 0.52–0.62.
+  * Dropping the FUG rule does not pay: on these mixtures it gains 8 species and adds 15 false positives
+    (F1 0.899 → 0.888 at `min_reads` 80). The default is the best combination tested.
+* **Short reads make sister-species false positives worse.** With *E. coli* (30%) at a 0.7 kb mean, its reads spread onto
+  *Shigella sonnei* (2523 reads, 0.15× coverage, BER 0.82; 122 reads with equal lengths). Above 0.1× only BER is required,
+  so it is called. That accounts for Metapresence's 1–2 extra false positives under length model A.
+* **sylph's flips go both ways** (one gain, one loss, each with more reads under bias): sampling noise at its limit,
+  not a length effect.
+* **k-mer tools lose precision under length bias at every depth.** False positives versus equal lengths: Metabuli
+  15 → 30 at 30 Mbp, Kraken2 conf 0.1 4 → 7, KAPTAIN FDR 15% 16 → 26.
+* **Small numbers.** About 6 near-limit species slots per mixture means these are counts of individual species, not rates.
+
 ### Read-length cut-offs (scenarios `S1_L500`, `S1_L750`, `S1_L1000`, `S1_L1500`)
 
 Reads are filtered after subsampling, and truth stays the unfiltered truth (`length_cutoff_summary.tsv`;
