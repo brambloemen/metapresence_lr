@@ -1,0 +1,301 @@
+family	scenario	tool	category	n_samples	fp	fp_per_sample	fp_ge20_per_sample	fp_ge100_per_sample	fp_per_gbp	median_reads
+cami2_gut	S1	metabuli	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metabuli	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metabuli	other_sample_truth	5	324	64.8	20.6	5.8	64.72092288910258	13.0
+cami2_gut	S1	metabuli	sister	5	24	4.8	0.8	0.0	4.794142436229821	11.0
+cami2_gut	S1	metabuli	same_family	5	9	1.8	0.0	0.0	1.797803413586183	9.0
+cami2_gut	S1	metabuli	distant	5	247	49.4	24.2	10.4	49.33971590619858	17.0
+cami2_gut	S1	metapresence_v1	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_v1	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_v1	other_sample_truth	5	1	0.2	0.2	0.2	0.1997559348429092	304.0
+cami2_gut	S1	metapresence_v1	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_v1	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_v1	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr1	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr10	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr15	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2	other_sample_truth	5	296	59.2	10.4	3.8	59.12775671350113	4.0
+cami2_gut	S1	kraken2	sister	5	24	4.8	0.4	0.0	4.794142436229821	4.5
+cami2_gut	S1	kraken2	same_family	5	8	1.6	0.0	0.0	1.5980474787432737	4.5
+cami2_gut	S1	kraken2	distant	5	238	47.6	6.0	0.0	47.5419124926124	5.0
+cami2_gut	S1	metapresence_lr	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_lr	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_lr	other_sample_truth	5	1	0.2	0.2	0.2	0.1997559348429092	304.0
+cami2_gut	S1	metapresence_lr	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_lr	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	metapresence_lr	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kaptain_fdr5	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	sylph	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S1	kraken2_conf01	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metabuli	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metabuli	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metabuli	other_sample_truth	5	225	45.0	31.0	9.0	44.945085339654575	34.0
+cami2_gut	S2	metabuli	sister	5	24	4.8	3.6	0.6	4.794142436229821	28.0
+cami2_gut	S2	metabuli	same_family	5	9	1.8	1.2	0.0	1.797803413586183	24.0
+cami2_gut	S2	metabuli	distant	5	249	49.8	28.6	14.6	49.739227775884395	32.0
+cami2_gut	S2	metapresence_v1	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_v1	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_v1	other_sample_truth	5	8	1.6	1.6	1.4	1.5980474787432737	244.5
+cami2_gut	S2	metapresence_v1	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_v1	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_v1	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr1	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr10	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr15	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2	other_sample_truth	5	207	41.4	10.8	4.2	41.34947851248221	6.0
+cami2_gut	S2	kraken2	sister	5	23	4.6	1.2	0.0	4.594386501386912	6.0
+cami2_gut	S2	kraken2	same_family	5	9	1.8	0.0	0.0	1.797803413586183	4.0
+cami2_gut	S2	kraken2	distant	5	234	46.8	5.6	0.0	46.742888753240756	5.0
+cami2_gut	S2	metapresence_lr	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_lr	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_lr	other_sample_truth	5	3	0.6	0.6	0.6	0.5992678045287276	183.0
+cami2_gut	S2	metapresence_lr	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_lr	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	metapresence_lr	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kaptain_fdr5	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	sylph	distant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	contaminant	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	crosstalk	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	other_sample_truth	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	sister	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	same_family	5	0	0.0	0.0	0.0	0.0	
+cami2_gut	S2	kraken2_conf01	distant	5	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metabuli	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metabuli	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metabuli	other_sample_truth	2	16	8.0	0.0	0.0	8.78416945704685	2.0
+cami3_gut	S1	metabuli	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metabuli	same_family	2	1	0.5	0.0	0.0	0.5490105910654282	1.0
+cami3_gut	S1	metabuli	distant	2	29	14.5	0.0	0.0	15.921307140897417	2.0
+cami3_gut	S1	metapresence_v1	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_v1	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_v1	other_sample_truth	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_v1	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_v1	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_v1	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	other_sample_truth	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr1	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr10	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr10	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr10	other_sample_truth	2	3	1.5	1.5	1.5	1.6470317731962847	173.0
+cami3_gut	S1	kaptain_fdr10	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr10	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr10	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr15	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr15	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr15	other_sample_truth	2	3	1.5	1.5	1.5	1.6470317731962847	173.0
+cami3_gut	S1	kaptain_fdr15	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr15	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr15	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2	other_sample_truth	2	8	4.0	0.5	0.0	4.392084728523425	8.0
+cami3_gut	S1	kraken2	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2	distant	2	5	2.5	0.0	0.0	2.745052955327141	2.0
+cami3_gut	S1	metapresence_lr	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_lr	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_lr	other_sample_truth	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_lr	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_lr	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	metapresence_lr	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr5	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr5	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr5	other_sample_truth	2	2	1.0	1.0	1.0	1.0980211821308563	311.0
+cami3_gut	S1	kaptain_fdr5	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr5	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kaptain_fdr5	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	other_sample_truth	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	sylph	distant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	contaminant	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	crosstalk	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	other_sample_truth	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	sister	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	same_family	2	0	0.0	0.0	0.0	0.0	
+cami3_gut	S1	kraken2_conf01	distant	2	0	0.0	0.0	0.0	0.0	
+microbench	S1	metabuli	contaminant	21	5	0.23809523809523808	0.23809523809523808	0.14285714285714285	0.3622340721370794	101.0
+microbench	S1	metabuli	crosstalk	21	75	3.5714285714285716	0.2857142857142857	0.23809523809523808	5.433511082056191	1.0
+microbench	S1	metabuli	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	metabuli	sister	21	43	2.0476190476190474	0.6190476190476191	0.3333333333333333	3.115213020378883	5.0
+microbench	S1	metabuli	same_family	21	28	1.3333333333333333	0.3333333333333333	0.14285714285714285	2.0285108039676447	2.0
+microbench	S1	metabuli	distant	21	272	12.952380952380953	0.047619047619047616	0.0	19.70553352425712	1.0
+microbench	S1	metapresence_v1	contaminant	21	5	0.23809523809523808	0.23809523809523808	0.19047619047619047	0.3622340721370794	151.0
+microbench	S1	metapresence_v1	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	metapresence_v1	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	metapresence_v1	sister	21	2	0.09523809523809523	0.09523809523809523	0.09523809523809523	0.14489362885483176	840.0
+microbench	S1	metapresence_v1	same_family	21	1	0.047619047619047616	0.047619047619047616	0.047619047619047616	0.07244681442741588	193.0
+microbench	S1	metapresence_v1	distant	21	1	0.047619047619047616	0.047619047619047616	0.0	0.07244681442741588	81.0
+microbench	S1	kaptain_fdr1	contaminant	21	1	0.047619047619047616	0.047619047619047616	0.047619047619047616	0.07244681442741588	217.0
+microbench	S1	kaptain_fdr1	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr1	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr1	sister	21	5	0.23809523809523808	0.23809523809523808	0.23809523809523808	0.3622340721370794	1489.0
+microbench	S1	kaptain_fdr1	same_family	21	10	0.47619047619047616	0.47619047619047616	0.47619047619047616	0.7244681442741588	1497.5
+microbench	S1	kaptain_fdr1	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr10	contaminant	21	3	0.14285714285714285	0.09523809523809523	0.047619047619047616	0.21734044328224764	46.0
+microbench	S1	kaptain_fdr10	crosstalk	21	10	0.47619047619047616	0.047619047619047616	0.047619047619047616	0.7244681442741588	3.0
+microbench	S1	kaptain_fdr10	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr10	sister	21	23	1.0952380952380953	1.0952380952380953	0.7142857142857143	1.6662767318305653	307.0
+microbench	S1	kaptain_fdr10	same_family	21	12	0.5714285714285714	0.5238095238095238	0.47619047619047616	0.8693617731289905	1315.0
+microbench	S1	kaptain_fdr10	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr15	contaminant	21	3	0.14285714285714285	0.09523809523809523	0.047619047619047616	0.21734044328224764	46.0
+microbench	S1	kaptain_fdr15	crosstalk	21	26	1.2380952380952381	0.09523809523809523	0.09523809523809523	1.8836171751128128	2.0
+microbench	S1	kaptain_fdr15	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr15	sister	21	32	1.5238095238095237	1.380952380952381	0.8095238095238095	2.318298061677308	123.5
+microbench	S1	kaptain_fdr15	same_family	21	14	0.6666666666666666	0.5238095238095238	0.47619047619047616	1.0142554019838224	1136.5
+microbench	S1	kaptain_fdr15	distant	21	10	0.47619047619047616	0.0	0.0	0.7244681442741588	2.0
+microbench	S1	kraken2	contaminant	21	5	0.23809523809523808	0.23809523809523808	0.09523809523809523	0.3622340721370794	89.0
+microbench	S1	kraken2	crosstalk	21	101	4.809523809523809	0.7619047619047619	0.42857142857142855	7.317128257169004	2.0
+microbench	S1	kraken2	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kraken2	sister	21	48	2.2857142857142856	0.6666666666666666	0.42857142857142855	3.477447092515962	7.0
+microbench	S1	kraken2	same_family	21	39	1.8571428571428572	0.19047619047619047	0.09523809523809523	2.8254257626692194	2.0
+microbench	S1	kraken2	distant	21	271	12.904761904761905	2.4285714285714284	1.0952380952380953	19.633086709829705	2.0
+microbench	S1	metapresence_lr	contaminant	21	3	0.14285714285714285	0.14285714285714285	0.14285714285714285	0.21734044328224764	257.0
+microbench	S1	metapresence_lr	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	metapresence_lr	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	metapresence_lr	sister	21	2	0.09523809523809523	0.09523809523809523	0.09523809523809523	0.14489362885483176	657.0
+microbench	S1	metapresence_lr	same_family	21	1	0.047619047619047616	0.047619047619047616	0.047619047619047616	0.07244681442741588	168.0
+microbench	S1	metapresence_lr	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr5	contaminant	21	2	0.09523809523809523	0.09523809523809523	0.047619047619047616	0.14489362885483176	131.5
+microbench	S1	kaptain_fdr5	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr5	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kaptain_fdr5	sister	21	14	0.6666666666666666	0.6666666666666666	0.47619047619047616	1.0142554019838224	473.0
+microbench	S1	kaptain_fdr5	same_family	21	11	0.5238095238095238	0.5238095238095238	0.47619047619047616	0.7969149587015747	1458.0
+microbench	S1	kaptain_fdr5	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	contaminant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	sister	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	same_family	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	sylph	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kraken2_conf01	contaminant	21	3	0.14285714285714285	0.09523809523809523	0.0	0.21734044328224764	55.0
+microbench	S1	kraken2_conf01	crosstalk	21	63	3.0	0.2857142857142857	0.2857142857142857	4.564149308927201	2.0
+microbench	S1	kraken2_conf01	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S1	kraken2_conf01	sister	21	15	0.7142857142857143	0.38095238095238093	0.14285714285714285	1.0867022164112383	25.0
+microbench	S1	kraken2_conf01	same_family	21	4	0.19047619047619047	0.0	0.0	0.2897872577096635	1.5
+microbench	S1	kraken2_conf01	distant	21	71	3.380952380952381	0.42857142857142855	0.047619047619047616	5.1437238243465275	3.0
+microbench	S2	metabuli	contaminant	21	5	0.23809523809523808	0.23809523809523808	0.23809523809523808	0.3622340721370794	254.0
+microbench	S2	metabuli	crosstalk	21	225	10.714285714285714	2.761904761904762	0.8095238095238095	16.300533246168573	4.0
+microbench	S2	metabuli	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	metabuli	sister	21	133	6.333333333333333	5.285714285714286	4.238095238095238	9.635426318846312	274.0
+microbench	S2	metabuli	same_family	21	123	5.857142857142857	4.523809523809524	2.8095238095238093	8.910958174572153	89.0
+microbench	S2	metabuli	distant	21	1480	70.47619047619048	23.0	7.476190476190476	107.2212853525755	7.5
+microbench	S2	metapresence_v1	contaminant	21	4	0.19047619047619047	0.19047619047619047	0.19047619047619047	0.2897872577096635	291.0
+microbench	S2	metapresence_v1	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	metapresence_v1	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	metapresence_v1	sister	21	18	0.8571428571428571	0.8571428571428571	0.8095238095238095	1.3040426596934858	25868.5
+microbench	S2	metapresence_v1	same_family	21	10	0.47619047619047616	0.47619047619047616	0.42857142857142855	0.7244681442741588	13500.0
+microbench	S2	metapresence_v1	distant	21	1	0.047619047619047616	0.047619047619047616	0.047619047619047616	0.07244681442741588	102.0
+microbench	S2	kaptain_fdr1	contaminant	21	1	0.047619047619047616	0.047619047619047616	0.047619047619047616	0.07244681442741588	217.0
+microbench	S2	kaptain_fdr1	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr1	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr1	sister	21	16	0.7619047619047619	0.7619047619047619	0.7619047619047619	1.159149030838654	6689.0
+microbench	S2	kaptain_fdr1	same_family	21	12	0.5714285714285714	0.5714285714285714	0.5238095238095238	0.8693617731289905	9013.5
+microbench	S2	kaptain_fdr1	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr10	contaminant	21	3	0.14285714285714285	0.09523809523809523	0.047619047619047616	0.21734044328224764	46.0
+microbench	S2	kaptain_fdr10	crosstalk	21	7	0.3333333333333333	0.2857142857142857	0.2857142857142857	0.5071277009919112	318.0
+microbench	S2	kaptain_fdr10	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr10	sister	21	56	2.6666666666666665	2.6666666666666665	2.3333333333333335	4.057021607935289	700.5
+microbench	S2	kaptain_fdr10	same_family	21	21	1.0	0.9523809523809523	0.8571428571428571	1.5213831029757334	1680.0
+microbench	S2	kaptain_fdr10	distant	21	6	0.2857142857142857	0.047619047619047616	0.0	0.4346808865644953	6.5
+microbench	S2	kaptain_fdr15	contaminant	21	3	0.14285714285714285	0.09523809523809523	0.047619047619047616	0.21734044328224764	46.0
+microbench	S2	kaptain_fdr15	crosstalk	21	17	0.8095238095238095	0.3333333333333333	0.2857142857142857	1.23159584526607	8.0
+microbench	S2	kaptain_fdr15	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr15	sister	21	65	3.0952380952380953	3.0	2.4761904761904763	4.709042937782033	516.0
+microbench	S2	kaptain_fdr15	same_family	21	33	1.5714285714285714	1.1904761904761905	0.9523809523809523	2.390744876104724	216.0
+microbench	S2	kaptain_fdr15	distant	21	40	1.9047619047619047	0.09523809523809523	0.0	2.8978725770966354	3.0
+microbench	S2	kraken2	contaminant	21	5	0.23809523809523808	0.23809523809523808	0.14285714285714285	0.3622340721370794	151.0
+microbench	S2	kraken2	crosstalk	21	205	9.761904761904763	3.0952380952380953	1.0952380952380953	14.851596957620256	5.0
+microbench	S2	kraken2	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kraken2	sister	21	127	6.0476190476190474	5.0	3.8095238095238093	9.200745432281817	240.0
+microbench	S2	kraken2	same_family	21	105	5.0	3.5238095238095237	2.0476190476190474	7.606915514878668	64.0
+microbench	S2	kraken2	distant	21	1134	54.0	18.857142857142858	6.809523809523809	82.15468756068961	7.0
+microbench	S2	metapresence_lr	contaminant	21	3	0.14285714285714285	0.14285714285714285	0.14285714285714285	0.21734044328224764	258.0
+microbench	S2	metapresence_lr	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	metapresence_lr	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	metapresence_lr	sister	21	12	0.5714285714285714	0.5714285714285714	0.5238095238095238	0.8693617731289905	19057.0
+microbench	S2	metapresence_lr	same_family	21	7	0.3333333333333333	0.3333333333333333	0.2857142857142857	0.5071277009919112	12731.0
+microbench	S2	metapresence_lr	distant	21	1	0.047619047619047616	0.047619047619047616	0.0	0.07244681442741588	97.0
+microbench	S2	kaptain_fdr5	contaminant	21	2	0.09523809523809523	0.09523809523809523	0.047619047619047616	0.14489362885483176	131.5
+microbench	S2	kaptain_fdr5	crosstalk	21	3	0.14285714285714285	0.14285714285714285	0.14285714285714285	0.21734044328224764	561.0
+microbench	S2	kaptain_fdr5	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kaptain_fdr5	sister	21	49	2.3333333333333335	2.3333333333333335	2.238095238095238	3.549893906943378	755.0
+microbench	S2	kaptain_fdr5	same_family	21	13	0.6190476190476191	0.6190476190476191	0.5714285714285714	0.9418085875564064	7446.0
+microbench	S2	kaptain_fdr5	distant	21	1	0.047619047619047616	0.047619047619047616	0.0	0.07244681442741588	75.0
+microbench	S2	sylph	contaminant	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	sylph	crosstalk	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	sylph	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	sylph	sister	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	sylph	same_family	21	6	0.2857142857142857	0.0	0.0	0.4346808865644953	0.0
+microbench	S2	sylph	distant	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kraken2_conf01	contaminant	21	4	0.19047619047619047	0.09523809523809523	0.0	0.2897872577096635	34.0
+microbench	S2	kraken2_conf01	crosstalk	21	42	2.0	0.42857142857142855	0.14285714285714285	3.042766205951467	2.0
+microbench	S2	kraken2_conf01	other_sample_truth	21	0	0.0	0.0	0.0	0.0	
+microbench	S2	kraken2_conf01	sister	21	89	4.238095238095238	2.857142857142857	2.0952380952380953	6.447766484040013	92.0
+microbench	S2	kraken2_conf01	same_family	21	43	2.0476190476190474	1.3333333333333333	0.9523809523809523	3.115213020378883	60.0
+microbench	S2	kraken2_conf01	distant	21	103	4.904761904761905	0.6190476190476191	0.09523809523809523	7.462021886023836	2.0
