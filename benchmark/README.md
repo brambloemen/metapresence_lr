@@ -297,6 +297,60 @@ or not_supported (`contamination_screen.tsv`). Identity is estimated from minimi
   Metapresence LR is nearly unchanged (0 → 1 FP, F1 0.957 → 0.943), and sylph and KAPTAIN do not change.
   With only 3 test samples this is indicative, not conclusive.
 
+#### Do simulated samples have fewer false positives?
+
+The hypothesis: CAMI reads are simulated and carry no lab DNA, so apart from misclassification they should give
+fewer false positives than MicroBench. Raw FP counts cannot test this, because they point the other way for
+reasons that have nothing to do with contamination. At default settings on S1, Kraken2 makes 113 FPs per CAMI II
+sample against 21 per MicroBench sample. The causes are CLR reads at ~87% identity, 50–100 species per sample
+against 1–20, and other samples' truth genomes in the DB.
+
+`workflow/scripts/fp_origin.py` puts every default FP in the first category that explains it:
+1. confirmed contaminant (the screen above);
+2. MicroBench crosstalk: a species expected in another sample;
+3. CAMI other-sample genome;
+4. same genus as a present species;
+5. same family as a present species;
+6. unrelated.
+
+Categories 1, 2 and 6 are where lab DNA can land ("lab-type"). Categories 3–5 can only be misclassification.
+The test compares lab-type FPs per sample, intact MicroBench (17 samples) minus each CAMI set, with a bootstrap over
+samples (`fp_origin_test.tsv`). It is repeated with only FPs backed by at least 20 or 100 reads, because real
+DNA gives many reads and k-mer noise gives a few. The four degraded monocultures are kept apart. S1 results:
+
+| Tool | Lab-type FP/sample, MicroBench / CAMI II / CAMI III | Same, ≥ 100 reads only | Verdict |
+|---|---|---|---|
+| Metapresence LR | 0.18 / 0 / 0 (diff 0.00 to 0.35) | 0.18 / 0 / 0 | supported, but small: 3 FPs in 17 samples, all confirmed contaminants |
+| Metapresence v1 | 0.35 / 0 / 0 (0.12 to 0.59) | 0.24 / 0 / 0 | supported |
+| KAPTAIN FDR 15% | 1.35 / calls nothing / 0 (0.59 to 2.24) | 0.12 / – / 0 | supported vs CAMI III; CAMI II not testable (no calls at all) |
+| Kraken2 conf 0.1 | 5.29 / calls nothing / 0 (3.6 to 6.9) | 0.12 / – / 0 | supported vs CAMI III; CAMI II not testable |
+| Kraken2 | 16.3 / 47.6 / 2.5 | 0.41 / 0 / 0 (0.18 to 0.65) | reversed vs CAMI II at any read support; supported for well-backed FPs |
+| Metabuli | 15.2 / 49.4 / 14.5 | 0.24 / 10.4 / 0 | reversed vs CAMI II even at ≥ 100 reads; no difference vs CAMI III until ≥ 20 reads |
+| sylph | 0 / 0 / 0 | 0 / 0 / 0 | not testable: no FPs anywhere |
+
+* **The hypothesis holds only for well-supported calls.** Most lab-type FPs from the k-mer tools are
+  "unrelated" species with a median of 1–5 reads. They are as common in simulated CAMI II as in MicroBench, so
+  they are classification noise, not lab DNA. Above 100 reads, every MicroBench lab-type FP is a confirmed
+  contaminant or crosstalk, and CAMI has none except Metabuli on CAMI II.
+* **Metabuli on CAMI II** places 400–515 reads on the same unrelated high-GC Actinomycetota
+  (*Streptomyces lavendulocolor*, *Actinomadura chokoriensis*, *Patulibacter minatonensis*) in every sample. That
+  repetition points to systematic misclassification of CLR reads, not contamination, which simulated data cannot have.
+  It could not be confirmed from read origins: the CAMI II reads were deleted to free disk space.
+* **Degraded monocultures** are where lab artefacts dominate. Kraken2 assigns 36,000–97,000 reads to *E. coli* and
+  hundreds to thousands to yeasts (*Candida*, *Kluyveromyces*, *Saccharomyces*) in each one: about 6.8 lab-type
+  FPs with ≥ 100 reads per sample. These short reads are probably carry-over from the Zymo samples. Metapresence
+  makes no FPs in these samples, because it does not call genomes from so few aligned bases.
+* **Effect size:** the real-minus-simulated difference in contamination-like FPs is at most about 0.2–0.6 per sample
+  for tools that call anything on both. That is too small to explain the gap in precision between datasets: CAMI II
+  precision is driven by misclassification, MicroBench precision partly by real contaminants.
+* **Caveats:**
+  * CAMI III has 2 samples in the cloud run.
+  * The DBs differ: decoys 136 / 11 / 0 for MicroBench / CAMI II / CAMI III cloud, and 42–46 background genomes in all.
+  * The categories are taxonomic. A MicroBench "unrelated" FP could still be misclassification, and a CAMI "same
+    family" FP could only ever be misclassification.
+  * The planned read-origin control was not run. Metapresence and sylph have no CAMI lab-type FPs to trace. The
+    CAMI III FPs from Kraken2 and Metabuli have 1–5 reads each. The CAMI II reads are gone.
+
 ## Layout
 
 ```

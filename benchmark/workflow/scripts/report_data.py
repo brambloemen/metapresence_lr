@@ -12,6 +12,8 @@ With --analysis (benchmark/results/analysis), also:
   lenbias        detection of every expected species in the length-biased mixtures, per depth and length model
   readlen        read-length quantiles per species in each real sample, with the per-sample effect size
   contamination  verified contaminants, the effect of relabelling them, and reads assigned to no truth genome
+  fp_origin      false positives per sample by origin category and dataset (MicroBench split into intact and
+                 degraded samples), at three minimum read supports, plus the real-vs-simulated test rows
 Inputs are the pipeline's eval/ tables plus parsed/ and truth/ under the work directory.
 """
 import argparse
@@ -181,6 +183,28 @@ def main():
         ce = A("contamination_effect.tsv")
         ce["kind"], cs["kind"] = "effect", "organism"
         out["contamination"] = pd.concat([cs, ce], ignore_index=True)
+        # false-positive origin: FPs per sample by category, per dataset group and minimum read support
+        fo = A("fp_origin.tsv")
+        fs = A("fp_origin_summary.tsv")
+        degraded = {"mono_zymomonas", "mono_sagittula", "mono_burkholderia", "mono_sphaerotilus"}
+        fo["group"] = fo.family
+        fo.loc[(fo.family == "microbench") & fo["sample"].isin(degraded), "group"] = "microbench_degraded"
+        ns = fs.drop_duplicates(["family", "scenario", "tool"]).set_index(["family", "scenario", "tool"]).n_samples
+        rows = []
+        for (fam, scen, tool), n in ns.items():
+            groups = [("microbench", n - len(degraded)), ("microbench_degraded", len(degraded))] \
+                if fam == "microbench" else [(fam, n)]
+            for g, ng in groups:
+                sub = fo[(fo.group == g) & (fo.scenario == scen) & (fo.tool == tool)]
+                for minr in (0, 20, 100):
+                    for cat, k in sub[sub.n_reads >= minr].category.value_counts().items():
+                        rows.append(dict(kind="bar", group=g, scenario=scen, tool=tool, min_reads=minr,
+                                         category=cat, n_samples=ng, fp_per_sample=k / ng))
+        ft = A("fp_origin_test.tsv")
+        ft = ft[ft.real_set == "no_degraded"][["scenario", "tool", "min_reads", "simulated", "informative",
+                                                "real_wetlab_per_sample", "sim_wetlab_per_sample", "diff",
+                                                "ci_lo", "ci_hi"]].assign(kind="test")
+        out["fp_origin"] = pd.concat([pd.DataFrame(rows), ft], ignore_index=True)
 
     # Length cut-off scenarios (S1_L<n>) are shown only in the cut-off view, not in the main per-database views
     for k in ["pooled", "pr", "recall_bins", "errors", "mp_genomes"]:

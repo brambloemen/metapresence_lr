@@ -179,6 +179,28 @@
     </table></div>
   </section>
 
+  <section class="card" id="fporigin-card">
+    <h2>Do simulated samples have fewer false positives?</h2>
+    <p class="sub">CAMI reads are simulated, so they hold no lab contamination; MicroBench reads come from real extractions and sequencing runs. Each false positive is put in the first group that explains it: a confirmed contaminant; a species expected in another sample (MicroBench: barcode crosstalk; CAMI: a genome of another sample, which only misclassification can produce); a species sharing a genus or family with one present; or none of these ("unrelated"). Contaminant, crosstalk and unrelated calls are where lab DNA would show up (warm colours). Bars are false positives per sample at default settings, S1 databases. The four degraded MicroBench monocultures are shown apart: their reads are mostly about 100 bp.</p>
+    <div class="controls">
+      <label class="ctl">Tool
+        <select class="dash-select" data-draw="sel-fo" aria-label="Tool" data-source="fp_origin"></select></label>
+      <label class="ctl">Count false positives with
+        <select class="dash-select" id="sel-fomin" aria-label="Minimum reads behind a false positive">
+          <option value="0">any number of reads</option>
+          <option value="20">at least 20 reads</option>
+          <option value="100">at least 100 reads</option>
+        </select></label>
+    </div>
+    <div class="legend" data-draw="fo-legend" data-source="fp_origin"></div>
+    <div class="fig" data-draw="fporigin" data-source="fp_origin" style="min-height:0"></div>
+    <p class="sub" style="margin-top:16px">Lab-type false positives per sample: intact MicroBench samples minus each simulated dataset, with a 95% interval from resampling samples. "Calls nothing" means the tool reports no species at all on that dataset, so its zero says nothing about contamination.</p>
+    <div class="scroll"><table class="t" data-source="fp_origin">
+      <thead><tr><th>Tool</th><th>MicroBench</th><th>CAMI II</th><th>Difference</th><th>CAMI III</th><th>Difference</th></tr></thead>
+      <tbody data-draw="fo-test"></tbody>
+    </table></div>
+  </section>
+
   <details id="notes">
     <summary>How the benchmark was run, and what to keep in mind</summary>
     <ul data-read lang="en">
@@ -654,6 +676,80 @@
       const tr = tb.insertRow();
       const cells = [[NAME[r.tool] || r.tool, ''], [r.fp_raw === r.fp_contam ? String(r.fp_raw) : `${r.fp_raw} → ${r.fp_contam}`, 'n'], [r.F1_raw === r.F1_contam ? fmt(r.F1_raw) : `${fmt(r.F1_raw)} → ${fmt(r.F1_contam)}`, 'n']];
       for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; }
+    }
+  });
+  // ---- false-positive origin
+  const FOCAT = [['contaminant', 'Confirmed contaminant'], ['crosstalk', 'Other sample\'s species (crosstalk)'], ['distant', 'Unrelated species'],
+    ['other_sample_truth', 'Other sample\'s genome (CAMI)'], ['sister', 'Same genus as a present species'], ['same_family', 'Same family as a present species']];
+  const FOCOL = {contaminant: 'var(--cds-chart-status-critical)', crosstalk: dash.colors[1 % dash.colors.length], distant: dash.colors[2 % dash.colors.length],
+    other_sample_truth: dash.colors[0], sister: dash.colors[4 % dash.colors.length], same_family: dash.colors[5 % dash.colors.length]};
+  const FOWET = new Set(['contaminant', 'crosstalk', 'distant']);
+  const FOGRP = [['microbench', 'MicroBench (real)'], ['microbench_degraded', 'MicroBench, degraded'], ['cami2_gut', 'CAMI II (simulated)'], ['cami3_gut', 'CAMI III (simulated)']];
+  const foTool = () => dash.params().fotool || 'kraken2';
+  const foMin = () => +(dash.params().fomin || 0);
+  for (const el of document.querySelectorAll('#sel-fomin')) { el.value = String(foMin()); el.addEventListener('change', () => dash.setParams({fomin: el.value})); }
+  dash.draw('sel-fo', (el) => {
+    const P = dash.data('fp_origin');
+    const have = P.status === 'ok' ? new Set(P.data.filter((r) => r.kind === 'test').map((r) => r.tool)) : new Set();
+    el.replaceChildren(...ORDER.filter((t) => have.has(t)).map((t) => new Option(NAME[t] || t, t)));
+    el.value = foTool();
+    el.onchange = () => dash.setParams({fotool: el.value});
+  });
+  dash.draw('fo-legend', (el) => {
+    el.replaceChildren(...FOCAT.map(([k, lab]) => { const s = document.createElement('span'); const w = document.createElement('span');
+      w.className = 'sq'; w.style.background = FOCOL[k]; w.style.borderColor = FOCOL[k]; if (!FOWET.has(k)) w.style.opacity = 0.5; s.append(w, lab); return s; }));
+  });
+  dash.draw('fporigin', (el) => {
+    const P = dash.data('fp_origin');
+    if (notOk(el, P, 'The false-positive table did not load.')) return;
+    const tool = foTool(), mr = foMin();
+    const bars = P.data.filter((r) => r.kind === 'bar' && r.scenario === 'S1' && r.tool === tool && r.min_reads === mr);
+    const tests = P.data.filter((r) => r.kind === 'test' && r.scenario === 'S1' && r.tool === tool && r.min_reads === 0);
+    const silent = new Set(tests.filter((r) => !r.informative).map((r) => r.simulated)), ran = new Set(['microbench', 'microbench_degraded', ...tests.map((r) => r.simulated)]);
+    const W = el.clientWidth || 600, narrow = W < 520, labW = narrow ? 118 : 170, rowH = 34, m = {t: 8, b: 34, r: 56};
+    const rows = FOGRP.map(([g, lab]) => {
+      const v = bars.filter((r) => r.group === g); let x0 = 0;
+      const segs = FOCAT.map(([k]) => { const r = v.find((d) => d.category === k); const w = r ? r.fp_per_sample : 0; const s = {k, x0, w, n: r ? r.n_samples : null}; x0 += w; return s; }).filter((s) => s.w > 0);
+      return {g, lab, segs, total: x0, n: v[0] ? v[0].n_samples : null};
+    });
+    const H = m.t + m.b + rows.length * rowH;
+    const x = d3.scaleLinear([0, Math.max(1, d3.max(rows, (r) => r.total))], [labW, W - m.r]).nice();
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img').attr('aria-label', `False positives per sample by origin for ${NAME[tool] || tool}`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 6).tickSize(-(H - m.t - m.b)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('False positives per sample');
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${m.t + i * rowH})`);
+    g.append('text').attr('class', 'lab').attr('x', 0).attr('y', rowH / 2).attr('dy', '0.35em').text((d) => narrow ? d.lab.replace(' (simulated)', '').replace(' (real)', '') : d.lab);
+    g.selectAll('rect').data((d) => d.segs.map((s) => ({...s, row: d}))).join('rect')
+      .attr('x', (s) => x(s.x0)).attr('width', (s) => Math.max(1, x(s.x0 + s.w) - x(s.x0))).attr('y', 6).attr('height', rowH - 12)
+      .style('fill', (s) => FOCOL[s.k]).style('opacity', (s) => FOWET.has(s.k) ? 1 : 0.5).style('stroke', 'var(--color-panel)').style('stroke-width', 1)
+      .on('pointermove', (ev, s) => { t.textContent = `${s.row.lab}: ${d3.format('.2~f')(s.w)} per sample are “${FOCAT.find((c) => c[0] === s.k)[1].toLowerCase()}” (${s.n} samples)`; place(el, t, ev); })
+      .on('pointerleave', () => { t.hidden = true; });
+    g.append('text').attr('class', 'lab').attr('x', (d) => x(d.total) + 6).attr('y', rowH / 2).attr('dy', '0.35em')
+      .text((d) => silent.has(d.g) ? 'calls nothing' : !ran.has(d.g) ? 'not run' : d3.format('.2~f')(d.total));
+  });
+  dash.draw('fo-test', (tb) => {
+    const P = dash.data('fp_origin');
+    tb.replaceChildren();
+    if (P.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.textContent = P.status === 'error' ? 'The false-positive table did not load.' : '—'; return; }
+    const mr = foMin(), f2 = d3.format('.2f'), sg = d3.format('+.2f');
+    const rows = P.data.filter((r) => r.kind === 'test' && r.scenario === 'S1' && r.min_reads === mr);
+    for (const tool of ORDER) {
+      const by = Object.fromEntries(rows.filter((r) => r.tool === tool).map((r) => [r.simulated, r]));
+      const any = by.cami2_gut || by.cami3_gut;
+      if (!any) continue;
+      const tr = tb.insertRow();
+      const cells = [[NAME[tool] || tool, ''], [f2(any.real_wetlab_per_sample), 'n']];
+      for (const sim of ['cami2_gut', 'cami3_gut']) {
+        const r = by[sim];
+        if (!r) cells.push(['not run', 'n'], ['', 'n']);
+        else if (!r.informative) cells.push(['calls nothing', 'n'], ['', 'n']);
+        else cells.push([f2(r.sim_wetlab_per_sample), 'n'], [`${sg(r.diff)} (${f2(r.ci_lo)} to ${f2(r.ci_hi)})`, 'n']);
+      }
+      for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; }
+      if (tool === foTool()) tr.style.fontWeight = '600';
     }
   });
 }
