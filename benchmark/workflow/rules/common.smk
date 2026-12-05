@@ -64,6 +64,10 @@ if MB:
         SAMPLES[s] = "microbench"
     for s in MB.get("lenbias_mixtures", []):
         SAMPLES[s] = "microbench"
+        # Lower-depth copies (read subsamples of the 1 Gbp mixture): same members, so the same expected species
+        for d in MB.get("lenbias_depths_mbp", []):
+            SAMPLES[f"{s}_{d}M"] = "microbench"
+            MIX[f"{s}_{d}M"] = MIX[s]
 if CAMI:
     for i in CAMI["samples"]:
         SAMPLES[f"cami2_gut_{i}"] = "cami2_gut"

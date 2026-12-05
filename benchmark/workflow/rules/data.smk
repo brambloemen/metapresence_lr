@@ -111,6 +111,24 @@ rule make_lenbias_mixture:
         "--target-bases {params.bases} --seed {SEED} --out {output.fq} --composition {output.comp}"
 
 
+rule subsample_lenbias:
+    """Lower-depth length-biased mixture: Bernoulli read subsample of the 1 Gbp mixture, so fragments and
+    length distributions are identical across depths and depth is the only variable."""
+    input:
+        f"{W}/data/microbench/{{parent}}.fastq.gz",
+    output:
+        f"{W}/data/microbench/{{parent}}_{{d}}M.fastq.gz",
+    wildcard_constraints:
+        parent="lbmix_[A-Za-z0-9]+_[A-Za-z0-9]+",
+        d="[0-9]+",
+    params:
+        bases=lambda wc: int(wc.d) * 1_000_000,
+    conda:
+        env("eval")
+    shell:
+        "python3 {SCRIPTS}/subsample_fastq.py --fastq {input} --target-bases {params.bases} --seed {SEED} --out {output}"
+
+
 rule length_filter:
     """Minimum read-length cut-off, applied after subsampling as a user's pipeline would."""
     input:
