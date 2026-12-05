@@ -7,6 +7,11 @@
   errors       every false-positive and false-negative species call at the default operating point
   mp_genomes   genome-level Metapresence metrics (coverage, BER, FUG1, reads) labelled against the truth
   resources    wall time per Gbp of reads and peak memory per tool step
+With --analysis (benchmark/results/analysis), also:
+  cutoffs        pooled precision / recall / F1 per minimum read length (scenarios S1_L<n>; 0 = no filter)
+  lenbias        detection of every expected species in the length-biased mixtures, per depth and length model
+  readlen        read-length quantiles per species in each real sample, with the per-sample effect size
+  contamination  verified contaminants, the effect of relabelling them, and reads assigned to no truth genome
 Inputs are the pipeline's eval/ tables plus parsed/ and truth/ under the work directory.
 """
 import argparse
@@ -46,6 +51,7 @@ def main():
     ap.add_argument("--workdir", required=True)
     ap.add_argument("--outdir", required=True)
     ap.add_argument("--min-genome-reads", type=int, default=3)
+    ap.add_argument("--analysis", default=None, help="benchmark/results/analysis, for the read-length views")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     code = open(__file__).read()
@@ -148,6 +154,33 @@ def main():
         builds.append(dict(family=fam, scenario=scen, step=os.path.basename(f)[:-4] + "_build", seconds=b.s.iloc[0],
                            max_rss_mb=b.max_rss.iloc[0]))
     out["resources"] = pd.concat([r, pd.DataFrame(builds)], ignore_index=True)
+
+    if a.analysis:
+        A = lambda f: pd.read_csv(os.path.join(a.analysis, f), sep="\t")
+        # cut-offs: S1 (0 bp) and S1_L<n>, default operating point, pooled per family and split
+        d0 = d[d.scenario.str.fullmatch(r"S1(_L[0-9]+)?")].copy()
+        d0["cutoff_bp"] = d0.scenario.str.extract(r"_L([0-9]+)")[0].fillna("0").astype(int)
+        have = set(d0.loc[d0.cutoff_bp > 0, "family"])
+        d0 = d0[d0.family.isin(have) & ~d0["sample"].str.contains(r"_[0-9]+M$")]
+        out["cutoffs"] = pooled(d0, ["family", "split", "tool", "cutoff_bp"])
+        # length-biased mixtures by depth
+        lb = A("lenbias_depth_detection.tsv")
+        out["lenbias"] = lb[["tool", "depth_mbp", "composition", "condition", "species_name", "fraction", "median_bp",
+                             "reads", "label", "called"]]
+        # read length per species in the real (non-mixture) samples
+        rl = A("read_length_by_species.tsv")
+        eps = A("read_length_by_species_test.tsv")[["sample", "epsilon2"]]
+        rl = rl[rl["sample"].str.match(r"^(zymo_|cami3_)")].merge(eps, on="sample", how="left")
+        out["readlen"] = rl[["sample", "species_name", "envelope", "n_reads", "p10_bp", "median_bp", "p90_bp",
+                             "frac_lt1000", "epsilon2"]]
+        # contamination: verified organisms and the effect of not counting them as false positives
+        cs = A("contamination_screen.tsv")
+        cs = cs[cs.verdict.str.startswith("contaminant")][["sample", "species_name", "reads", "est_identity", "BER",
+                                                           "verdict", "tools"]]
+        cs["tools"] = cs.tools.str.count(",") + 1
+        ce = A("contamination_effect.tsv")
+        ce["kind"], cs["kind"] = "effect", "organism"
+        out["contamination"] = pd.concat([cs, ce], ignore_index=True)
 
     for k, df in out.items():
         with open(os.path.join(a.outdir, f"{k}.json"), "w") as fh:
