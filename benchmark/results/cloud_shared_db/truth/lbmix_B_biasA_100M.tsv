@@ -1,0 +1,13 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+lbmix_B_biasA_100M	2190	Methanocaldococcus jannaschii	1	34074	29001542	0.2977	0.434293	positive
+lbmix_B_biasA_100M	70863	Shewanella oneidensis	1	31742	19896773	0.20424	0.101027	positive
+lbmix_B_biasA_100M	261965	Kangiella aquimarina	1	7683	14877975	0.152722	0.14426	positive
+lbmix_B_biasA_100M	81462	Thermanaerovibrio acidaminovorans	1	8792	11880145	0.121949	0.167456	positive
+lbmix_B_biasA_100M	60893	Desulfobacca acetoxidans	1	13165	8827479	0.0906138	0.0700681	positive
+lbmix_B_biasA_100M	2057	Sphaerobacter thermophilus	1	2260	5999354	0.0615832	0.0391395	positive
+lbmix_B_biasA_100M	19	Syntrophotalea carbinolica	1	2891	3912485	0.0401615	0.0278077	positive
+lbmix_B_biasA_100M	103690	Nostoc sp. PCC 7120 = FACHB-418	1	2840	1913773	0.0196448	0.00691417	positive
+lbmix_B_biasA_100M	277	Meiothermus ruber	1	414	999800	0.0102629	0.00841009	positive
+lbmix_B_biasA_100M	54736	Salmonella bongori	1	63	88139	0.000904744	0.000514892	positive
+lbmix_B_biasA_100M	562	Escherichia coli	1	19	9922	0.000101849	5.38037e-05	positive
+lbmix_B_biasA_100M	34103	Sphaerotilus natans	0	8	7173	7.36306e-05	4.06925e-05	ambiguous

@@ -1,0 +1,16 @@
+sample	species_taxid	species_name	expected	reads	bases	abund_seq	abund_genome	label
+lbmix_B_biasB	2190	Methanocaldococcus jannaschii	1	337849	289299296	0.297337	0.434421	positive
+lbmix_B_biasB	70863	Shewanella oneidensis	1	109223	198721239	0.204243	0.101181	positive
+lbmix_B_biasB	261965	Kangiella aquimarina	1	234295	150139166	0.154311	0.145981	positive
+lbmix_B_biasB	81462	Thermanaerovibrio acidaminovorans	1	86531	116717777	0.119961	0.164975	positive
+lbmix_B_biasB	60893	Desulfobacca acetoxidans	1	36306	88441660	0.090899	0.0703949	positive
+lbmix_B_biasB	2057	Sphaerobacter thermophilus	1	86900	59171634	0.0608157	0.0387102	positive
+lbmix_B_biasB	19	Syntrophotalea carbinolica	1	28923	39468571	0.0405652	0.0281297	positive
+lbmix_B_biasB	103690	Nostoc sp. PCC 7120 = FACHB-418	1	7877	19839499	0.0203907	0.00718756	positive
+lbmix_B_biasB	277	Meiothermus ruber	1	14443	9743532	0.0100143	0.00821874	positive
+lbmix_B_biasB	54736	Salmonella bongori	1	788	989929	0.00101743	0.0005799	positive
+lbmix_B_biasB	562	Escherichia coli	1	83	195107	0.000200528	0.0001072	positive
+lbmix_B_biasB	34103	Sphaerotilus natans	0	42	105637	0.000108572	6.00939e-05	ambiguous
+lbmix_B_biasB	95486	Burkholderia cenocepacia	0	29	72643	7.46613e-05	2.35603e-05	ambiguous
+lbmix_B_biasB	287	Pseudomonas aeruginosa	0	25	49367	5.07386e-05	1.89894e-05	ambiguous
+lbmix_B_biasB	542	Zymomonas mobilis	0	9	7023	7.21813e-06	8.90126e-06	ambiguous

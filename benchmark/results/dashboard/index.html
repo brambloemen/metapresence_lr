@@ -1,0 +1,660 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.lr{display:grid;gap:var(--cds-gap-lg)}
+.lr h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.01em;margin:0}
+.lr .lede{font-size:var(--cds-font-size-heading);line-height:1.45;max-width:72ch;margin:6px 0 0}
+.lr .lede b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lr .controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:end}
+.lr .ctl{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lr .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.lr .card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px;line-height:1.3}
+.lr .sub{margin:0 0 12px;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.45;max-width:80ch}
+.lr .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-lg)}
+.lr .fig{position:relative;min-height:300px}
+.lr .fig.tall{min-height:380px}
+.lr .fig svg{display:block;width:100%;overflow:visible}
+.lr .fig svg text{fill:var(--cds-text-secondary);font-size:12px;font-family:var(--font-anthropic-sans)}
+.lr .fig svg text.lab{fill:var(--color-fg);font-size:13px}
+.lr .fig svg text.val{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.lr .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:5;color:var(--color-fg)}
+.lr .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);margin:0 0 8px;color:var(--color-fg-muted)}
+.lr .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lr .sw.hollow{background:transparent!important;border:2px solid var(--color-fg-muted);width:10px;height:10px;box-sizing:border-box}
+.lr .sw.line{border-radius:1px;height:3px;width:14px;vertical-align:3px}
+.lr .scroll{overflow-x:auto}
+.lr table.t{width:100%;border-collapse:collapse;font-size:13px}
+.lr table.t th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.lr table.t td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.lr table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lr table.t td.sp{color:var(--color-fg-muted);font-size:12px;line-height:1.45}
+.lr table.heat td.c{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;border-left:2px solid var(--color-panel)}
+.lr .bars{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content max-content;gap:8px 12px;align-items:center;font-size:13px}
+.lr .bars .bar{height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.lr .bars .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lr .bars .hd{color:var(--color-fg-muted);font-size:12px}
+.lr details{font-size:var(--cds-font-size-body);line-height:1.55}
+.lr details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.lr details li{margin:4px 0;max-width:90ch}
+.lr .fail{color:var(--color-bad);font-size:13px}
+.lr .sect{margin-top:var(--cds-gap-lg)}
+.lr .h-sect{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(22px,3vw,28px);margin:0 0 4px}
+.lr .rl-controls{margin:0 0 8px}
+.lr .sq{display:inline-block;width:11px;height:11px;border-radius:2px;border:1.5px solid var(--color-fg-muted);box-sizing:border-box;margin-right:5px;vertical-align:-1px}
+.lr .sqs{display:inline-flex;gap:3px}
+.lr .sqs .sq{margin:0;width:14px;height:14px;cursor:default}
+.lr table.lb td.c{text-align:center;white-space:nowrap}
+@media (max-width:600px){.lr .bars{grid-template-columns:max-content minmax(0,1fr) max-content}.lr .bars .rss{display:none}}
+</style>
+
+<div class="lr">
+  <header id="top">
+    <h1>Long-read species presence benchmark</h1>
+    <p class="lede" data-read lang="en">On <b data-draw="lede-set">—</b>, Metapresence LR scores F1 <b data-draw="lede-mp" data-source="pooled" data-field="f1">—</b> at its default settings, rank <b data-draw="lede-rank">—</b> of <b data-draw="lede-n">—</b> arms. The best default is <b data-draw="lede-best">—</b> at <b data-draw="lede-bestf1" data-source="pooled" data-field="f1">—</b>.</p>
+  </header>
+
+  <div class="controls" id="filters">
+    <label class="ctl">Dataset
+      <select class="dash-select" data-draw="sel-family" aria-label="Dataset" data-source="pooled"></select></label>
+    <label class="ctl">Reference database
+      <select class="dash-select" data-draw="sel-scenario" aria-label="Reference database" data-source="pooled"></select></label>
+    <label class="ctl">Samples
+      <select class="dash-select" id="sel-split" aria-label="Samples">
+        <option value="test">Held-out samples</option>
+        <option value="calibration">Calibration samples</option>
+        <option value="lenbias">Length-biased mixtures (all depths)</option>
+      </select></label>
+    <label class="ctl">Operating point
+      <select class="dash-select" id="sel-op" aria-label="Operating point">
+        <option value="default">Tool defaults</option>
+        <option value="calibrated">Calibrated threshold</option>
+      </select></label>
+  </div>
+
+  <section class="card" id="f1-card">
+    <h2>F1 per tool: default settings and after calibration</h2>
+    <p class="sub">Species level, pooled over the selected samples. Filled dot: the tool's own default call. Ring: one score threshold per tool, chosen on the calibration samples and applied unchanged. Hover a row for precision, recall and counts. On CAMI II, KAPTAIN and Kraken2 at confidence 0.1 report no species at all (F1 0): their exact k-mer seeds rarely survive the simulated CLR errors.</p>
+    <div class="legend"><span><span class="sw" id="sw-def"></span>Default</span><span><span class="sw hollow"></span>Calibrated threshold</span></div>
+    <div class="fig" data-draw="f1" data-source="pooled"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="pr-card">
+      <h2>Precision and recall as the score threshold moves</h2>
+      <p class="sub">Each line sweeps one tool's score (read fraction, template identity or ANI) over the selected samples. Dots mark the default operating points; the four KAPTAIN FDR settings sit on one curve.</p>
+      <div class="legend" data-draw="pr-legend"></div>
+      <div class="fig tall" data-draw="pr" data-source="pr pooled"></div>
+    </section>
+    <section class="card" id="rba-card">
+      <h2>Which abundances each tool still detects</h2>
+      <p class="sub">Share of truly present species detected, by their share of the reads. Uses the operating point chosen above.</p>
+      <div class="scroll"><div data-draw="rba" data-source="recall_bins"></div></div>
+    </section>
+  </div>
+
+  <section class="card" id="err-card">
+    <h2>What each tool gets wrong at its default settings</h2>
+    <p class="sub">False positives are called species absent from the truth (barcode crosstalk and other reads of unexpected species are not counted). Misses are present species that were not called, with their share of the reads.</p>
+    <div class="scroll"><table class="t" data-source="err_summary" data-row-key="tool">
+      <thead><tr><th data-field="label">Tool</th><th data-field="fp">False positives</th><th data-field="top_fp">Most-read false positives (reads)</th><th data-field="fn">Missed</th><th data-field="missed">Missed species (share of reads)</th></tr></thead>
+      <tbody data-draw="err"></tbody>
+    </table></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="mp-card">
+      <h2>Metapresence LR: why genomes pass or fail</h2>
+      <p class="sub">Every genome with reads, coloured by the truth. Above 0.1× coverage the default rule needs only BER ≥ 0.8; below it also needs FUG ≥ 0.5, and every call needs 80 reads. Filled dots were called.</p>
+      <div class="legend"><span><span class="sw" id="sw-tp"></span>True species</span><span><span class="sw" id="sw-fp"></span>False species</span><span><span class="sw" id="sw-amb"></span>Unexpected but real reads</span></div>
+      <div class="fig tall" data-draw="mp" data-source="mp_genomes"></div>
+    </section>
+    <section class="card" id="cost-card">
+      <h2>Run time per Gbp of reads</h2>
+      <p class="sub">Wall time on 4 threads, summed over the selected dataset's samples and divided by their bases. Metapresence includes the minimap2 alignment it needs. Database builds are not included. S1 Metapresence times predate upstream PR #6 by Yongjiang Xu (@Xu-Yongjiang), which this branch now includes: on 10 MicroBench BAMs it gave identical output 3.9 times faster (median), so the Metapresence part of these bars is an overestimate.</p>
+      <div data-draw="cost" data-source="cost"></div>
+    </section>
+  </div>
+
+  <header id="length" class="sect">
+    <h2 class="h-sect">Read length, length cut-offs and contamination</h2>
+    <p class="sub">Extraction and library preparation fragment DNA differently per taxon, pipelines often drop short reads, and real samples carry organisms the truth genomes do not include. These views test how much each tool depends on that. They have their own selectors; the filters above do not apply.</p>
+  </header>
+
+  <section class="card" id="readlen-card">
+    <h2>Read length differs by species in the real mocks</h2>
+    <p class="sub">Each row is one species: the dot is its median read length, the bar runs from the 10th to the 90th percentile (log scale). In this sample species explain <b data-draw="rl-eps" data-source="readlen" data-field="epsilon2">—</b> of the variation in read-length ranks (Kruskal–Wallis ε²: 0 means none, 1 means all). The Zymo gut and oral mocks were extracted by the MicroBench lab from cells; the HMW mock is supplied as DNA, and the simulated CAMI III reads use one length model for every genome.</p>
+    <div class="controls rl-controls">
+      <label class="ctl">Sample
+        <select class="dash-select" data-draw="sel-rl" aria-label="Sample" data-source="readlen"></select></label>
+      <div class="legend" style="margin:0"><span><span class="sw" id="sw-gneg"></span>Gram-negative</span><span><span class="sw" id="sw-gpos"></span>Gram-positive</span><span><span class="sw" id="sw-goth"></span>Yeast, archaeon or not annotated</span></div>
+    </div>
+    <div class="fig" data-draw="readlen" data-source="readlen"></div>
+  </section>
+
+  <section class="card" id="cutoff-card">
+    <h2>F1 as the minimum read length rises</h2>
+    <p class="sub">Reads shorter than the cut-off are removed before every tool runs; the truth stays the unfiltered truth. S1 database, default settings, pooled over the chosen samples. For the k-mer tools a cut-off mainly removes false positives, most of it already at 500 bp, where it drops the ~100 bp junk reads of four degraded monocultures. Metapresence and sylph barely need it; from 1000 bp Metapresence starts to lose rare species with short reads in the length-biased mixtures. Hover a point for precision, recall and counts.</p>
+    <div class="controls">
+      <label class="ctl">Samples
+        <select class="dash-select" id="sel-cut" aria-label="Samples for the cut-off chart">
+          <option value="microbench|test">MicroBench held-out mocks</option>
+          <option value="microbench|calibration">MicroBench calibration (monocultures and mixtures)</option>
+          <option value="microbench|lenbias">Length-biased mixtures (1 Gbp)</option>
+          <option value="cami3_gut|test">CAMI III gut (simulated)</option>
+        </select></label>
+    </div>
+    <div class="legend" data-draw="cut-legend"></div>
+    <div class="fig" data-draw="cutoff" data-source="cutoffs"></div>
+  </section>
+
+  <section class="card" id="lenbias-card">
+    <h2>Rare species in the length-biased mixtures, as depth falls</h2>
+    <p class="sub">Monoculture reads were cut into gamma-length pieces so that each species keeps its share of bases. Equal lengths gives every species a 3 kb mean; length models A and B give species means of 0.7, 1.5 or 3 kb (B swaps 0.7 and 3 kb). The 300, 100 and 30 Mbp samples are random read subsets of the 1 Gbp ones. Each cell has three squares, one per length model; filled means the tool called the species. Short reads mean more reads for the same bases, which helps tools that count reads; tools that measure coverage should not change. Hover a square for its read count.</p>
+    <div class="controls">
+      <label class="ctl">Tool
+        <select class="dash-select" data-draw="sel-lb" aria-label="Tool" data-source="lenbias"></select></label>
+      <div class="legend" style="margin:0"><span><span class="sq on" id="sq-ctrl"></span>Equal lengths</span><span><span class="sq on" id="sq-a"></span>Length model A</span><span><span class="sq on" id="sq-b"></span>Length model B</span><span><span class="sq"></span>Not called</span></div>
+    </div>
+    <div class="scroll"><div data-draw="lenbias" data-source="lenbias" style="position:relative"></div></div>
+  </section>
+
+  <section class="card" id="contam-card">
+    <h2>Contamination in the real samples</h2>
+    <p class="sub">The truth maps reads to the truth genomes only, so an organism outside them is never identified and a tool that reports it is charged a false positive. Every false positive called at default settings was re-mapped against the truth genomes plus that species' database genomes. These were confirmed as organisms really present (identity is estimated from minimizer hits; "relative" means a different species whose closest database species is the one named). Barcode crosstalk from other samples is excluded: it is already scored as neither true nor false.</p>
+    <div class="scroll"><table class="t" data-source="contamination">
+      <thead><tr><th>Sample</th><th>Species called</th><th>Reads</th><th>Est. identity</th><th>BER</th><th>Verdict</th><th>Arms calling it</th></tr></thead>
+      <tbody data-draw="contam"></tbody>
+    </table></div>
+    <p class="sub" style="margin-top:16px">Counting these as neither true nor false positives changes the MicroBench S1 scores as below (default settings). It mainly helps Metapresence, three of whose four calibration false positives are real contaminants; sylph calls none of them.</p>
+    <div class="controls">
+      <label class="ctl">Samples
+        <select class="dash-select" id="sel-ce" aria-label="Samples for the contamination effect">
+          <option value="calibration">Calibration samples</option>
+          <option value="test">Held-out mocks</option>
+        </select></label>
+    </div>
+    <div class="scroll"><table class="t" data-source="contamination">
+      <thead><tr><th>Tool</th><th>False positives</th><th>F1</th></tr></thead>
+      <tbody data-draw="contam-eff"></tbody>
+    </table></div>
+  </section>
+
+  <details id="notes">
+    <summary>How the benchmark was run, and what to keep in mind</summary>
+    <ul data-read lang="en">
+      <li>MicroBench: 15 ONT R10.4.1 monocultures and 3 in-silico mixtures (30% to 0.1%) calibrate; the Zymo HMW (D6322), gut (D6331, staggered to 0.0001%) and oral (D6332) mocks are held out. Reads were subsampled to 0.4 Gbp per monoculture, 1 Gbp per mixture and 2 Gbp per mock.</li>
+      <li>Truth for MicroBench comes from competitive mapping of every read to all truth genomes. Species with a few unexpected reads (barcode crosstalk) are neither true nor false positives.</li>
+      <li>CAMI II gut: simulated PacBio CLR reads (about 85 to 90% identity) with exact read origins. Samples 0 and 1 calibrate, 2 to 4 are held out. k-mer tools lose sensitivity at this error rate: KMA found no template for KAPTAIN (the cloud index uses k 31 with minimizers; KAPTAIN's own k 16 index is only tested in the HPC configuration), Kraken2 at confidence 0.1 left every read unclassified, and sylph's ANI estimates fall below its cut-off for most species.</li>
+      <li>Why Metapresence LR and KAPTAIN call <i>Candida dubliniensis</i> on the Zymo gut mock: the reads placed on it are about 80% identical to it, against 99% for reads on the <i>C. albicans</i> truth genome, which is fragmented (13,062 contigs). BER and FUG measure how evenly reads cover a genome, not how well they match it, so a per-genome identity filter relative to the sample would remove this call. It would not help with sister species at about 97 to 98% ANI, such as <i>Shigella</i> next to <i>E. coli</i> or <i>Bordetella parapertussis</i> next to <i>B. pertussis</i> on CAMI (see benchmark/results/analysis in the repository).</li>
+      <li>CAMI III toy gut: simulated ONT R10 reads (about 4 kb) from the 2025 CAMI III challenge. The cloud run covers one subject (samples 11 and 13, 1 Gbp each), so it has no calibration samples and only default settings are shown. Only bacteria, archaea and fungi are scored: viral and human reads (about 2% of bases) stay in the samples, but their genomes are not in the database and calls of them are not counted. The HPC configuration runs all 20 samples, calibrating on subjects 1 to 3.</li>
+      <li>Every tool searched the same genomes: the truth genomes, other species of the same genera and families as decoys, Shigella and Streptococcus look-alikes, and unrelated background species (about 1 Gbp per dataset). S2 swaps each truth genome for another strain of the same species.</li>
+      <li>Cloud limits: the KMA index for KAPTAIN was built with minimizers (k 31, m 16), because the default index needs about 40 GB of RAM here. The HPC configuration uses KAPTAIN's own settings and production databases.</li>
+      <li>CAMI III: Metapresence misses only species with fewer than about 90 reads, because its default <code>min_reads</code> of 80 was set for short reads (80 long reads of 4 kb is about 320 kb of sequence). At 1 Gbp per sample, 40 to 53 of CAMI III's species sit below that. Lowering <code>min_reads</code> to 10 raises its F1 from 0.70 to 0.85 here, while on MicroBench and CAMI II F1 hardly changes between 10 and 80. These grid values were read off the test samples, so they are optimistic.</li>
+      <li>S2 (other strain): Metapresence LR misses <i>E. coli</i> and <i>F. prausnitzii</i> in the Zymo gut mock even at 15 to 20% of reads, because only 70 to 78% of the swapped reference is covered, below the BER cut-off of 0.8. v1 passes them because it counts the whole read length from the alignment start and counts secondary alignments, which inflates breadth. Calibrated S2 results on MicroBench are not meaningful: the strain swap breaks most calibration monocultures for every tool.</li>
+      <li>Scores for read-count tools are read fractions per sample, so a threshold calibrated on 0.4 Gbp monocultures carries to 2 Gbp mocks.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+{
+  const NAME = {metapresence_lr: 'Metapresence LR', metapresence_v1: 'Metapresence v1.0', kaptain_fdr1: 'KAPTAIN FDR 1%',
+    kaptain_fdr5: 'KAPTAIN FDR 5%', kaptain_fdr10: 'KAPTAIN FDR 10%', kaptain_fdr15: 'KAPTAIN FDR 15%',
+    kraken2: 'Kraken2', kraken2_conf01: 'Kraken2 conf 0.1', sylph: 'sylph', metabuli: 'Metabuli'};
+  const ORDER = Object.keys(NAME);
+  const SLOT = {metapresence_lr: 0, metapresence_v1: 1, kaptain: 2, kraken2: 3, sylph: 4, metabuli: 5};
+  const FAM = {microbench: 'MicroBench ONT', cami2_gut: 'CAMI II gut (PacBio CLR)', cami3_gut: 'CAMI III gut (ONT R10, sim.)'};
+  const SCEN = {S1: 'S1: exact genomes', S2: 'S2: other strain of each species', prod: 'Production databases',
+    S1_L500: 'S1, reads ≥ 500 bp', S1_L750: 'S1, reads ≥ 750 bp', S1_L1000: 'S1, reads ≥ 1000 bp', S1_L1500: 'S1, reads ≥ 1500 bp'};
+  const BINS = ['>=10%', '1-10%', '0.1-1%', '0.01-0.1%', '0.001-0.01%', '<0.001%'];
+  const slot = (t) => SLOT[t] ?? SLOT[t.replace(/_fdr\d+|_conf\d+/, '')] ?? 6;
+  const color = (t) => dash.colors[slot(t) % dash.colors.length];
+  const sel = () => { const p = dash.params(); const family = p.family || 'microbench', c3 = family === 'cami3_gut'; return {family, scenario: c3 ? 'S1' : (p.scenario || 'S1'), split: c3 ? 'test' : (p.split || 'test'), op: p.op || 'default'}; };
+  const fmt = d3.format('.2f');
+  const pct = (v) => v == null ? '' : v >= 0.01 ? d3.format('.1%')(v) : v >= 1e-4 ? d3.format('.2%')(v) : d3.format('.1e')(v);
+  const tip = (el) => { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.append(t); return t; };
+  const place = (el, t, ev) => { const r = el.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12; t.hidden = false; if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12); t.style.left = x + 'px'; t.style.top = y + 'px'; };
+  const notOk = (el, s, msg) => { if (s.status === 'ok') return false; el.replaceChildren(); const p = document.createElement('p'); p.className = s.status === 'error' ? 'fail' : ''; p.textContent = s.status === 'error' ? msg : '—'; el.append(p); return true; };
+  window.LR = {NAME, ORDER, FAM, SCEN, BINS, color, sel, fmt, pct, tip, place, notOk};
+
+  for (const s of document.querySelectorAll('#sw-def')) s.style.background = color('metapresence_lr');
+  for (const s of document.querySelectorAll('#sw-tp')) s.style.background = dash.colors[0];
+  for (const s of document.querySelectorAll('#sw-fp')) s.style.background = 'var(--cds-chart-status-critical)';
+  for (const s of document.querySelectorAll('#sw-amb')) s.style.background = 'var(--cds-chart-muted)';
+  for (const [id, key] of [['sel-split', 'split'], ['sel-op', 'op']]) {
+    for (const el of document.querySelectorAll('#' + id)) {
+      el.value = sel()[key];
+      el.addEventListener('change', () => dash.setParams({[key]: el.value}));
+    }
+  }
+  dash.onData(() => { for (const el of document.querySelectorAll('#sel-split')) el.value = sel().split; for (const el of document.querySelectorAll('#sel-op')) el.value = sel().op; });
+
+  dash.calc('err_summary', {
+    title: 'Errors per tool', description: 'False positives and misses per tool at default settings, for the chosen dataset, database and samples.',
+    inputs: ['errors'],
+    fn: (errors) => {
+      const p = dash.params(), fam = p.family || 'microbench', sc = p.scenario || 'S1', sp = p.split || 'test';
+      const rows = errors.filter((r) => r.family === fam && r.scenario === sc && r.split === sp);
+      const out = {};
+      for (const r of rows) {
+        const o = out[r.tool] ??= {tool: r.tool, label: NAME[r.tool] || r.tool, fp: 0, fn: 0, fpl: {}, fnl: {}};
+        if (r.kind === 'FP') { o.fp++; o.fpl[r.species] = (o.fpl[r.species] || 0) + r.reads; }
+        if (r.kind === 'FN') { o.fn++; o.fnl[r.species] = Math.max(o.fnl[r.species] || 0, r.true_abundance || 0); }
+      }
+      return Object.values(out).map((o) => ({tool: o.tool, label: o.label, fp: o.fp, fn: o.fn,
+        top_fp: Object.entries(o.fpl).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, n]) => `${s} (${d3.format(',')(n)})`).join(', '),
+        missed: Object.entries(o.fnl).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, v]) => `${s} (${v >= 0.01 ? d3.format('.1%')(v) : v >= 1e-4 ? d3.format('.2%')(v) : d3.format('.1e')(v)})`).join(', ')}));
+    },
+  });
+
+  dash.calc('cost', {
+    title: 'Run time per Gbp', description: 'Wall seconds per Gbp of reads and peak memory per tool; Metapresence adds the minimap2 alignment.',
+    inputs: ['resources'],
+    fn: (resources) => {
+      const parts = {metapresence_lr: ['minimap2', 'metapresence_lr'], metapresence_v1: ['minimap2', 'metapresence_v1'], kaptain: ['kaptain'],
+        kraken2: ['kraken2'], sylph: ['sylph'], metabuli: ['metabuli']};
+      const out = [];
+      for (const r0 of d3.groups(resources.filter((r) => r.runs != null), (r) => r.family + '|' + r.scenario)) {
+        const [fam, sc] = r0[0].split('|');
+        for (const [tool, steps] of Object.entries(parts)) {
+          const rs = r0[1].filter((r) => steps.includes(r.step));
+          if (rs.length !== steps.length) continue;
+          out.push({family: fam, scenario: sc, tool, seconds_per_gbp: d3.sum(rs, (r) => r.seconds_per_gbp), peak_gb: d3.max(rs, (r) => r.max_rss_mb) / 1024});
+        }
+      }
+      return out;
+    },
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, FAM, SCEN, fmt, sel} = window.LR;
+  const optionsDraw = (key, labels) => (el) => {
+    const P = dash.data('pooled');
+    const vals = P.status === 'ok' ? [...new Set(P.data.filter((r) => key === 'scenario' ? r.family === sel().family : true).map((r) => r[key]))] : [];
+    const rank = Object.keys(labels);
+    vals.sort((a, b) => (rank.indexOf(a) + 1 || 99) - (rank.indexOf(b) + 1 || 99));
+    el.replaceChildren(...vals.map((v) => new Option(labels[v] || v, v)));
+    el.value = sel()[key];
+    el.onchange = () => dash.setParams({[key]: el.value});
+  };
+  dash.draw('sel-family', optionsDraw('family', FAM));
+  dash.draw('sel-scenario', optionsDraw('scenario', SCEN));
+
+  const ranked = () => {
+    const P = dash.data('pooled');
+    if (P.status !== 'ok') return null;
+    const s = sel();
+    return P.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split && r.op === 'default')
+      .sort((a, b) => b.f1 - a.f1);
+  };
+  const where = (r) => `family=${r.family}&scenario=${r.scenario}&tool=${r.tool}&split=${r.split}&op=${r.op}`;
+  dash.draw('lede-set', (el) => { const s = sel(); el.textContent = `${(FAM[s.family] || s.family)}, ${s.split === 'test' ? 'held-out' : 'calibration'} samples, ${(SCEN[s.scenario] || s.scenario).replace(/^S\d: /, '')}`; });
+  dash.draw('lede-mp', (el) => { const r = ranked(); const m = r && r.find((x) => x.tool === 'metapresence_lr'); el.textContent = m ? fmt(m.f1) : '—'; if (m) el.dataset.where = where(m); });
+  dash.draw('lede-rank', (el) => { const r = ranked(); const i = r ? r.findIndex((x) => x.tool === 'metapresence_lr') : -1; el.textContent = i >= 0 ? String(i + 1) : '—'; });
+  dash.draw('lede-n', (el) => { const r = ranked(); el.textContent = r ? String(r.length) : '—'; });
+  dash.draw('lede-best', (el) => { const r = ranked(); el.textContent = r && r.length ? (NAME[r[0].tool] || r[0].tool) : '—'; });
+  dash.draw('lede-bestf1', (el) => { const r = ranked(); el.textContent = r && r.length ? fmt(r[0].f1) : '—'; if (r && r.length) el.dataset.where = where(r[0]); });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, color, sel, fmt, tip, place, notOk} = window.LR;
+  dash.draw('f1', (el) => {
+    const P = dash.data('pooled');
+    if (notOk(el, P, 'The results table did not load.')) return;
+    const s = sel();
+    const rows = P.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split);
+    const items = ORDER.map((t) => ({t, d: rows.find((r) => r.tool === t && r.op === 'default'), c: rows.find((r) => r.tool === t && r.op === 'calibrated')}))
+      .filter((x) => x.d).sort((a, b) => b.d.f1 - a.d.f1);
+    const W = el.clientWidth || 600, narrow = W < 520, rowH = 32, top = 8, bot = 26, H = top + bot + items.length * rowH;
+    const labW = narrow ? 118 : 150, valW = narrow ? 70 : 104;
+    const x = d3.scaleLinear([0, 1], [labW + 10, W - valW - 8]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'F1 per tool at default settings and with a calibrated threshold');
+    svg.append('g').attr('transform', `translate(0,${H - bot})`).call(d3.axisBottom(x).ticks(narrow ? 5 : 10).tickFormat(d3.format('.1f')).tickSize(-(H - bot - top)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(items).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH + rowH / 2})`);
+    g.append('rect').attr('x', 0).attr('y', -rowH / 2).attr('width', W).attr('height', rowH).style('fill', 'transparent');
+    g.append('text').attr('class', 'lab').attr('x', 0).attr('dy', '0.35em').text((d) => NAME[d.t] || d.t);
+    g.filter((d) => d.c).append('line').attr('x1', (d) => x(d.d.f1)).attr('x2', (d) => x(d.c.f1)).style('stroke', (d) => color(d.t)).style('stroke-width', 2).style('opacity', 0.5);
+    g.filter((d) => d.c).append('circle').attr('cx', (d) => x(d.c.f1)).attr('r', 5.5).style('fill', 'var(--color-panel)').style('stroke', (d) => color(d.t)).style('stroke-width', 2);
+    g.append('circle').attr('cx', (d) => x(d.d.f1)).attr('r', 6).style('fill', (d) => color(d.t)).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+    g.append('text').attr('class', 'val').attr('x', W).attr('text-anchor', 'end').attr('dy', '0.35em')
+      .text((d) => narrow ? fmt(d.d.f1) : `${fmt(d.d.f1)} → ${d.c ? fmt(d.c.f1) : '–'}`);
+    const line = (r) => r ? `P ${fmt(r.precision)} · R ${fmt(r.recall)} · F1 ${fmt(r.f1)} (TP ${r.tp}, FP ${r.fp}, FN ${r.fn})` : 'not available';
+    g.on('pointermove', (ev, d) => { t.replaceChildren(); const b = document.createElement('b'); b.textContent = NAME[d.t] || d.t; t.append(b);
+      for (const [k, r] of [['Default', d.d], ['Calibrated', d.c]]) { const div = document.createElement('div'); div.textContent = `${k}: ${line(r)}`; t.append(div); }
+      place(el, t, ev); }).on('pointerleave', () => { t.hidden = true; });
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, color, sel, fmt, tip, place, notOk} = window.LR;
+  const CURVES = ORDER.filter((t) => !/kaptain_fdr(5|10|15)$/.test(t));
+  const label = (t) => t === 'kaptain_fdr1' ? 'KAPTAIN' : (NAME[t] || t);
+  dash.draw('pr-legend', (el) => {
+    const P = dash.data('pr');
+    const have = P.status === 'ok' ? new Set(P.data.map((r) => r.tool)) : new Set();
+    el.replaceChildren(...CURVES.filter((t) => have.has(t)).map((t) => { const s = document.createElement('span'); const w = document.createElement('span');
+      w.className = 'sw line'; w.style.background = color(t); s.append(w, label(t)); return s; }));
+  });
+  dash.draw('pr', (el) => {
+    const P = dash.data('pr'), Q = dash.data('pooled');
+    if (notOk(el, P, 'The precision-recall curves did not load.')) return;
+    const s = sel();
+    const rows = P.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split);
+    const W = el.clientWidth || 500, H = Math.max(320, Math.min(420, W * 0.75)), m = {l: 40, r: 10, t: 10, b: 36};
+    const x0 = Math.min(0.5, Math.floor(10 * (d3.min(rows, (r) => r.recall) ?? 0)) / 10);
+    const x = d3.scaleLinear([x0, 1], [m.l, W - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img').attr('aria-label', 'Precision against recall for each tool');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickSize(-(H - m.t - m.b)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text(x0 > 0 ? `Recall (axis starts at ${x0})` : 'Recall');
+    svg.append('text').attr('x', m.l).attr('y', m.t - 0).attr('dy', '-0.2em').text('Precision');
+    const ln = d3.line().x((d) => x(d.recall)).y((d) => y(d.precision));
+    for (const t of CURVES) {
+      const c = rows.filter((r) => r.tool === t).sort((a, b) => b.threshold - a.threshold);
+      if (!c.length) continue;
+      svg.append('path').attr('d', ln(c)).style('fill', 'none').style('stroke', color(t)).style('stroke-width', t === 'metapresence_lr' ? 2.5 : 1.6)
+        .style('stroke-dasharray', /conf/.test(t) ? '4 3' : null);
+    }
+    const pts = Q.status === 'ok' ? Q.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split && r.op === 'default') : [];
+    const t = tip(el);
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.recall)).attr('cy', (d) => y(d.precision)).attr('r', 5.5)
+      .style('fill', (d) => color(d.tool)).style('stroke', 'var(--color-panel)').style('stroke-width', 2)
+      .on('pointermove', (ev, d) => { t.textContent = `${NAME[d.tool] || d.tool}, default: precision ${fmt(d.precision)}, recall ${fmt(d.recall)}`; place(el, t, ev); })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, BINS, sel, notOk} = window.LR;
+  dash.draw('rba', (el) => {
+    const P = dash.data('recall_bins');
+    if (notOk(el, P, 'The abundance table did not load.')) return;
+    const s = sel(), key = s.op === 'calibrated' ? 'det_calibrated' : 'det_default';
+    const rows = P.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split);
+    const bins = BINS.filter((b) => rows.some((r) => r.bin === b));
+    const tools = ORDER.filter((t) => rows.some((r) => r.tool === t));
+    const table = document.createElement('table'); table.className = 't heat';
+    const hr = table.createTHead().insertRow();
+    for (const h of ['Tool', ...bins]) { const th = document.createElement('th'); th.textContent = h; hr.append(th); }
+    const tb = table.createTBody();
+    const nrow = tb.insertRow(); const c0 = nrow.insertCell(); c0.textContent = 'Present species'; c0.className = 'sp';
+    for (const b of bins) { const c = nrow.insertCell(); c.className = 'c sp'; const r = rows.find((x) => x.bin === b); c.textContent = r ? String(r.n_pos) : ''; }
+    for (const t of tools) {
+      const tr = tb.insertRow(); const c = tr.insertCell(); c.textContent = NAME[t] || t;
+      for (const b of bins) {
+        const r = rows.find((x) => x.tool === t && x.bin === b); const td = tr.insertCell(); td.className = 'c';
+        if (!r) continue;
+        if (r[key] == null) { td.textContent = 'n/a'; td.title = 'No calibration samples for this dataset'; continue; }
+        const v = r.n_pos ? r[key] / r.n_pos : 0;
+        td.textContent = d3.format('.0%')(v);
+        td.style.background = `color-mix(in srgb, ${dash.colors[0]} ${Math.round(v * 70)}%, transparent)`;
+        td.title = `${r[key]} of ${r.n_pos}`;
+      }
+    }
+    el.replaceChildren(table);
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, notOk} = window.LR;
+  dash.draw('err', (tb) => {
+    const E = dash.data('err_summary');
+    tb.replaceChildren();
+    if (E.status !== 'ok') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.textContent = E.status === 'error' ? 'The error table did not load.' : '—'; return; }
+    const rows = [...E.data].sort((a, b) => ORDER.indexOf(a.tool) - ORDER.indexOf(b.tool));
+    for (const r of rows) {
+      const tr = tb.insertRow(); tr.dataset.key = r.tool;
+      const cells = [[r.label, ''], [String(r.fp), 'n'], [r.top_fp || '–', 'sp'], [String(r.fn), 'n'], [r.missed || '–', 'sp']];
+      for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; }
+    }
+  });
+}
+</script>
+
+<script>
+{
+  const {sel, fmt, tip, place, notOk} = window.LR;
+  dash.draw('mp', (el) => {
+    const P = dash.data('mp_genomes');
+    if (notOk(el, P, 'The Metapresence genome table did not load.')) return;
+    const s = sel();
+    const rows = P.data.filter((r) => r.family === s.family && r.scenario === s.scenario && r.split === s.split && r.tool === 'metapresence_lr' && r.BER != null);
+    const W = el.clientWidth || 500, H = Math.max(320, Math.min(420, W * 0.75)), m = {l: 40, r: 12, t: 12, b: 36};
+    const x = d3.scaleLog([1e-4, Math.max(10, d3.max(rows, (r) => r.coverage) || 10)], [m.l, W - m.r]).clamp(true);
+    const y = d3.scaleLinear([0, Math.max(1.2, d3.max(rows, (r) => r.BER) || 1.2)], [H - m.b, m.t]).nice();
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img').attr('aria-label', 'BER against coverage for every genome with reads, coloured by truth');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 6, '~g').tickSize(-(H - m.t - m.b)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0.8)).attr('y2', y(0.8)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('line').attr('x1', x(0.1)).attr('x2', x(0.1)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', W - m.r).attr('y', y(0.8)).attr('dy', '-0.4em').attr('text-anchor', 'end').text('BER 0.8');
+    svg.append('text').attr('x', x(0.1)).attr('y', H - m.b).attr('dx', '0.4em').attr('dy', '-0.5em').text('0.1×');
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Mean coverage (log)');
+    svg.append('text').attr('x', m.l).attr('y', m.t).attr('dy', '-0.2em').text('BER');
+    const col = (d) => d.label === 'TP' ? dash.colors[0] : d.label === 'FP' ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)';
+    const order = {ambiguous: 0, TP: 1, FP: 2};
+    const t = tip(el);
+    svg.append('g').selectAll('circle').data([...rows].sort((a, b) => order[a.label] - order[b.label])).join('circle')
+      .attr('cx', (d) => x(Math.max(1e-4, d.coverage))).attr('cy', (d) => y(d.BER)).attr('r', 4)
+      .style('fill', (d) => d.called ? col(d) : 'var(--color-panel)').style('stroke', col).style('stroke-width', 1.5).style('opacity', 0.85)
+      .on('pointermove', (ev, d) => { t.textContent = `${d.genome_id} in ${d.sample}: ${d.read_count} reads, ${d3.format('.3~g')(d.coverage)}×, BER ${fmt(d.BER)}, FUG ${d.FUG1 == null ? '–' : fmt(d.FUG1)}, ${d.called ? 'called' : 'not called'} (${d.label === 'TP' ? 'true' : d.label === 'FP' ? 'false' : 'unexpected reads'})`; place(el, t, ev); })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, sel, color, notOk} = window.LR;
+  dash.draw('cost', (el) => {
+    const C = dash.data('cost');
+    if (notOk(el, C, 'The run-time table did not load.')) return;
+    const s = sel();
+    const rows = C.data.filter((r) => r.family === s.family && r.scenario === s.scenario).sort((a, b) => b.seconds_per_gbp - a.seconds_per_gbp);
+    const max = d3.max(rows, (r) => r.seconds_per_gbp) || 1;
+    const box = document.createElement('div'); box.className = 'bars';
+    for (const h of ['Tool', '', 'Seconds per Gbp', 'Peak memory']) { const d = document.createElement('div'); d.className = 'hd' + (h === 'Peak memory' ? ' rss num' : h ? ' num' : ''); d.textContent = h; box.append(d); }
+    for (const r of rows) {
+      const a = document.createElement('div'); a.textContent = r.tool === 'kaptain' ? 'KAPTAIN' : (NAME[r.tool] || r.tool);
+      const b = document.createElement('div'); const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (100 * r.seconds_per_gbp / max) + '%'; bar.style.background = color(r.tool); b.append(bar);
+      const c = document.createElement('div'); c.className = 'num'; c.textContent = d3.format(',.0f')(r.seconds_per_gbp);
+      const d = document.createElement('div'); d.className = 'num rss'; d.textContent = d3.format('.1f')(r.peak_gb) + ' GB';
+      box.append(a, b, c, d);
+    }
+    el.replaceChildren(box);
+  });
+}
+</script>
+
+<script>
+{
+  const {NAME, ORDER, color, fmt, tip, place, notOk} = window.LR;
+  const bp = (v) => v >= 1000 ? d3.format('.1f')(v / 1000) + ' kb' : d3.format(',')(Math.round(v)) + ' bp';
+  const env = (e) => e === 'negative' ? dash.colors[0] : e === 'positive' ? dash.colors[1 % dash.colors.length] : 'var(--cds-chart-muted)';
+  for (const s of document.querySelectorAll('#sw-gneg')) s.style.background = env('negative');
+  for (const s of document.querySelectorAll('#sw-gpos')) s.style.background = env('positive');
+  for (const s of document.querySelectorAll('#sw-goth')) s.style.background = env('');
+  const RLNAME = {zymo_gut: 'Zymo gut mock (D6331)', zymo_oral: 'Zymo oral mock (D6332)', zymo_hmw: 'Zymo HMW mock (D6322, supplied as DNA)',
+    cami3_gut_11: 'CAMI III gut sample 11 (simulated)', cami3_gut_13: 'CAMI III gut sample 13 (simulated)'};
+  const rlSample = () => dash.params().rl || 'zymo_gut';
+
+  dash.draw('sel-rl', (el) => {
+    const P = dash.data('readlen');
+    const v = P.status === 'ok' ? [...new Set(P.data.map((r) => r.sample))].sort((a, b) => (Object.keys(RLNAME).indexOf(a) + 1 || 99) - (Object.keys(RLNAME).indexOf(b) + 1 || 99)) : [];
+    el.replaceChildren(...v.map((s) => new Option(RLNAME[s] || s, s)));
+    el.value = rlSample();
+    el.onchange = () => dash.setParams({rl: el.value});
+  });
+  dash.draw('rl-eps', (el) => {
+    const P = dash.data('readlen');
+    const r = P.status === 'ok' ? P.data.find((x) => x.sample === rlSample()) : null;
+    el.textContent = r && r.epsilon2 != null ? (r.epsilon2 < 0.01 ? 'under 1%' : d3.format('.0%')(r.epsilon2)) : '—';
+    if (r) el.dataset.where = `sample=${r.sample}&species_name=${encodeURIComponent(r.species_name)}`;
+  });
+  dash.draw('readlen', (el) => {
+    const P = dash.data('readlen');
+    if (notOk(el, P, 'The read-length table did not load.')) return;
+    const rows = P.data.filter((r) => r.sample === rlSample()).sort((a, b) => a.median_bp - b.median_bp);
+    const W = el.clientWidth || 600, narrow = W < 520, rowH = 22, top = 6, bot = 30;
+    const H = top + bot + rows.length * rowH, labW = narrow ? 130 : 210;
+    const x = d3.scaleLog([100, 50000], [labW + 8, W - 12]).clamp(true);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Median and 10th to 90th percentile read length per species in the chosen sample');
+    svg.append('g').attr('transform', `translate(0,${H - bot})`)
+      .call(d3.axisBottom(x).tickValues(narrow ? [100, 1000, 10000] : [100, 300, 1000, 3000, 10000, 30000]).tickFormat(bp).tickSize(-(H - bot - top)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    for (const c of [500, 1000, 1500]) svg.append('line').attr('x1', x(c)).attr('x2', x(c)).attr('y1', top).attr('y2', H - bot)
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH + rowH / 2})`);
+    g.append('rect').attr('width', W).attr('y', -rowH / 2).attr('height', rowH).style('fill', 'transparent');
+    g.append('text').attr('class', 'lab').attr('dy', '0.35em').style('font-style', 'italic')
+      .text((d) => { const n = d.species_name || ''; return narrow && n.length > 20 ? n.replace(/^(\w)\w+ /, '$1. ') : n; });
+    g.append('line').attr('x1', (d) => x(d.p10_bp)).attr('x2', (d) => x(d.p90_bp)).style('stroke', (d) => env(d.envelope)).style('stroke-width', 3).style('opacity', 0.45).style('stroke-linecap', 'round');
+    g.append('circle').attr('cx', (d) => x(d.median_bp)).attr('r', 5).style('fill', (d) => env(d.envelope)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+    g.on('pointermove', (ev, d) => { t.textContent = `${d.species_name}: median ${bp(d.median_bp)}, 10–90% ${bp(d.p10_bp)}–${bp(d.p90_bp)}, ${d3.format('.0%')(d.frac_lt1000)} of ${d3.format(',')(d.n_reads)} reads under 1 kb`; place(el, t, ev); })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+
+  // ---- cut-offs
+  const cutSel = () => (dash.params().cut || 'microbench|test').split('|');
+  for (const el of document.querySelectorAll('#sel-cut')) { el.value = dash.params().cut || 'microbench|test'; el.addEventListener('change', () => dash.setParams({cut: el.value})); }
+  dash.draw('cut-legend', (el) => {
+    const P = dash.data('cutoffs');
+    const have = P.status === 'ok' ? new Set(P.data.map((r) => r.tool)) : new Set();
+    el.replaceChildren(...ORDER.filter((t) => have.has(t)).map((t) => { const s = document.createElement('span'); const w = document.createElement('span');
+      w.className = 'sw line'; w.style.background = color(t); if (/fdr(5|10|15)|conf/.test(t)) w.style.opacity = 0.55; s.append(w, NAME[t] || t); return s; }));
+  });
+  dash.draw('cutoff', (el) => {
+    const P = dash.data('cutoffs');
+    if (notOk(el, P, 'The cut-off table did not load.')) return;
+    const [fam, split] = cutSel();
+    const rows = P.data.filter((r) => r.family === fam && r.split === split);
+    const cuts = [...new Set(rows.map((r) => r.cutoff_bp))].sort((a, b) => a - b);
+    const W = el.clientWidth || 600, H = Math.max(300, Math.min(400, W * 0.6)), m = {l: 40, r: 14, t: 12, b: 36};
+    const x = d3.scalePoint(cuts, [m.l + 10, W - m.r - 10]);
+    const y0 = Math.max(0, Math.floor(10 * (d3.min(rows, (r) => r.f1) ?? 0)) / 10 - 0.05);
+    const y = d3.scaleLinear([y0, 1], [H - m.b, m.t]);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img').attr('aria-label', 'F1 per tool against the minimum read length');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((c) => c ? `≥ ${c}` : 'none').tickSize(-(H - m.t - m.b)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.1f')).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Minimum read length (bp)');
+    svg.append('text').attr('x', m.l).attr('y', m.t).attr('dy', '-0.2em').text(y0 > 0 ? `F1 (axis starts at ${d3.format('.2f')(y0)})` : 'F1');
+    const ln = d3.line().x((d) => x(d.cutoff_bp)).y((d) => y(d.f1));
+    const t = tip(el);
+    for (const tool of ORDER) {
+      const c = rows.filter((r) => r.tool === tool).sort((a, b) => a.cutoff_bp - b.cutoff_bp);
+      if (!c.length) continue;
+      const faint = /fdr(5|10|15)|conf/.test(tool);
+      svg.append('path').attr('d', ln(c)).style('fill', 'none').style('stroke', color(tool)).style('stroke-width', tool === 'metapresence_lr' ? 2.6 : 1.6)
+        .style('opacity', faint ? 0.55 : 1).style('stroke-dasharray', /conf/.test(tool) ? '4 3' : null);
+      svg.append('g').selectAll('circle').data(c).join('circle').attr('cx', (d) => x(d.cutoff_bp)).attr('cy', (d) => y(d.f1)).attr('r', 4)
+        .style('fill', color(tool)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5).style('opacity', faint ? 0.7 : 1)
+        .on('pointermove', (ev, d) => { t.textContent = `${NAME[d.tool] || d.tool}, ${d.cutoff_bp ? '≥ ' + d.cutoff_bp + ' bp' : 'no cut-off'}: F1 ${fmt(d.f1)}, P ${fmt(d.precision)}, R ${fmt(d.recall)} (TP ${d.tp}, FP ${d.fp}, FN ${d.fn})`; place(el, t, ev); })
+        .on('pointerleave', () => { t.hidden = true; });
+    }
+  });
+
+  // ---- length-biased mixtures by depth
+  const CONDS = [['ctrl', 'Equal lengths'], ['biasA', 'Length model A'], ['biasB', 'Length model B']];
+  const condColor = {ctrl: dash.colors[4 % dash.colors.length], biasA: dash.colors[2 % dash.colors.length], biasB: dash.colors[3 % dash.colors.length]};
+  for (const [id, c] of [['sq-ctrl', 'ctrl'], ['sq-a', 'biasA'], ['sq-b', 'biasB']]) for (const s of document.querySelectorAll('#' + id)) { s.style.background = condColor[c]; s.style.borderColor = condColor[c]; }
+  const lbTool = () => dash.params().lbtool || 'metapresence_lr';
+  dash.draw('sel-lb', (el) => {
+    const P = dash.data('lenbias');
+    const have = P.status === 'ok' ? new Set(P.data.map((r) => r.tool)) : new Set();
+    el.replaceChildren(...ORDER.filter((t) => have.has(t)).map((t) => new Option(NAME[t] || t, t)));
+    el.value = lbTool();
+    el.onchange = () => dash.setParams({lbtool: el.value});
+  });
+  dash.draw('lenbias', (el) => {
+    const P = dash.data('lenbias');
+    if (notOk(el, P, 'The length-bias table did not load.')) return;
+    const rows = P.data.filter((r) => r.tool === lbTool() && r.fraction <= 0.02);
+    const depths = [...new Set(rows.map((r) => r.depth_mbp))].sort((a, b) => b - a);
+    const sp = d3.groups(rows, (r) => r.composition + '|' + r.species_name).map(([k, v]) => ({k, comp: v[0].composition, name: v[0].species_name, frac: v[0].fraction, v}))
+      .sort((a, b) => a.comp.localeCompare(b.comp) || b.frac - a.frac);
+    const table = document.createElement('table'); table.className = 't lb';
+    const hr = table.createTHead().insertRow();
+    for (const h of ['Mixture', 'Species', 'Share of bases', ...depths.map((d) => d >= 1000 ? `${d / 1000} Gbp` : `${d} Mbp`)]) { const th = document.createElement('th'); th.textContent = h; hr.append(th); }
+    const tb = table.createTBody();
+    const t = tip(el);
+    for (const s of sp) {
+      const tr = tb.insertRow();
+      const a = tr.insertCell(); a.textContent = s.comp; a.className = 'sp';
+      const b = tr.insertCell(); b.textContent = s.name; b.style.fontStyle = 'italic';
+      const c = tr.insertCell(); c.className = 'n'; c.textContent = d3.format('.2~%')(s.frac);
+      for (const d of depths) {
+        const td = tr.insertCell(); td.className = 'c';
+        const box = document.createElement('span'); box.className = 'sqs';
+        for (const [cond, label] of CONDS) {
+          const r = s.v.find((x) => x.depth_mbp === d && x.condition === cond);
+          const q = document.createElement('span'); q.className = 'sq';
+          if (r) {
+            q.style.borderColor = condColor[cond];
+            if (r.called) q.style.background = condColor[cond];
+            q.addEventListener('pointermove', (ev) => { t.textContent = `${label}, ${d >= 1000 ? d / 1000 + ' Gbp' : d + ' Mbp'}: ${d3.format(',')(r.reads)} reads (median ${bp(r.median_bp)}), ${r.called ? 'called' : 'not called'}`; place(el, t, ev); });
+            q.addEventListener('pointerleave', () => { t.hidden = true; });
+          }
+          box.append(q);
+        }
+        td.append(box);
+      }
+    }
+    el.replaceChildren(table, t);
+  });
+
+  // ---- contamination
+  const VERD = {contaminant: 'Contaminant', contaminant_relative: 'Relative of this species'};
+  dash.draw('contam', (tb) => {
+    const P = dash.data('contamination');
+    tb.replaceChildren();
+    if (P.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.textContent = P.status === 'error' ? 'The contamination table did not load.' : '—'; return; }
+    for (const r of P.data.filter((x) => x.kind === 'organism').sort((a, b) => b.reads - a.reads)) {
+      const tr = tb.insertRow();
+      for (const [v, c] of [[r.sample, 'sp'], [r.species_name, ''], [d3.format(',')(r.reads), 'n'], [d3.format('.0%')(r.est_identity), 'n'], [fmt(r.BER), 'n'], [VERD[r.verdict] || r.verdict, ''], [String(r.tools), 'n']]) {
+        const td = tr.insertCell(); td.textContent = v; if (c) td.className = c;
+      }
+      tr.cells[1].style.fontStyle = 'italic';
+    }
+  });
+  for (const el of document.querySelectorAll('#sel-ce')) { el.value = dash.params().ce || 'calibration'; el.addEventListener('change', () => dash.setParams({ce: el.value})); }
+  dash.draw('contam-eff', (tb) => {
+    const P = dash.data('contamination');
+    tb.replaceChildren();
+    if (P.status !== 'ok') { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.textContent = P.status === 'error' ? 'The contamination table did not load.' : '—'; return; }
+    const sp = dash.params().ce || 'calibration';
+    const rows = P.data.filter((x) => x.kind === 'effect' && x.split === sp).sort((a, b) => ORDER.indexOf(a.tool) - ORDER.indexOf(b.tool));
+    for (const r of rows) {
+      const tr = tb.insertRow();
+      const cells = [[NAME[r.tool] || r.tool, ''], [r.fp_raw === r.fp_contam ? String(r.fp_raw) : `${r.fp_raw} → ${r.fp_contam}`, 'n'], [r.F1_raw === r.F1_contam ? fmt(r.F1_raw) : `${fmt(r.F1_raw)} → ${fmt(r.F1_contam)}`, 'n']];
+      for (const [v, c] of cells) { const td = tr.insertCell(); td.textContent = v; if (c) td.className = c; }
+    }
+  });
+}
+</script>

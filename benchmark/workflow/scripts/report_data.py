@@ -182,6 +182,10 @@ def main():
         ce["kind"], cs["kind"] = "effect", "organism"
         out["contamination"] = pd.concat([cs, ce], ignore_index=True)
 
+    # Length cut-off scenarios (S1_L<n>) are shown only in the cut-off view, not in the main per-database views
+    for k in ["pooled", "pr", "recall_bins", "errors", "mp_genomes"]:
+        out[k] = out[k][~out[k].scenario.astype(str).str.contains(r"_L[0-9]+$")]
+
     for k, df in out.items():
         with open(os.path.join(a.outdir, f"{k}.json"), "w") as fh:
             json.dump({"rows": recs(df), "meta": [
